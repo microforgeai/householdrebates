@@ -215,3 +215,8 @@
   - Council/alliance programs: Geelong Sustainability's **Electric Homes Program 2026–27** covers Surf Coast Shire alongside Greater Geelong, Golden Plains, Colac Otway, and Queenscliffe (`geelong-electric-homes-launch`, re-checked 27 Nov 2026, active; expressions of interest opened 5 Oct 2026).
   - Regional + Mild ceiling insulation estimate (`vic-veu-insulation-est-regional-mild`, smaller factor than Cold inland regions).
   - 5 verified local facts (3 non-Table-A: ABS dwellings + 3221 share, ABCB Zone 6, Geelong Sustainability Electric Homes Program 2026–27).
+
+
+### "Is it really free?" and VESI verification, 27 Nov 2026 (12:56 AEDT, Prompt 53)
+- **Weather sealing & business LED lighting co-payments:** Checked official Energy Victoria and ESC guidance on 27 Nov 2026; neither weather sealing nor commercial LED lighting lists a statutory minimum co-payment dollar figure in `vic-veu.yaml` (unlike hot water, split systems, ducted HVAC, insulation, induction, cold rooms, and motors). No unverified dollar co-payment figure was added for weather sealing or business LED lighting.
+- **VESI vs VEET:** Official ESC legislation (`esc-veu-legislation`, *Victorian Energy Efficiency Target Act 2007*) confirms the former statutory/scheme name **Victorian Energy Efficiency Target (VEET)**. No official ESC or Energy Victoria page confirmed the acronym **"VESI"** ("Victorian Energy Saver Incentive") for the VEU program on 27 Nov 2026 (search showed "VESI" in Victoria refers primarily to electrical safety training, while third-party blogs use "Energy Saver Incentive"). Per Prompt 53 Part C §1, **"VESI" was left out** and only VEET was added on `/victoria/what-is-a-veec/`.

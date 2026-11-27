@@ -455,6 +455,7 @@ li {
 
 .home-hero__title {
   margin-bottom: var(--space-3);
+  font-size: clamp(1.5rem, 5.5vw, var(--text-3xl));
 }
 
 .home-hero__lead .answer-block {
@@ -551,8 +552,25 @@ li {
   }
 }
 
-.home-hero__secondary {
+.home-audience-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: var(--space-2) 0 0;
+  max-width: 28rem;
+}
+
+.home-audience-links__btn {
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: 0.45rem 0.75rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.home-hero__secondary {
+  margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
 }
 
@@ -636,8 +654,14 @@ li {
 
 /* Homepage section rhythm */
 .home-section {
-  margin-top: var(--section-space);
+  margin-top: var(--space-7);
   min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .home-section {
+    margin-top: var(--section-space);
+  }
 }
 
 .home-section > h2,

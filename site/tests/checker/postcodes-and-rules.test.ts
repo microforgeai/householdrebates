@@ -106,6 +106,8 @@ describe('Rule tests beyond the 6 spec examples', () => {
       R6: ['draughts'],
     });
     const rd1NotSure = resNotSure.veuLines.find((l) => l.ruleId === 'RD-1')!;
+    // Prompt 46 Part D (IB-8 C1): R4=other-not-sure must show Possibly, matching G-NOTSURE
+    expect(rd1NotSure.status).toBe('possibly');
     expect(rd1NotSure.figureIds).toEqual([
       'vic-veu-sealing-apartment-2yr',
       'vic-veu-sealing-apartment-5yr',
@@ -130,6 +132,27 @@ describe('Rule tests beyond the 6 spec examples', () => {
     expect(withGasRoom.firedRuleIds).toContain('RD-2');
     const rd2Banner = withGasRoom.banners.find((b) => b.ruleId === 'RD-2');
     expect(rd2Banner?.message?.id).toBe('N-SEAL-GAS');
+    // Prompt 46 Part D (IB-8 C4): RD-2 caveat must appear once (as info banner), not duplicated in RD-1.notes
+    const rd1WithGas = withGasRoom.veuLines.find((l) => l.ruleId === 'RD-1')!;
+    expect(rd1WithGas.notes).toEqual([]);
+
+    // Prompt 46 Part D (IB-8 C3): ducted gas -> several splits / multi-split shows per-unit single-split and size-based multi-split co-payments
+    const multiSplit10kw = evaluate({
+      S1: 'residential',
+      R2: '3429',
+      R3: 'landlord',
+      R4: 'house-or-townhouse',
+      R5: 'yes',
+      R6: ['heating-cooling'],
+      H1: 'ducted-gas-heater',
+      H2: 'several-splits-or-multi-split',
+      H3: '10-kw-or-more',
+    });
+    const rh3 = multiSplit10kw.veuLines.find((l) => l.ruleId === 'RH-3')!;
+    expect(rh3.coPayFigureIds).toEqual([
+      'vic-veu-copay-split-under-10kw',
+      'vic-veu-copay-multisplit-10kw-plus',
+    ]);
 
     const withSplit = evaluate({
       S1: 'residential',

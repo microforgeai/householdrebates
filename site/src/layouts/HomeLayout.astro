@@ -84,6 +84,13 @@ const upgradeCards = [
     figureLabel: 'Room gas → split system (3–9 kW)',
   },
   {
+    href: '/victoria/business-energy-upgrades/',
+    title: 'Business upgrades',
+    icon: 'business' as const,
+    figureId: 'vic-veu-biz-rcac-ducted-gas-56kw',
+    figureLabel: 'Business: ducted gas → 56 kW ducted',
+  },
+  {
     href: '/victoria/heat-pump-rebate/',
     title: 'Heat pump hot water',
     icon: 'hotwater' as const,
@@ -122,12 +129,6 @@ const upgradeCards = [
     icon: 'battery' as const,
     figureId: 'fed-battery-discount-pct',
     figureLabel: 'Federal battery discount',
-  },
-  {
-    href: '/victoria/business-energy-upgrades/',
-    title: 'Business upgrades',
-    icon: 'business' as const,
-    blurb: 'Commercial HVAC, LED lighting, cold rooms & solar.',
   },
 ];
 ---
@@ -184,6 +185,21 @@ const upgradeCards = [
           <button type="submit" class="btn home-postcode-form__btn">Check my postcode</button>
         </div>
       </form>
+
+      <div class="home-audience-links" data-home-audience-links>
+        <a
+          class="btn btn--secondary home-audience-links__btn"
+          href="/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIn0"
+        >
+          For my home
+        </a>
+        <a
+          class="btn btn--secondary home-audience-links__btn"
+          href="/victoria/eligibility-checker/#a=eyJTMSI6ImJ1c2luZXNzIn0"
+        >
+          For my business
+        </a>
+      </div>
 
       <p class="home-hero__secondary">
         <a href="#upgrade-guides">Or browse upgrade guides ↓</a>
@@ -274,7 +290,7 @@ const upgradeCards = [
         <p class="gas-rule-card__text">
           Under the currently legislated Victorian rule from <strong>1 March 2027</strong>, an end-of-life mains gas water heater needing replacement switches to an efficient electric unit unless an exemption applies. Working gas units, repairs, bottled LPG, and existing gas heaters or cooktops are unaffected under the currently legislated 2027 rule.
         </p>
-        {showRuleStatusNotice && <RuleStatusNotice checkedOn={d.checkedOn} />}
+        {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
         <p class="gas-rule-card__action">
           <a class="btn btn--secondary" href="/victoria/gas-to-electric-hot-water-2027/">
             Read the 2027 rule &amp; exemptions →

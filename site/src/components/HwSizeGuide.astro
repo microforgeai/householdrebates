@@ -58,7 +58,7 @@ const checkedStr = formatAuDate(sizeGuideData.checkedOn);
       <label class="field-label" for="hw-postcode">
         2. Victorian postcode (optional — checks VEU heat pump climatic zone)
       </label>
-      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+      <div class="u-inline-controls">
         <input
           type="text"
           id="hw-postcode"
@@ -67,21 +67,20 @@ const checkedStr = formatAuDate(sizeGuideData.checkedOn);
           maxlength="4"
           placeholder="e.g. 3350"
           data-hw-postcode
-          style="max-width: 10rem;"
+          class="u-max-w-10"
         />
         <button type="submit" class="btn">Check tank size &amp; zone</button>
       </div>
       <p
         id="hw-postcode-error"
-        class="field-error"
+        class="field-error u-field-error"
         role="alert"
         hidden
-        style="color: var(--status-error-text); font-size: var(--text-sm); margin-top: 0.35rem;"
       ></p>
     </div>
   </form>
 
-  <div class="figure-table-wrap" style="margin-top: 1rem;">
+  <div class="figure-table-wrap u-mt-4">
     <table class="figure-table" data-hw-table>
       <caption>
         Typical storage tank capacity by bedrooms · Checked on {checkedStr} against{' '}
@@ -108,21 +107,20 @@ const checkedStr = formatAuDate(sizeGuideData.checkedOn);
   </div>
 
   <div
-    class="callout callout--info"
+    class="callout callout--info u-mt-4"
     data-hw-zone-output
     hidden
     aria-live="polite"
-    style="margin-top: 1rem;"
   ></div>
 
-  <div style="margin-top: 1rem;">
+  <div class="u-mt-4">
     <h3>Consider sizing up if your household has:</h3>
     <ul>
       {sizeGuideData.sizeUpIf.map((reason) => (
         <li>{reason}</li>
       ))}
     </ul>
-    <p style="font-size: var(--text-sm); color: var(--text-secondary);">
+    <p class="u-text-sm-muted">
       <strong>Cold-area note:</strong> In cooler climates, Energy Victoria advises choosing a system with frost protection{existingHomesSource && (
         <>
           {' '}(<a href={existingHomesSource.data.url} target="_blank" rel="noopener noreferrer">

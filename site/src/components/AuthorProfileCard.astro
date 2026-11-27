@@ -6,7 +6,7 @@ const author = resolveAuthorProfile();
 
 {author.bioReady && author.bio && (
   <section class="callout callout--info" data-author-bio aria-labelledby="author-bio-heading">
-    <h2 id="author-bio-heading" style="margin-top: 0;">About {author.name}</h2>
+    <h2 id="author-bio-heading" class="u-mt-0">About {author.name}</h2>
     {author.image && (
       <p>
         <img src={author.image} alt={author.name} width="96" height="96" loading="lazy" />
@@ -24,7 +24,7 @@ const author = resolveAuthorProfile();
       </p>
     )}
     {author.sameAs.length > 0 && (
-      <p style="margin-bottom: 0;">
+      <p class="u-mb-0">
         <strong>Profiles:</strong>{' '}
         {author.sameAs.map((url, idx) => (
           <>

@@ -202,6 +202,13 @@ const isCheckerPage = ensureTrailingSlash(pathname) === '/victoria/eligibility-c
 const areaFigIdSet = new Set(d.figures ?? []);
 const matchedAreaFigs =
   areaFigIdSet.size > 0 ? await getCollection('figures', (f) => areaFigIdSet.has(f.id)) : [];
+let oldestAreaCheckedDate: Date =
+  matchedAreaFigs.length > 0 ? matchedAreaFigs[0].data.checkedOn : d.checkedOn;
+for (const f of matchedAreaFigs) {
+  if (f.data.checkedOn.getTime() < oldestAreaCheckedDate.getTime()) {
+    oldestAreaCheckedDate = f.data.checkedOn;
+  }
+}
 const showRuleStatusNotice =
   d.ruleStatus === 'election-watch' ||
   (isElectionBannerPending() && hasVicElectionFigure(matchedAreaFigs.map((f) => f.data.program)));
@@ -233,10 +240,10 @@ const showRuleStatusNotice =
         <AnswerText text={d.answer} />
         <HeroBlock hero={d.hero} />
       </AnswerBlock>
-      {showRuleStatusNotice && <RuleStatusNotice checkedOn={d.checkedOn} />}
+      {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestAreaCheckedDate} />}
       <Byline
         author={d.author}
-        checkedOn={d.checkedOn}
+        checkedOn={oldestAreaCheckedDate}
         updatedOn={d.updatedOn}
         pathname={pathname}
       />
@@ -247,7 +254,7 @@ const showRuleStatusNotice =
         <strong class="callout__title" id="local-facts-heading">
           Local context for {d.areaName}{contextSubLabel ? ` (${contextSubLabel})` : ''}
         </strong>
-        <p style="font-size:var(--text-sm);">
+        <p class="u-text-sm">
           <strong>Postcodes covered on this page:</strong> {d.postcodes.join(', ')}
         </p>
         <ul>
@@ -324,7 +331,7 @@ const showRuleStatusNotice =
               ? `National Construction Code (NCC) climate zone ${nccZoneEntries[0].zone}`
               : `National Construction Code (NCC) climate zones ${nccZoneEntries.map((z) => z.zone).join(' and ')}`}
           </strong>
-          <p style="font-size: var(--text-sm); margin-bottom: 0.35rem;">
+          <p class="u-text-sm u-mb-tight">
             {nccZoneEntries.length === 1
               ? `Point checks at ${nccZoneEntries[0].places.join(', ')} fall in NCC climate zone ${nccZoneEntries[0].zone}.`
               : `Point checks fall in ${nccZoneEntries.map((z) => `NCC climate zone ${z.zone} at ${z.places.join(', ')}`).join('; and ')}.`}{' '}
@@ -337,7 +344,7 @@ const showRuleStatusNotice =
               ABCB Climate Map ↗
             </a>.
           </p>
-          <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 0;">
+          <p class="u-text-xs-muted u-mb-0">
             Attribution: {abcbDataSource?.data.attribution ?? 'Australian Building Codes Board (ABCB), CC BY 4.0.'}{' '}
             <a
               href={abcbDataSource?.data.url ?? 'https://data.gov.au/data/dataset/australian-climate-zone-map'}
@@ -355,18 +362,18 @@ const showRuleStatusNotice =
           <strong class="callout__title" id="council-programs-heading">
             Council and regional energy programs
           </strong>
-          <ul style="margin-bottom: 0;">
+          <ul class="u-mb-0">
             {resolvedPrograms.map((prog) => (
               <li
                 data-council-program={prog.name}
                 data-program-status={prog.status}
                 data-status-checked-on={prog.statusCheckedIso}
-                style="margin-bottom: 0.5rem;"
+                class="u-mb-2"
               >
                 <strong>{prog.name}</strong>
                 {prog.operator ? ` (${prog.operator})` : ''} —{' '}
                 <strong>Status: {prog.statusLabel}.</strong> {prog.statusNote}{' '}
-                <span style="font-size: var(--text-xs); color: var(--text-secondary);">
+                <span class="u-text-xs-muted">
                   Status checked {prog.statusCheckedStr} ·{' '}
                   <a href={prog.sourceUrl} target="_blank" rel="noopener noreferrer">
                     {prog.sourcePublisher} ↗

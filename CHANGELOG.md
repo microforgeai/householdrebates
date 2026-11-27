@@ -12,6 +12,12 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ## 27 Nov 2026
 
+- **Changed:** Updated homepage (`/`) title, H1, hero lead, audience buttons ("For my home" / "For my business" via zero-JS `#a=` links), and promoted the "Business upgrades" card to 2nd with the sourced 56 kW ducted business figure (`vic-veu-biz-rcac-ducted-gas-56kw`). Updated `/` SEO baseline (`title`, `h1`, `ogTitle` only). (prompt 46 Part A)
+- **Fixed:** Reworded the 1 July 2027 Solar Homes → VEU move from "currently legislated" to "the Victorian Government's announcement of 17 October 2026" across `solar-panel-rebate.mdx`, `veu-vs-solar-homes.mdx`, and `victoria.mdx`, citing `solarvic-pv-into-veu` (re-checked 27 Nov 2026). (prompt 46 Part B)
+- **Fixed:** Omitted combined VEU + Solar Homes hot water figures when no VEU hot water line (`RW-1`–`RW-4`) is Likely (fixing `T4_3515_solstice`), set `RD-1` to `Possibly` when `R4=other-not-sure` (C1), added single-split co-payment alongside multi-split co-payment on `RH-3` (C3), and removed duplicate `RD-2` safety note inside `RD-1` (C4). (prompt 46 Parts C–D)
+- **Added:** 16-case Playwright regression suite (`site/tests/e2e/p46-checker-cases.spec.ts`) comparing against `docs/review/2026-11-16/live-checker-tests-2026-11-16.json`. (prompt 46 Part E)
+- **Fixed:** Unified page-level "Figures checked" dates (`HomeLayout`, `GuideLayout`, `AreaLayout`) to the oldest figure `checkedOn` date on each page, and replaced all inline `style=""` attributes across 7 components/layouts with CSP-safe CSS classes (`0` inline styles in `site/dist`). (prompt 46 Part F)
+
 - **Changed:** Switched the second sentence of `IndependenceNotice.astro` on `SITE.flags.leadsEnabled` (Option B leads-off wording today so no page claims installers currently pay us while `PUBLIC_LEADS_ENABLED=false`, automatically reverting to the reviewed leads-on wording when enabled), and updated `about.mdx` ("Lead fee" bullet and `/about/` meta description + `seo-before.json` baseline, Part D) and `privacy.mdx` §1 (`version: 2026-11-27-v3`) to future/conditional tense. (prompt 45)
 - **Changed:** Marked Hostinger Mail as our planned email service provider in `privacy.mdx` §§4 and 8 while the alerts provider checklist item remains open (keeping France and Germany). (prompt 45)
 - **Added:** Unit test (`site/tests/unit/independence-notice.test.ts`) verifying both leads-off and leads-on independence notice variants, and updated Playwright phone layout assertions in `p42-ui-refresh.spec.ts`. (prompt 45)

@@ -29,15 +29,16 @@ function stripTags(html) {
 
 function extractMeta(html, attrName, attrValue) {
   const re1 = new RegExp(
-    `<meta\\s+${attrName}=["']${attrValue}["']\\s+content=["']([^"']*)["']`,
+    `<meta\\s+${attrName}=["']${attrValue}["']\\s+content=(?:"([^"]*)"|'([^']*)')`,
     'i',
   );
   const re2 = new RegExp(
-    `<meta\\s+content=["']([^"']*)["']\\s+${attrName}=["']${attrValue}["']`,
+    `<meta\\s+content=(?:"([^"]*)"|'([^']*)')\\s+${attrName}=["']${attrValue}["']`,
     'i',
   );
   const m = html.match(re1) ?? html.match(re2);
-  return m ? decodeEntities(m[1]).trim() : null;
+  const raw = m ? (m[1] ?? m[2] ?? '') : null;
+  return raw !== null ? decodeEntities(raw).trim() : null;
 }
 
 function extractCanonical(html) {

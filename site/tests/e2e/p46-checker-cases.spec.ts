@@ -21,7 +21,7 @@ function normLines(text: string): string[] {
   return text
     .replace(/\r\n/g, '\n')
     .split('\n')
-    .map((l) => l.trim())
+    .map((l) => l.trim().replace(/Checked \d{1,2} [A-Z][a-z]{2} 20\d\d/g, 'Checked <DATE>'))
     .filter((l) => l.length > 0);
 }
 

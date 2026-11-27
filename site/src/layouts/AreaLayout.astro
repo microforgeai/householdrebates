@@ -11,6 +11,7 @@ import Faq from '../components/Faq.astro';
 import LeadForm from '../components/LeadForm.astro';
 import SourceList from '../components/SourceList.astro';
 import RelatedLinks from '../components/RelatedLinks.astro';
+import TownsCovered from '../components/TownsCovered.astro';
 import Byline from '../components/Byline.astro';
 import { formatAuDate } from '../lib/dates';
 import { resolvePageFaqs } from '../lib/faqs';
@@ -40,6 +41,7 @@ export interface Props {
       noindex: boolean;
       related: string[];
       areaName: string;
+      areaGroup?: 'melbourne-hubs' | 'corridors' | 'regional';
       variant?: 'standard' | 'multi-town';
       towns?: string[];
       councils?: string[];
@@ -388,6 +390,13 @@ const showRuleStatusNotice =
       <div class="page-body" data-body>
         <slot />
       </div>
+
+      <TownsCovered
+        areaName={d.areaName}
+        areaSlug={d.slug}
+        areaGroup={d.areaGroup}
+        postcodes={d.postcodes}
+      />
 
       <section aria-labelledby="area-installers-heading">
         <h2 id="area-installers-heading">Participating installers covering {d.areaName}</h2>

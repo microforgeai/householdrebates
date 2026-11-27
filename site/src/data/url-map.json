@@ -1887,5 +1887,86 @@
     "factsCheckedOn": "14 Nov 2026",
     "checkedOn": "14 Nov 2026",
     "gated": false
+  },
+  {
+    "row": 75,
+    "url": "/victoria/benalla/",
+    "wave": 5,
+    "status": "new",
+    "template": "Area – regional council",
+    "question": "What energy rebates apply in Benalla and surrounds?",
+    "secondaryQuestions": [
+      "Which Benalla postcodes have no mains gas?",
+      "How does Regional + Cold affect ceiling insulation in Benalla?",
+      "Which VEU upgrades cover off-gas LPG homes in Benalla Rural City?"
+    ],
+    "internalLinks": [
+      "/victoria/lpg-homes/",
+      "/victoria/ceiling-insulation-rebate/",
+      "/victoria/heat-pump-rebate/",
+      "/victoria/shepparton/",
+      "/victoria/eligibility-checker/"
+    ],
+    "cta": "Eligibility checker (/victoria/eligibility-checker/). Quote form stays off.",
+    "priority": "P2",
+    "priorityAndIntent": "P2 · Intent: High (regional SC demand)",
+    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Benalla is a GMCA member but not in Goulburn Murray Solar Savers; no unverified council rebate claimed.",
+    "factsCheckedOn": "27 Nov 2026",
+    "checkedOn": "27 Nov 2026",
+    "gated": false
+  },
+  {
+    "row": 76,
+    "url": "/victoria/moira/",
+    "wave": 5,
+    "status": "new",
+    "template": "Area – regional council",
+    "question": "What energy rebates apply in Cobram, Yarrawonga, Numurkah and Moira Shire?",
+    "secondaryQuestions": [
+      "Which Moira Shire towns have mains gas vs no mains gas?",
+      "What VEU cooling and heating discounts apply along the Murray?",
+      "Does Regional + Cold apply to ceiling insulation in Moira Shire?"
+    ],
+    "internalLinks": [
+      "/victoria/air-conditioner-rebate/",
+      "/victoria/ceiling-insulation-rebate/",
+      "/victoria/lpg-homes/",
+      "/victoria/shepparton/",
+      "/victoria/eligibility-checker/"
+    ],
+    "cta": "Eligibility checker (/victoria/eligibility-checker/). Quote form stays off.",
+    "priority": "P2",
+    "priorityAndIntent": "P2 · Intent: High (regional SC demand)",
+    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Moira is a GMCA member but not in Goulburn Murray Solar Savers; no unverified council rebate claimed.",
+    "factsCheckedOn": "27 Nov 2026",
+    "checkedOn": "27 Nov 2026",
+    "gated": false
+  },
+  {
+    "row": 77,
+    "url": "/victoria/surf-coast/",
+    "wave": 5,
+    "status": "new",
+    "template": "Area – regional council",
+    "question": "What energy rebates apply in Torquay and the Surf Coast?",
+    "secondaryQuestions": [
+      "Which Surf Coast towns have mains gas vs no mains gas?",
+      "Why is the Surf Coast ceiling insulation discount smaller than inland Cold regions?",
+      "Does the Electric Homes Program cover Surf Coast Shire?"
+    ],
+    "internalLinks": [
+      "/victoria/geelong/",
+      "/victoria/renters/",
+      "/victoria/ceiling-insulation-rebate/",
+      "/victoria/heat-pump-rebate/",
+      "/victoria/eligibility-checker/"
+    ],
+    "cta": "Eligibility checker (/victoria/eligibility-checker/). Quote form stays off.",
+    "priority": "P2",
+    "priorityAndIntent": "P2 · Intent: High (regional SC demand)",
+    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Matches slug from docs/wave5-regional-plan.md. Postcode 3221 assigned to Surf Coast per check-postcodes.mjs.",
+    "factsCheckedOn": "27 Nov 2026",
+    "checkedOn": "27 Nov 2026",
+    "gated": false
   }
 ]

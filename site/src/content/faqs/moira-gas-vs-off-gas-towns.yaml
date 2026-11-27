@@ -1,0 +1,8 @@
+id: moira-gas-vs-off-gas-towns
+question: "Which Moira Shire towns have mains gas and which are off-gas under VEU?"
+answer: "VEU Table A records reticulated mains gas in Yarrawonga and Bundalong (3730), Cobram (3644 and PO-box 3643), Numurkah (3636), Strathmerton (3641), and Katunga (3640). Seven rural postcodes—Nathalia (3638), Barmah and Picola (3639), Tungamah (3728), Wunghnu (3635), Waaia (3637), Katamatite (3649), and St James (3727)—have no reticulated mains gas, and can claim VEU discounts for replacing LPG or electric systems."
+state: vic
+canonicalPage: /victoria/moira/
+sources:
+  - vic-veu-spec-v25
+checkedOn: 2026-11-27

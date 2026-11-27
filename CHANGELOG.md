@@ -12,6 +12,9 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ## 27 Nov 2026
 
+- **Fixed:** Fixed `extractMeta()` in `site/scripts/snapshot-seo.mjs` so meta descriptions containing apostrophes or quotes are captured in full, and regenerated `docs/design/p42/seo-before.json` for previously truncated entries. (prompt 50 Part 0)
+- **Changed:** Updated SEO titles and meta descriptions on 10 named pages for search intent (preserving every H1 with explicit `h1:` fields), added 5 search-intent body sections (including "Finding an accredited provider near you" and "Is there a rebate for a new gas heater?"), and strengthened `[data-body]` links to `/victoria/gas-hot-water-to-heat-pump/` and `/victoria/ducted-gas-to-ducted-reverse-cycle/` with prominent top links and before/after CSVs. (prompt 50)
+
 - **Added:** Released `/victoria/shepparton/` (row 48, sitemap 72 → 73 URLs) with GMCA-verified Goulburn Murray Solar Savers (`gmca-solar-savers` only), added server-rendered Victorian towns A–Z index on `/victoria/postcode/` (`+29.1 KB` gz, Lighthouse 95/100/100/100), documented Wave 5 regional councils plan (`docs/wave5-regional-plan.md`), and strengthened contextual in-body internal links to all 13 under-linked guides (all ≥ 9 unique in-body source pages; before/after CSVs in `docs/review/`). (prompt 49)
 
 - **Added:** Election-day copy kit behind a single `electionWatch.outcome` switch (`pending` default | `kept` | `under-review`) in `rule-status.json` + `election-copy.json` (11 surfaces including checker rules `RW-8`, `RH-9`, `RI-5` and Solar → VEU move), `ElectionCopy.astro`, `check-election.mjs` build guard, `docs/election/README.md` runbook, unit tests (`election-kit.test.ts`), and throwaway-build preview screenshots in `docs/design/p47/`. Byte-identical in `pending` mode. (prompt 47)

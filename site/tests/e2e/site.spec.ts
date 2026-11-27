@@ -416,7 +416,7 @@ test.describe('Household Rebates static site e2e', () => {
     await expect(footerAreas.locator('[data-footer-area-group="melbourne-hubs"] li')).toHaveCount(5);
     await expect(footerAreas.locator('[data-footer-area-group="regional"] li')).toHaveCount(6);
     await expect(footerAreas.locator('[data-footer-area-group="corridors-councils"] li')).toHaveCount(9);
-    await expect(footerAreas.locator('a')).toHaveCount(20);
+    await expect(footerAreas.locator('a')).toHaveCount(21);
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,

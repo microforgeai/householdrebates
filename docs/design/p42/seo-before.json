@@ -1,5 +1,5 @@
 {
-  "urlCount": 72,
+  "urlCount": 73,
   "pages": {
     "/": {
       "url": "https://householdrebates.com.au/",
@@ -1779,6 +1779,34 @@
         "Answer",
         "Answer",
         "Article",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "ListItem",
+        "ListItem",
+        "Organization",
+        "PropertyValue",
+        "Question",
+        "Question",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    "/victoria/shepparton/": {
+      "url": "https://householdrebates.com.au/victoria/shepparton/",
+      "title": "Shepparton Energy Rebates & VEU Guide | Household Rebates",
+      "description": "Greater Shepparton VEU ceiling insulation, reverse-cycle cooling, and hot water discounts, Hume provider counts, and Goulburn Murray Solar Savers.",
+      "canonical": "https://householdrebates.com.au/victoria/shepparton/",
+      "robots": "index,follow",
+      "h1": "Shepparton Energy Rebates & VEU Guide",
+      "ogTitle": "Shepparton Energy Rebates & VEU Guide | Household Rebates",
+      "ogImage": "https://householdrebates.com.au/og/area.png",
+      "twitterImage": "https://householdrebates.com.au/og/area.png",
+      "jsonLdTypes": [
+        "Answer",
+        "Answer",
+        "Answer",
         "BreadcrumbList",
         "FAQPage",
         "ListItem",

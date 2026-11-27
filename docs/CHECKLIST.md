@@ -25,6 +25,8 @@ Last updated: 27 Nov 2026. Tick with [x] as you go.
 - [x] 39 Metro hubs + Melbourne rescope, containment now a hard gate (34b1209)
 - [x] 33 Internal links, footer, LPG homes page (9262dd7)
 - [x] 40 Legal fixes #1-#28, facts held as <<...>> placeholders (48147b0)
+- [x] 45 Trust disclosure wording + Part D `/about/` meta description (deployed `20261127-1149-0963b02`)
+- [x] 46 Homes & businesses homepage, solar announced wording, checker C1–C4 fixes, 0 inline styles (on `feat/p46-home-business-checker`, pending review/merge)
 
 ## Guri – hand checks
 - [ ] Midday Power Saver page matches copy (1 Oct 2026, free 11am–2pm, opt in via retailer)

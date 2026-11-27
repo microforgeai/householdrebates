@@ -290,7 +290,7 @@ const upgradeCards = [
         <p class="gas-rule-card__text">
           Under the currently legislated Victorian rule from <strong>1 March 2027</strong>, an end-of-life mains gas water heater needing replacement switches to an efficient electric unit unless an exemption applies. Working gas units, repairs, bottled LPG, and existing gas heaters or cooktops are unaffected under the currently legislated 2027 rule.
         </p>
-        {showRuleStatusNotice && <RuleStatusNotice checkedOn={d.checkedOn} />}
+        {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
         <p class="gas-rule-card__action">
           <a class="btn btn--secondary" href="/victoria/gas-to-electric-hot-water-2027/">
             Read the 2027 rule &amp; exemptions →

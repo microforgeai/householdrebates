@@ -61,7 +61,7 @@ const { serverCountry, emailProviderAndCountry } = resolveLeadConsentEnv();
       <input type="hidden" name="pageUrl" value={Astro.url.pathname} />
       <input type="hidden" name="productBought" value="0" data-product-bought />
 
-      <div style="position:absolute;left:-9999px;" aria-hidden="true">
+      <div class="u-honeypot" aria-hidden="true">
         <label for="hr-website-hp">Website (leave blank)</label>
         <input type="text" id="hr-website-hp" name="website" tabindex="-1" autocomplete="off" />
       </div>
@@ -238,7 +238,7 @@ const { serverCountry, emailProviderAndCountry } = resolveLeadConsentEnv();
           </span>
         </label>
         <p
-          style="margin-bottom:0;font-size:var(--text-xs);color:var(--text-secondary);"
+          class="u-mb-0 u-text-xs-muted"
           data-consent-disclaimer
         >
           A quote does not guarantee a discount. The accredited provider checks eligibility and confirms any discount

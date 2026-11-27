@@ -374,7 +374,7 @@ describe('Rule-Change Email Alerts Backend (Prompt 29a)', () => {
       alertsConfig: makeLiveAlertsConfig(),
     });
 
-    const t0 = new Date('2026-11-14T10:00:00.000Z');
+    const t0 = new Date();
     const created1 = alertsRepo.subscribePending({
       email: 'valid@example.com.au',
       sourcePage: '/',

@@ -1,5 +1,13 @@
 ---
 import { SITE } from '../data/site';
+import { getIndependenceNoticePaymentSentence } from '../lib/independence-notice';
+
+export interface Props {
+  leadsEnabled?: boolean;
+}
+
+const { leadsEnabled = SITE.flags.leadsEnabled } = Astro.props;
+const paymentSentence = getIndependenceNoticePaymentSentence(leadsEnabled);
 ---
 
 <aside class="independence-notice" aria-label="Independence disclosure">
@@ -8,7 +16,7 @@ import { SITE } from '../data/site';
       <strong>Not a government website.</strong> Independent guide run by {SITE.publisher.legalName} (ABN {SITE.publisher.abn}).
     </span>
     <span>
-      Installers pay us for enquiries, and we only show installers who pay us, not every installer in your area.{' '}
+      {paymentSentence}{' '}
       <a href="/about/#how-we-are-paid">How we're paid</a>.
     </span>
   </div>

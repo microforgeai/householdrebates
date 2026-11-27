@@ -1,6 +1,6 @@
 # Household Rebates – Go-Live Checklist
 
-Last updated: 15 Nov 2026. Tick with [x] as you go.
+Last updated: 27 Nov 2026. Tick with [x] as you go.
 
 ## Done (local branches, not pushed)
 - [x] 24 Election notice
@@ -39,6 +39,7 @@ Last updated: 15 Nov 2026. Tick with [x] as you go.
 
 ## Before go-live (each needs Guri's yes)
 - [ ] Decide: review enough, or short fixed-fee lawyer check
+- [ ] Lawyer checks the independence notice wording (both variants)
 - [x] VPS country confirmed: Kuala Lumpur, Malaysia, named in privacy policy (07764cc)
 - [x] Mailbox retention picked: 24 months (07764cc)
 - [ ] Set Hostinger Mail auto-delete to 24 months

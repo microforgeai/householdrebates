@@ -668,6 +668,27 @@ export function evaluateWithCatalog(
     if (gSchedRule) rawOutcomeLines.push(makeIneligible(gSchedRule, 'N-SCHED'));
   }
 
+  // Prompt 46 Part C (IB-8 C2): only show combined VEU + Solar Homes hot water figures
+  // when at least one VEU hot water line (RW-1..RW-4) is Likely.
+  const COMBINED_HW_FIGURE_IDS = new Set([
+    'vic-hw-combined-solar-homes',
+    'vic-hw-combined-solar-homes-local',
+    'vic-hw-combined-solarvic-other',
+    'vic-hw-combined-solarvic-local',
+  ]);
+  const VEU_HW_LIKELY_RULE_IDS = new Set(['RW-1', 'RW-2', 'RW-3', 'RW-4']);
+  const hasLikelyVeuHotWater = rawOutcomeLines.some(
+    (l) => VEU_HW_LIKELY_RULE_IDS.has(l.ruleId) && l.status === 'likely',
+  );
+  if (!hasLikelyVeuHotWater) {
+    for (const line of rawOutcomeLines) {
+      if (line.figureIds.some((id) => COMBINED_HW_FIGURE_IDS.has(id))) {
+        line.figureIds = line.figureIds.filter((id) => !COMBINED_HW_FIGURE_IDS.has(id));
+        line.figures = line.figures.filter((f) => !COMBINED_HW_FIGURE_IDS.has(f.id));
+      }
+    }
+  }
+
   const rd2Banner = banners.find((b) => b.ruleId === 'RD-2');
   if (rd2Banner?.message) {
     rawOutcomeLines.find((l) => l.ruleId === 'RD-1')?.notes.push(rd2Banner.message.text);

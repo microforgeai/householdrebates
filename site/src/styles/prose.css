@@ -2516,3 +2516,44 @@ li {
     display: block;
   }
 }
+
+/* Victorian towns A-Z server-rendered index (Prompt 49 Part B) */
+.towns-az {
+  margin-top: var(--space-8);
+}
+
+.towns-az__groups {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.towns-az__letter {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-surface);
+}
+
+.towns-az__letter > summary {
+  cursor: pointer;
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.towns-az__list {
+  list-style: none;
+  margin: var(--space-2) 0 var(--space-2);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.35rem var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.towns-az__list li {
+  margin: 0;
+}

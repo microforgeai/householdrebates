@@ -8,6 +8,7 @@ import HeroBlock, { type HeroValue } from '../components/HeroBlock.astro';
 import RuleStatusNotice from '../components/RuleStatusNotice.astro';
 import EligibilityChecker from '../components/EligibilityChecker.astro';
 import PostcodeLookup from '../components/PostcodeLookup.astro';
+import TownsAzIndex from '../components/TownsAzIndex.astro';
 import RunningCostsPicker from '../components/RunningCostsPicker.astro';
 import HwSizeGuide from '../components/HwSizeGuide.astro';
 import GasExitPlanner from '../components/GasExitPlanner.astro';
@@ -105,7 +106,12 @@ const showRuleStatusNotice =
     {!isCheckerPage && showRuleStatusNotice && <RuleStatusNotice checkedOn={effectiveCheckedOn} />}
 
     {d.slug === 'eligibility-checker' && <EligibilityChecker state="vic" />}
-    {d.slug === 'postcode' && <PostcodeLookup />}
+    {d.slug === 'postcode' && (
+      <>
+        <PostcodeLookup />
+        <TownsAzIndex />
+      </>
+    )}
     {d.slug === 'gas-vs-heat-pump-running-costs' && <RunningCostsPicker />}
     {d.slug === 'heat-pump-hot-water-size-guide' && <HwSizeGuide />}
     {d.slug === 'get-off-gas-planner' && <GasExitPlanner />}

@@ -1,0 +1,99 @@
+---
+import { getCollection } from 'astro:content';
+import postcodesJson from '../data/postcodes.json';
+import { isUrlEnabled } from '../lib/rollout';
+
+interface PostcodeRow {
+  postcode: string;
+  localitiesList?: string[];
+  dwellings_2021?: number;
+  notes?: string;
+}
+
+const allAreas = await getCollection('areas', (a) => !a.data.noindex);
+const postcodeToArea = new Map<string, { url: string; name: string }>();
+for (const area of allAreas) {
+  const url = `/victoria/${area.data.slug}/`;
+  if (!isUrlEnabled(url)) continue;
+  for (const pc of area.data.postcodes) {
+    if (!postcodeToArea.has(pc)) {
+      postcodeToArea.set(pc, { url, name: area.data.areaName });
+    }
+  }
+}
+
+interface TownEntry {
+  name: string;
+  postcode: string;
+  areaUrl?: string;
+  areaName?: string;
+}
+
+const rows = Object.values(postcodesJson.rows as Record<string, PostcodeRow>);
+const seen = new Set<string>();
+const entries: TownEntry[] = [];
+
+for (const row of rows) {
+  if (!row.dwellings_2021 || row.dwellings_2021 <= 0) continue;
+  if (row.notes && /po box|non-residential/i.test(row.notes)) continue;
+  const locs = row.localitiesList ?? [];
+  const area = postcodeToArea.get(row.postcode);
+  for (const loc of locs) {
+    const name = loc.trim();
+    if (!name) continue;
+    const key = `${name.toLowerCase()}|${row.postcode}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    entries.push({
+      name,
+      postcode: row.postcode,
+      areaUrl: area?.url,
+      areaName: area?.name,
+    });
+  }
+}
+
+entries.sort((a, b) => a.name.localeCompare(b.name, 'en-AU') || a.postcode.localeCompare(b.postcode));
+
+const grouped = new Map<string, TownEntry[]>();
+for (const entry of entries) {
+  const letter = entry.name[0]?.toUpperCase() ?? '#';
+  const bucket = grouped.get(letter) ?? [];
+  bucket.push(entry);
+  grouped.set(letter, bucket);
+}
+
+const letters = [...grouped.keys()].sort((a, b) => a.localeCompare(b, 'en-AU'));
+---
+
+<section class="towns-az" aria-labelledby="victorian-towns-az-heading" data-towns-az>
+  <h2 id="victorian-towns-az-heading">Victorian towns and suburbs A–Z</h2>
+  <p class="u-text-sm-muted">
+    Browse {entries.length.toLocaleString('en-AU')} Victorian residential localities from VEU Specifications v{postcodesJson.specVersion} Table A (excluding PO-box postcodes). Select any locality to pre-fill your postcode in the Eligibility Checker.
+  </p>
+  <div class="towns-az__groups">
+    {letters.map((letter) => {
+      const list = grouped.get(letter) ?? [];
+      return (
+        <details class="towns-az__letter" open={letter === 'A'}>
+          <summary>
+            <strong>{letter}</strong> ({list.length})
+          </summary>
+          <ul class="towns-az__list">
+            {list.map((t) => (
+              <li>
+                <a href={`/victoria/eligibility-checker/?pc=${t.postcode}`}>{t.name}</a> {t.postcode}
+                {t.areaUrl && t.areaName && (
+                  <>
+                    {' · '}
+                    <a href={t.areaUrl}>{t.areaName}</a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        </details>
+      );
+    })}
+  </div>
+</section>

@@ -12,6 +12,8 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ## 27 Nov 2026
 
+- **Added:** Released `/victoria/shepparton/` (row 48, sitemap 72 → 73 URLs) with GMCA-verified Goulburn Murray Solar Savers (`gmca-solar-savers` only), added server-rendered Victorian towns A–Z index on `/victoria/postcode/` (`+29.1 KB` gz, Lighthouse 95/100/100/100), documented Wave 5 regional councils plan (`docs/wave5-regional-plan.md`), and strengthened contextual in-body internal links to all 13 under-linked guides (all ≥ 9 unique in-body source pages; before/after CSVs in `docs/review/`). (prompt 49)
+
 - **Added:** Election-day copy kit behind a single `electionWatch.outcome` switch (`pending` default | `kept` | `under-review`) in `rule-status.json` + `election-copy.json` (11 surfaces including checker rules `RW-8`, `RH-9`, `RI-5` and Solar → VEU move), `ElectionCopy.astro`, `check-election.mjs` build guard, `docs/election/README.md` runbook, unit tests (`election-kit.test.ts`), and throwaway-build preview screenshots in `docs/design/p47/`. Byte-identical in `pending` mode. (prompt 47)
 
 - **Changed:** Updated homepage (`/`) title, H1, hero lead, audience buttons ("For my home" / "For my business" via zero-JS `#a=` links), and promoted the "Business upgrades" card to 2nd with the sourced 56 kW ducted business figure (`vic-veu-biz-rcac-ducted-gas-56kw`). Updated `/` SEO baseline (`title`, `h1`, `ogTitle` only). (prompt 46 Part A)

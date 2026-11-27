@@ -44,7 +44,7 @@ test.describe('Prompt 42 UI refresh & quick SEO fixes', () => {
     expect(res.headers()['content-type']).toContain('image/png');
   });
 
-  test('H1 top is <= 300px and IndependenceNotice is visible, <= 4 lines, >= 13px, non-sticky, and exact wording at 375x812', async ({
+  test('H1 top is <= 300px and IndependenceNotice is visible, <= 5 lines, >= 13px, non-sticky, and exact wording at 375x812', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });

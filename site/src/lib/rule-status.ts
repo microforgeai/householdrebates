@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import rawRuleStatus from '../data/rule-status.json';
 import { assertFigureNotStale, daysBetween, formatAuDate, formatAuLongDate } from './dates';
+import { getElectionCopyText } from './election-copy';
 
 const ISO_DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected YYYY-MM-DD');
 
@@ -24,6 +25,9 @@ export function hasVicElectionFigure(figurePrograms: Iterable<string>): boolean 
 export const RuleStatusSchema = z.object({
   electionWatch: z.object({
     status: z.enum(['pending', 'rechecked-unchanged', 'rechecked-changed']),
+    outcome: z.enum(['pending', 'kept', 'under-review']).default('pending'),
+    verifiedOn: ISO_DATE.nullable().optional(),
+    verifiedBy: z.string().nullable().optional(),
     electionDate: ISO_DATE,
     caretakerFrom: ISO_DATE,
     recheckFrom: ISO_DATE,
@@ -90,6 +94,15 @@ export function resolveElectionWatchNotice(
       message: `Re-checked after the ${formatAuDate(ew.electionDate)} election on ${formatAuDate(recheckRef)}: no change to these rules yet.`,
       sourceId: ew.sourceId,
       checkedOnFormatted: formatAuDate(recheckRef),
+    };
+  }
+
+  if (ew.outcome === 'kept' || ew.outcome === 'under-review') {
+    return {
+      visible: true,
+      message: getElectionCopyText('home-election-notice', ew.outcome),
+      sourceId: ew.sourceId,
+      checkedOnFormatted: formatAuDate(ew.verifiedOn ?? ew.checkedOn),
     };
   }
 

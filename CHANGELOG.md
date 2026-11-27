@@ -12,6 +12,8 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ## 27 Nov 2026
 
+- **Added:** Election-day copy kit behind a single `electionWatch.outcome` switch (`pending` default | `kept` | `under-review`) in `rule-status.json` + `election-copy.json` (11 surfaces including checker rules `RW-8`, `RH-9`, `RI-5` and Solar → VEU move), `ElectionCopy.astro`, `check-election.mjs` build guard, `docs/election/README.md` runbook, unit tests (`election-kit.test.ts`), and throwaway-build preview screenshots in `docs/design/p47/`. Byte-identical in `pending` mode. (prompt 47)
+
 - **Changed:** Updated homepage (`/`) title, H1, hero lead, audience buttons ("For my home" / "For my business" via zero-JS `#a=` links), and promoted the "Business upgrades" card to 2nd with the sourced 56 kW ducted business figure (`vic-veu-biz-rcac-ducted-gas-56kw`). Updated `/` SEO baseline (`title`, `h1`, `ogTitle` only). (prompt 46 Part A)
 - **Fixed:** Reworded the 1 July 2027 Solar Homes → VEU move from "currently legislated" to "the Victorian Government's announcement of 17 October 2026" across `solar-panel-rebate.mdx`, `veu-vs-solar-homes.mdx`, and `victoria.mdx`, citing `solarvic-pv-into-veu` (re-checked 27 Nov 2026). (prompt 46 Part B)
 - **Fixed:** Omitted combined VEU + Solar Homes hot water figures when no VEU hot water line (`RW-1`–`RW-4`) is Likely (fixing `T4_3515_solstice`), set `RD-1` to `Possibly` when `R4=other-not-sure` (C1), added single-split co-payment alongside multi-split co-payment on `RH-3` (C3), and removed duplicate `RD-2` safety note inside `RD-1` (C4). (prompt 46 Parts C–D)

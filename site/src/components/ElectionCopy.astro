@@ -1,0 +1,29 @@
+---
+import { getElectionCopyText, getElectionOutcome, type ElectionOutcome } from '../lib/election-copy';
+
+export interface Props {
+  id: string;
+  outcome?: ElectionOutcome;
+}
+
+const { id, outcome = getElectionOutcome() } = Astro.props;
+const variantText = getElectionCopyText(id, outcome);
+const hasSlot = Astro.slots.has('default');
+---
+
+{outcome === 'pending' && hasSlot ? (
+  <slot />
+) : outcome === 'pending' ? (
+  <p>{variantText}</p>
+) : hasSlot ? (
+  <>
+    <p class="callout callout--info" data-election-copy={id} data-election-outcome={outcome}>
+      {variantText}
+    </p>
+    <slot />
+  </>
+) : (
+  <p class="callout callout--info" data-election-copy={id} data-election-outcome={outcome}>
+    {variantText}
+  </p>
+)}

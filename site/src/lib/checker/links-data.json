@@ -427,6 +427,11 @@
       "specHref": "/victoria/renters/",
       "external": false
     },
+    "concession-card-holders": {
+      "label": "Victorian energy concessions for card holders",
+      "specHref": "/victoria/concession-card-holders/",
+      "external": false
+    },
     "landlords-2027": {
       "label": "Read the guide for landlords and 2027 rental standards",
       "specHref": "/victoria/landlords-rental-standards-2027/",

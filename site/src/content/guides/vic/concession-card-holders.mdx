@@ -1,19 +1,27 @@
 ---
-title: "Energy Rebates for Concession Card Holders in Victoria"
-description: "Victorian energy concessions and VEU discounts for Pensioner, Health Care, and DVA Gold card holders, plus the free Energy Assistance Program."
+title: "Victorian Energy Concessions & Rebates for Card Holders"
+h1: "Victorian Energy Concessions for Card Holders"
+description: "Winter gas, non-mains and excess gas concessions, how to apply through your retailer, and VEU discounts for Pensioner, Health Care and DVA card holders."
 state: vic
 section: rebates
 slug: concession-card-holders
 navGroup: audience
 mapRow: 38
-answer: "Eligible Victorian Pensioner Concession Card, Health Care Card, and DVA Gold Card holders receive an Annual Electricity Concession rate of <Money id=\"vic-concession-electricity-rate\" /> off eligible usage and service charges (plus a matching winter gas concession rate), alongside upfront VEU appliance discounts. VEU product pages apply no income test, while owner-occupiers below the Solar Homes household income cap can combine hot water rebates or apply for solar PV support. For free one-on-one help checking missing concessions or payment difficulty support, contact the Victorian Government's Energy Assistance Program."
+answer: "Victorian energy concessions reduce electricity, mains gas, and non-mains energy bills for eligible Pensioner Concession Card, Health Care Card, and DVA Gold Card holders—with ongoing Annual Electricity and Winter Gas discounts of <Money id=\"vic-concession-electricity-rate\" /> applied directly by your energy retailer. Card holders may also be eligible for upfront Victorian Energy Upgrades (VEU) appliance discounts with no income test, Solar Homes rebates if under the income cap, and free bill help through the Energy Assistance Program."
 author: "Gurinder Singh"
 publishedOn: 2026-11-13
-updatedOn: 2026-11-14
-checkedOn: 2026-11-14
+updatedOn: 2026-11-27
+checkedOn: 2026-11-27
 sources:
   - dffh-electricity-concession
   - dffh-winter-gas-concession
+  - dffh-non-mains-concession
+  - dffh-excess-gas-concession
+  - dffh-excess-electricity-concession
+  - dffh-medical-cooling-concession
+  - dffh-life-support-concession
+  - dffh-urgs
+  - ewov-concessions
   - energyvic-energy-assistance
   - energyvic-heating-cooling
   - energyvic-hot-water
@@ -25,6 +33,11 @@ figures:
   - vic-concession-electricity-excluded
   - vic-concession-gas-rate
   - vic-concession-gas-excluded
+  - vic-concession-excess-gas-threshold
+  - vic-concession-non-mains-range
+  - vic-concession-medical-cooling-rate
+  - vic-urgs-max-per-utility
+  - vic-urgs-max-single-source
   - vic-solar-homes-income-cap
 faq:
   - concession-veu-income-test
@@ -45,21 +58,42 @@ hero:
   label: Annual Electricity Concession rate (DFFH)
 ---
 
-## Ongoing electricity and winter gas bill concessions
+## Which energy concessions can I get?
 
-Households holding a valid **Pensioner Concession Card**, **Health Care Card**, or **DVA Gold Card** can register their card with their energy retailer for two ongoing Victorian concessions:
+The Department of Families, Fairness and Housing (DFFH) administers Victoria's energy concessions for account holders with a valid **Pensioner Concession Card**, **Health Care Card**, or **Veterans' Affairs Gold Card**. Eligible homeowners and <a href="/victoria/renters/">Victorian renters</a> whose names are on the energy account may be eligible for the following current concessions:
 
-- **Annual Electricity Concession:** <Money id="vic-concession-electricity-rate" /> off household electricity usage and service charges year-round, calculated after the first <Money id="vic-concession-electricity-excluded" /> of annual electricity bills (<SourceLink id="dffh-electricity-concession" label="DFFH — Annual electricity concession" />).
-- **Winter Gas Concession:** <Money id="vic-concession-gas-rate" /> off mains gas usage and service charges between **1 May and 31 October**, calculated after the first <Money id="vic-concession-gas-excluded" /> of winter gas bills (<SourceLink id="dffh-winter-gas-concession" label="DFFH — Winter gas concession" />).
+- **Annual Electricity Concession:** <Money id="vic-concession-electricity-rate" /> off domestic mains electricity usage and service costs year-round, calculated after retailer discounts and solar credits and excluding the first <Money id="vic-concession-electricity-excluded" /> of annual bills. Register your card with your electricity retailer (<SourceLink id="dffh-electricity-concession" label="DFFH — Annual electricity concession" />).
+- **Winter Gas Concession:** <Money id="vic-concession-gas-rate" /> off domestic mains gas usage and service costs from **1 May to 31 October**, calculated after retailer discounts and excluding the first <Money id="vic-concession-gas-excluded" /> of winter bills. Register your card with your gas retailer (<SourceLink id="dffh-winter-gas-concession" label="DFFH — Winter gas concession" />).
+- **Excess Gas Concession:** Continues the <Money id="vic-concession-gas-rate" /> discount on domestic mains gas charges above <Money id="vic-concession-excess-gas-threshold" /> across the **1 May to 31 October 2026** winter period. Your gas retailer sends an application form when your charges approach the limit; sign the domestic-use declaration and send it to DFFH, which advises your retailer (<SourceLink id="dffh-excess-gas-concession" label="DFFH — Excess gas concession" />).
+- **Excess Electricity Concession:** Continues the <Money id="vic-concession-electricity-rate" /> discount on domestic mains electricity bills once annual charges pass DFFH's yearly high-bill limit. Your electricity retailer sends the domestic-use declaration form to submit to DFFH; households already receiving the Life Support or Medical Cooling concession receive it automatically without a separate form (<SourceLink id="dffh-excess-electricity-concession" label="DFFH — Excess electricity concession" />).
+- **Non-Mains Energy Concession:** An annual rebate of <Money id="vic-concession-non-mains-range" /> per eligible fuel type (2026 calendar year tiers, based on yearly spend) for card holders using bottled LPG, firewood (as the sole source of fixed heating), heating oil, embedded-network electricity, or off-grid generator fuel. Apply online through the Victorian concessions and allowances portal with your invoices (<SourceLink id="dffh-non-mains-concession" label="DFFH — Non-mains energy concession" />).
+- **Medical Cooling Concession:** An extra <Money id="vic-concession-medical-cooling-rate" /> off domestic mains electricity usage and service costs from **1 November to 30 April**, paid on top of the Annual Electricity Concession, where a card holder or household member has a doctor-confirmed condition affecting temperature regulation (pre-approved conditions include Multiple Sclerosis, Lymphoedema, Parkinson's disease, Fibromyalgia, Post-polio Syndrome/Poliomyelitis, and Motor Neurone Disease; other conditions are assessed by DFFH). Request the medical confirmation form from your retailer or the Concessions Information Line on **1800 658 521** (<SourceLink id="dffh-medical-cooling-concession" label="DFFH — Medical cooling concession" />).
+- **Life Support Concession:** Reduces electricity bills for card holders using an approved home life-support machine (oxygen concentrators, intermittent peritoneal dialysis machines, or haemodialysis machines, which also attract a water concession). On mains electricity, the concession covers the cost of **1,880 kWh per year** (470 kWh per quarter) at your retailer's general domestic tariff; apply through your retailer with a doctor-signed form, or through DFFH's Non-Mains Life Support pathway if you are on an embedded network or generator (<SourceLink id="dffh-life-support-concession" label="DFFH — Life support concession" />).
+- **Utility Relief Grant Scheme (URGS):** One-off hardship relief of <Money id="vic-urgs-max-per-utility" /> per utility type over two years—or <Money id="vic-urgs-max-single-source" /> over two years if electricity is your single source of energy—for overdue mains or non-mains bills during a temporary financial crisis. Available to eligible card holders and low-income households without a card (<SourceLink id="dffh-urgs" label="DFFH — Utility relief grant scheme" />).
 
-If you switch heating, hot water, and cooking off mains gas completely (<LinkIfEnabled href="/victoria/get-off-gas-planner/">see our Get-Off-Gas Planner</LinkIfEnabled>), your gas bills and Winter Gas Concession stop once your gas account closes, while the Annual Electricity Concession continues across your electric load. Both homeowners and <a href="/victoria/renters/">Victorian renters</a> whose names are on the energy account can claim these concessions.
+## How to apply through your energy retailer
 
-## Appliance upgrade discounts: VEU vs Solar Homes
+For mains electricity and mains gas concessions, you apply directly through your energy retailer—by phone or through your retailer's online account portal—not through this website. Every Victorian energy retailer applies the state concessions once you register your card, including large retailers such as Origin, AGL, and EnergyAustralia.
 
-Concession card holders can access appliance upgrades through two separate Victorian programs (<a href="/victoria/veu-vs-solar-homes/">compare VEU vs Solar Homes</a>):
+- **Match your card and account details:** Your name, address, Customer Reference Number (CRN), and card expiry date must match the account holder details held by your retailer so they can verify your card with Centrelink or DVA (<SourceLink id="ewov-concessions" label="EWOV — Concessions and grants fact sheet" />).
+- **Backdating missed concessions:** If you held a valid card but the concession was not applied, ask your retailer to backdate it—eligible concessions can be backdated for up to **12 months** (or from your card start date if more recent) (<SourceLink id="dffh-electricity-concession" label="DFFH — Annual electricity concession" />; <SourceLink id="ewov-concessions" label="EWOV — Concessions and grants fact sheet" />).
+- **Embedded networks:** If you live in an apartment building, retirement village, or caravan park supplied through an embedded network, your electricity is treated as non-mains—apply through DFFH's online concessions portal under the Non-Mains Energy Concession rather than a standard mains retailer.
+- **If a retailer has not applied your concession:** Contact your retailer first to check your card details and renewal date. For general concession questions or claim follow-ups, call the **Victorian Concessions Information Line** on **1800 658 521**. If your retailer still does not fix a billing or backdating error, contact the **Energy and Water Ombudsman Victoria (EWOV)** on **1800 500 509** for free, independent dispute resolution (<SourceLink id="ewov-concessions" label="EWOV — Concessions and grants fact sheet" />).
 
-- **Victorian Energy Upgrades (VEU):** Energy Victoria's heating, cooling, and hot water pages apply **no household income test** (<SourceLink id="energyvic-heating-cooling" label="Energy Victoria — Heating and cooling discounts" />; <SourceLink id="energyvic-hot-water" label="Energy Victoria — Hot water system discounts" />)—including upgrades such as <a href="/victoria/electric-heater-to-reverse-cycle/">replacing a fixed electric resistance heater with a reverse-cycle split system</a>. Watch out for uninvited callers claiming "free pensioner upgrades"—every VEU upgrade still carries a mandatory co-payment, and cold calling is banned (<a href="/victoria/veu-scams-cold-calls/">read our VEU scams guide</a>).
-- **Solar Homes Program:** Eligible owner-occupiers with combined household income under <Money id="vic-solar-homes-income-cap" /> (<SourceLink id="solarvic-income-cap-news" label="Solar Victoria — Targeted assistance update" />) can apply for hot water or rooftop solar PV rebates.
+## Using bottled LPG, wood or an embedded network?
+
+Households without mains gas or mains electricity cannot receive the standard mains concessions through a utility retailer, so DFFH pays the **Non-Mains Energy Concession** directly to your bank account once a year based on your invoices—covering bottled LPG, firewood (when it is your only fixed heater, with a statutory declaration), heating oil, embedded-network electricity, and off-grid generator fuel (<SourceLink id="dffh-non-mains-concession" label="DFFH — Non-mains energy concession" />). Applications for a calendar year stay open until **31 December of the following year** in DFFH's online portal.
+
+If you are considering replacing bottled LPG appliances with electric heat pumps, split systems, or an induction cooktop, see our <a href="/victoria/lpg-homes/">bottled LPG homes VEU discounts guide</a> for the upgrade rules that apply off mains gas.
+
+## Concessions and VEU discounts together
+
+Ongoing bill concessions sit alongside appliance upgrade support—you do not lose your bill concessions by upgrading appliances. If you switch heating, hot water, and cooking off mains gas completely (<LinkIfEnabled href="/victoria/get-off-gas-planner/">see our Get-Off-Gas Planner</LinkIfEnabled>), your Winter Gas Concession ends when your gas account closes, while the Annual Electricity Concession continues year-round across your electric load (<a href="/victoria/gas-vs-heat-pump-running-costs/">compare published running-cost savings</a>).
+
+Concession card holders may also be eligible for appliance upgrades under two separate Victorian programs (<a href="/victoria/veu-vs-solar-homes/">compare VEU vs Solar Homes</a>):
+
+- **Victorian Energy Upgrades (VEU):** Energy Victoria's heating, cooling, and hot water pages apply **no household income test** (<SourceLink id="energyvic-heating-cooling" label="Energy Victoria — Heating and cooling discounts" />; <SourceLink id="energyvic-hot-water" label="Energy Victoria — Hot water system discounts" />)—including upgrades such as <a href="/victoria/electric-heater-to-reverse-cycle/">replacing a fixed electric resistance heater with a reverse-cycle split system</a>, <a href="/victoria/electric-hot-water-to-heat-pump/">upgrading an electric storage tank to a heat pump</a>, and <a href="/victoria/other-veu-discounts/">other VEU appliance and showerhead discounts</a>. Watch out for uninvited callers claiming "free pensioner upgrades"—major VEU upgrades carry a mandatory customer co-payment, and cold calling is banned (<a href="/victoria/veu-scams-cold-calls/">read our VEU scams guide</a>).
+- **Solar Homes Program:** Eligible owner-occupiers with combined household income under <Money id="vic-solar-homes-income-cap" /> (<SourceLink id="solarvic-income-cap-news" label="Solar Victoria — Targeted assistance update" />) may be eligible for hot water or rooftop solar PV rebates.
 
 <Callout type="warning" title="Seniors: avoid pressure sales">
   <ul>
@@ -69,8 +103,12 @@ Concession card holders can access appliance upgrades through two separate Victo
   </ul>
 </Callout>
 
-## Free bill and concession help: Energy Assistance Program
+## Bill help beyond concessions
 
-The **Energy Assistance Program** provides free Victorian Government help for concession holders and households experiencing bill stress—checking that your retailer has applied your concessions, comparing energy plans, and arranging payment-difficulty support (<SourceLink id="energyvic-energy-assistance" label="Energy Victoria — Energy Assistance Program" />). To check appliance discounts for your home, open the <a href="/victoria/eligibility-checker/">Victoria Rebate Eligibility Checker</a>.
+If your energy bills are overdue or hard to manage even with concessions applied, three Victorian Government and retailer supports are available:
 
-Concession households replacing older electric storage tanks can check <a href="/victoria/electric-hot-water-to-heat-pump/">electric hot water to heat pump discounts</a> alongside <a href="/victoria/other-veu-discounts/">other VEU discounts on showerheads, appliances, and in-home displays</a>.
+- **Utility Relief Grant Scheme (URGS):** Covers overdue mains electricity, gas, or water bills (<Money id="vic-urgs-max-per-utility" /> per utility type over two years, or <Money id="vic-urgs-max-single-source" /> for a single-source energy home) when you face a temporary financial crisis such as a job loss, unexpected essential costs, family violence, or housing costs above 30% of income. Ask your retailer to start a mains application, or call **1800 658 521** for non-mains utility relief (<SourceLink id="dffh-urgs" label="DFFH — Utility relief grant scheme" />).
+- **Energy Assistance Program:** A free Victorian Government service that checks whether your retailer has applied every concession you may be eligible for, helps you compare energy plans, and works with your retailer to arrange payment difficulty assistance such as payment plans or debt relief (<SourceLink id="energyvic-energy-assistance" label="Energy Victoria — Energy Assistance Program" />).
+- **Retailer payment difficulty support:** Victorian energy retailers must offer payment-difficulty assistance if you are struggling to pay an energy bill. Contact your retailer early or ask the Energy Assistance Program to help speak with them.
+
+To see which upfront VEU and Solar Homes appliance discounts fit your property, open the <a href="/victoria/eligibility-checker/">Victoria Rebate Eligibility Checker</a>.

@@ -281,6 +281,7 @@ export type LinkKey =
   | 'veu-scams'
   | 'retrospective-discount'
   | 'renters'
+  | 'concession-card-holders'
   | 'landlords-2027'
   | 'new-homes-2027'
   | 'apartments-and-units'

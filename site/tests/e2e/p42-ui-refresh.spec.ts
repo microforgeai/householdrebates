@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
 const EXPECTED_NOTICE_TEXT =
-  "Not a government website. Independent guide run by Agenor Services Pty Ltd (ABN 29 644 447 263).Installers pay us for enquiries, and we only show installers who pay us, not every installer in your area. How we're paid.";
+  "Not a government website. Independent guide run by Agenor Services Pty Ltd (ABN 29 644 447 263).Quote service not open yet, so no installer pays us. When it opens, installers will pay us for enquiries and we'll only show those who pay us. How we're paid.";
 
 const KEY_PAGES = [
   '/',
@@ -87,7 +87,8 @@ test.describe('Prompt 42 UI refresh & quick SEO fixes', () => {
       expect(layout.noticePosition, `Notice non-sticky on ${url}`).not.toBe('sticky');
       expect(layout.noticePosition, `Notice non-fixed on ${url}`).not.toBe('fixed');
       expect(layout.noticeFontSize, `Notice font >= 13px on ${url}`).toBeGreaterThanOrEqual(13);
-      expect(layout.noticeLines, `Notice <= 4 lines on ${url}`).toBeLessThanOrEqual(4);
+      // Prompt 45 Option B wraps to 5 lines at 375px while leads are off (reverts to 4 lines when leads are on)
+      expect(layout.noticeLines, `Notice <= 5 lines on ${url}`).toBeLessThanOrEqual(5);
       expect(layout.noticeText, `Exact notice wording on ${url}`).toBe(EXPECTED_NOTICE_TEXT);
     }
   });

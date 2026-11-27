@@ -10,6 +10,13 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ---
 
+## 27 Nov 2026
+
+- **Changed:** Switched the second sentence of `IndependenceNotice.astro` on `SITE.flags.leadsEnabled` (Option B leads-off wording today so no page claims installers currently pay us while `PUBLIC_LEADS_ENABLED=false`, automatically reverting to the reviewed leads-on wording when enabled), and updated `about.mdx` ("Lead fee" bullet) and `privacy.mdx` §1 (`version: 2026-11-27-v3`) to future/conditional tense. (prompt 45)
+- **Changed:** Marked Hostinger Mail as our planned email service provider in `privacy.mdx` §§4 and 8 while the alerts provider checklist item remains open (keeping France and Germany). (prompt 45)
+- **Added:** Unit test (`site/tests/unit/independence-notice.test.ts`) verifying both leads-off and leads-on independence notice variants, and updated Playwright phone layout assertions in `p42-ui-refresh.spec.ts`. (prompt 45)
+- **Docs:** Added Australian Consumer Law accuracy item for both independence notice variants and the `privacy.mdx` §1 change to `docs/lawyer-pack.md`, and added the matching go-live checklist item in `docs/CHECKLIST.md`. (prompt 45)
+
 ## 15 Nov 2026
 
 **Live release:** `20261115-1824-9d28847` (earlier today: `20261115-1813-bf48a62`, `20261115-1706-74a98be`, `20261115-1649-5c0c3a3`). Full details: [change record, 15 Nov 2026](docs/change-record-2026-11-15.md).

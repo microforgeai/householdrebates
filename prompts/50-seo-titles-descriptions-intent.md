@@ -20,7 +20,7 @@ This prompt changes the title and description of the named pages only, adds shor
 ## Standing rules (apply to every part)
 - **Branch:** create `feat/p50-seo-titles-intent` from the current `main` (after 45–49 are merged). Commit on the branch only. **Don't merge, push or deploy.** Don't touch the VPS, DNS, Hostinger or GitHub settings.
 - **First commit:** the preflight branch (`docs/p50-54-preflight`) already committed prompts 50–54, `prompts/INDEX-50-54.md`, `docs/seo/seo-audit-2026-11-27.md`, and the `.gitignore` entry for `householdrebates.com.au-Performance-on-Search-*/`. If `prompts/50-seo-titles-descriptions-intent.md` on `main` already matches this prompt, skip saving it (and never commit raw Search Console exports).
-- **SEO guard:** `npm --workspace=site run check:seo-unchanged` (also run inside `npm run check`) must pass. Only the URLs and fields named in Part A may change. Update `docs/design/p42/seo-before.json` **only for those URLs and fields**, and paste before and after values into your report. No canonical, robots, `og:title`-only, or JSON-LD type changes (`og:title` follows the title automatically; that's expected). **Snapshot quirk:** `extractMeta()` in `site/scripts/snapshot-seo.mjs` uses `content=["']([^"']*)["']`, which truncates any meta description containing an apostrophe `'` at the apostrophe (today `/victoria/`, `/victoria/heat-pump-hot-water-size-guide/` and `/victoria/melbourne-north/` are stored truncated in `seo-before.json`). When updating `seo-before.json` for Part A (especially `/victoria/heat-pump-hot-water-size-guide/`, whose new description contains `Energy Victoria's`), copy the exact field values produced by `extractSeoSnapshotFromDist` so `check-seo-unchanged` matches.
+- **SEO guard:** `npm --workspace=site run check:seo-unchanged` (also run inside `npm run check`) must pass. After Part 0 fixes `site/scripts/snapshot-seo.mjs` and regenerates the baseline for previously truncated descriptions, only the URLs and fields named in Part A may change. Update `docs/design/p42/seo-before.json` **only for those URLs and fields**, and paste before and after values into your report. No canonical, robots, `og:title`-only, or JSON-LD type changes (`og:title` follows the title automatically; that's expected).
 - **Lengths & brand suffix:** frontmatter `title` 60 characters or fewer, no brand (`site/src/lib/seo.ts` `formatRenderedTitle` appends `" | Household Rebates"` (+20 chars) **only when** `title.length + 20 <= 60`, i.e., frontmatter title ≤ 40 chars); `description` 70–155 characters. `site/scripts/check-seo.mjs` enforces both. **No `$` and no figures in titles or descriptions.** Because every new title in Part A is 51–55 chars, **none** will get the brand suffix appended (each renders identically to its frontmatter `title`; `/victoria/eligibility-checker/` and `/victoria/melbourne-south-east/` currently have 35-char frontmatter titles that render with `" | Household Rebates"`, so their rendered titles will drop the brand suffix).
 - **Figures:** every dollar figure, percentage or date-bound rule in body copy goes through the figures collection (`site/src/content/figures/vic-veu.yaml`) and `<Money>` / `<MoneyPair>` / `HeroBlock`, with label, scenario, source and check date. Never type a number into copy. Nothing UNVERIFIED. A new source goes in `site/src/content/sources/<id>.yaml` (required fields: `title`, `publisher`, `url`, `official`, `state`, `checkedOn`; optional `kind`, `notes`, etc.) with `checkedOn` set to the day you opened it; verify with `npm run check:sources` (or `--stale-only`).
 - **Claims:** no "you qualify", "guaranteed", "free air con" or other `check-copy` banned phrases. Say "may apply" and "indicative". We don't list or endorse providers.
@@ -32,6 +32,13 @@ This prompt changes the title and description of the named pages only, adds shor
 - **Docs:** dated `CHANGELOG.md` entry (`## DD Mon YYYY`, bullets starting with `**Added:**` / `**Changed:**` / `**Fixed:**` / `**Ops:**` / `**Docs:**`, referencing `(prompt 50)`).
 
 ---
+
+## Part 0 – Fix `snapshot-seo.mjs` quote/apostrophe truncation (first commit)
+Before changing any page SEO fields, fix the bug in `site/scripts/snapshot-seo.mjs` where `extractMeta()` uses `content=["']([^"']*)["']`, which truncates any meta description containing an apostrophe `'` or quote `"` in `docs/design/p42/seo-before.json`:
+1. Update `extractMeta()` in `site/scripts/snapshot-seo.mjs` so double-quoted `content="..."` captures everything up to `"` and single-quoted `content='...'` captures everything up to `'` (capturing descriptions containing `'` or `"` in full).
+2. Regenerate `docs/design/p42/seo-before.json` (with `FORCE_SEO_SNAPSHOT=1 node site/scripts/snapshot-seo.mjs`) before making any Part A edits.
+3. Confirm with `git diff docs/design/p42/seo-before.json` that the **only** baseline diffs are the previously truncated descriptions, and that every updated value is identical to what the built HTML already serves. Report each one before/after.
+4. Confirm `npm --workspace=site run check:seo-unchanged` passes, and commit Part 0 as the first commit on the branch.
 
 ## Part A – Titles and descriptions (named URLs and fields only)
 Change exactly these frontmatter fields. Character counts are checked; if `check-seo` disagrees, report it and shorten minimally. All 9 new titles are 51–55 chars, so `formatRenderedTitle` renders each verbatim without `" | Household Rebates"`.
@@ -87,12 +94,13 @@ Keep each addition short (one H2 and 1–3 short paragraphs or a list). Plain En
 ---
 
 ## Acceptance
-- Only the Part A URL/field pairs differ from the previous `seo-before.json`; every H1 is unchanged; all titles ≤ 60 and descriptions 70–155.
+- Part 0: `site/scripts/snapshot-seo.mjs` captures descriptions containing `'` or `"` in full, `docs/design/p42/seo-before.json` diffs in the Part 0 commit are only the previously truncated descriptions (matching served HTML), and `check-seo-unchanged` passes.
+- Only the Part A URL/field pairs differ from the Part 0 `seo-before.json`; every H1 is unchanged; all titles ≤ 60 and descriptions 70–155.
 - Part B sections are present; no new figures typed into copy; FAQ caps respected.
 - Both money pages have ≥ 9 in-body inbound links; before/after CSVs committed.
 - All standing-rule tests pass.
 
 ## Report
-Branch and commits (one per part). A before/after table for every Part A field (rendered title as served, including the brand where added). Part B: the sources you opened and their dates. The Part C before/after link counts. Anything skipped and why.
+Branch and commits (one per part, starting with Part 0). Part 0: before/after table of every previously truncated description fixed in `seo-before.json`. A before/after table for every Part A field (rendered title as served, including the brand where added). Part B: the sources you opened and their dates. The Part C before/after link counts. Anything skipped and why.
 
 **STOP.** Guri reviews before anything is merged or deployed. After deploy (separate yes): `INDEXNOW=1`, and Guri requests indexing in Search Console for the Part A URLs and the two money pages.

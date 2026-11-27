@@ -103,6 +103,14 @@ All other proposed titles (46–60 chars) and descriptions (140–154 chars) acr
 
 ---
 
+## Decisions (27 Nov 2026)
+
+1. **`snapshot-seo.mjs` apostrophe bug — YES, fix it:** Added **Part 0** to `prompts/50-seo-titles-descriptions-intent.md` as its first commit: fix the `content` regex in `site/scripts/snapshot-seo.mjs` so descriptions containing `'` or `"` are captured in full, regenerate `docs/design/p42/seo-before.json`, confirm the only baseline diffs are the previously truncated descriptions (matching served HTML), report each before/after, and pass `check-seo-unchanged`.
+2. **Prompt 52 Part D overlap fallback — ACCEPTED as written:** Metro hubs list only localities not covered by a more specific enabled page if any pair hits `≥ 0.25` containment; STOP if any pair is still `≥ 0.25`.
+3. **Prompt 54 `"changed"` outcome — no action now:** Prompt 54 stays on **HOLD**.
+
+---
+
 ## 5. Re-check before running (after prompts 45–49 merge)
 
 - **Before Prompt 50:** Confirm 45–49 are merged on `main`; confirm `/` has 46's title/H1 and is untouched; re-run `[data-body]` inbound link count on fresh `site/dist` (after 49's link additions).

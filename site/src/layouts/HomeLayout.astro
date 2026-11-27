@@ -84,6 +84,13 @@ const upgradeCards = [
     figureLabel: 'Room gas → split system (3–9 kW)',
   },
   {
+    href: '/victoria/business-energy-upgrades/',
+    title: 'Business upgrades',
+    icon: 'business' as const,
+    figureId: 'vic-veu-biz-rcac-ducted-gas-56kw',
+    figureLabel: 'Business: ducted gas → 56 kW ducted',
+  },
+  {
     href: '/victoria/heat-pump-rebate/',
     title: 'Heat pump hot water',
     icon: 'hotwater' as const,
@@ -122,12 +129,6 @@ const upgradeCards = [
     icon: 'battery' as const,
     figureId: 'fed-battery-discount-pct',
     figureLabel: 'Federal battery discount',
-  },
-  {
-    href: '/victoria/business-energy-upgrades/',
-    title: 'Business upgrades',
-    icon: 'business' as const,
-    blurb: 'Commercial HVAC, LED lighting, cold rooms & solar.',
   },
 ];
 ---
@@ -184,6 +185,21 @@ const upgradeCards = [
           <button type="submit" class="btn home-postcode-form__btn">Check my postcode</button>
         </div>
       </form>
+
+      <div class="home-audience-links" data-home-audience-links>
+        <a
+          class="btn btn--secondary home-audience-links__btn"
+          href="/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIn0"
+        >
+          For my home
+        </a>
+        <a
+          class="btn btn--secondary home-audience-links__btn"
+          href="/victoria/eligibility-checker/#a=eyJTMSI6ImJ1c2luZXNzIn0"
+        >
+          For my business
+        </a>
+      </div>
 
       <p class="home-hero__secondary">
         <a href="#upgrade-guides">Or browse upgrade guides ↓</a>

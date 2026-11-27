@@ -3,12 +3,12 @@
   "pages": {
     "/": {
       "url": "https://householdrebates.com.au/",
-      "title": "Victoria Home Energy Rebates: 2026 VEU Guide",
+      "title": "Victoria Energy Rebates for Homes & Businesses (2026)",
       "description": "Independent guide to Victorian Energy Upgrades (VEU) discounts for reverse-cycle air conditioning, heat pump hot water, and the 1 March 2027 gas rule.",
       "canonical": "https://householdrebates.com.au/",
       "robots": "index,follow",
-      "h1": "Victoria Home Energy Rebates: 2026 VEU Guide",
-      "ogTitle": "Victoria Home Energy Rebates: 2026 VEU Guide",
+      "h1": "Energy Upgrade Discounts for Victorian Homes & Businesses",
+      "ogTitle": "Victoria Energy Rebates for Homes & Businesses (2026)",
       "ogImage": "https://householdrebates.com.au/og-default.png",
       "twitterImage": "https://householdrebates.com.au/og-default.png",
       "jsonLdTypes": [

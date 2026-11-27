@@ -12,6 +12,7 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ## 27 Nov 2026
 
+- **Changed:** Expanded `/victoria/concession-card-holders/` into a full Victorian energy concessions guide backed by live DFFH and EWOV sources (checked 27 Nov 2026), added 7 new official source files and 5 current-year concession figures (`vic-concession-excess-gas-threshold`, `vic-concession-non-mains-range`, `vic-concession-medical-cooling-rate`, `vic-urgs-max-per-utility`, `vic-urgs-max-single-source`), updated `/victoria/concession-card-holders/` SEO fields in `seo-before.json`, added contextual link from `/victoria/lpg-homes/`, and wired `concession-card-holders` into the eligibility checker result links. (prompt 51)
 - **Fixed:** Fixed `extractMeta()` in `site/scripts/snapshot-seo.mjs` so meta descriptions containing apostrophes or quotes are captured in full, and regenerated `docs/design/p42/seo-before.json` for previously truncated entries. (prompt 50 Part 0)
 - **Changed:** Updated SEO titles and meta descriptions on 10 named pages for search intent (preserving every H1 with explicit `h1:` fields), added 5 search-intent body sections (including "Finding an accredited provider near you" and "Is there a rebate for a new gas heater?"), and strengthened `[data-body]` links to `/victoria/gas-hot-water-to-heat-pump/` and `/victoria/ducted-gas-to-ducted-reverse-cycle/` with prominent top links and before/after CSVs. (prompt 50)
 

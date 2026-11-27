@@ -49,11 +49,17 @@ function lineMultisetDiff(expected: string[], actual: string[]): { removed: stri
 const RD2_DUPLICATE_NOTE =
   "Homes with open-flued or flueless gas heaters, or an indoor open-flued water heater, can't get the weather sealing discount (carbon monoxide risk). The provider checks your appliances first.";
 
+// Prompt 51 Part D: residential non-landlord results link to /victoria/concession-card-holders/
+const P51_CONCESSIONS_LINK = 'Victorian energy concessions for card holders';
+
 const EXPECTED_DIFFS: Record<string, { removed: string[]; added: string[] }> = {
+  T1_3427_guri: { removed: [], added: [P51_CONCESSIONS_LINK] },
+  T2a_3437_gisborne_insul: { removed: [], added: [P51_CONCESSIONS_LINK] },
+  T2b_3438_newgisborne_insul: { removed: [], added: [P51_CONCESSIONS_LINK] },
   // Part D (IB-8 C4): RD-2 duplicate note removed from RD-1
   T3_3029_tarneit_new: {
     removed: [RD2_DUPLICATE_NOTE],
-    added: [],
+    added: [P51_CONCESSIONS_LINK],
   },
   // Part C (IB-8 C2): combined VEU + Solar Homes hot water figures omitted when no VEU HW line is Likely
   T4_3515_solstice: {
@@ -67,23 +73,27 @@ const EXPECTED_DIFFS: Record<string, { removed: string[]; added: string[] }> = {
       'up to $1,960',
       'Checked on 13 Nov 2026 · Energy Victoria (DEECA) ↗',
     ],
-    added: [],
+    added: [P51_CONCESSIONS_LINK],
   },
   // Part D (IB-8 C1 + C4): RD-1 status Likely -> Possibly, and RD-2 duplicate note removed from RD-1
   X_RD_other: {
     removed: ['Likely', RD2_DUPLICATE_NOTE],
-    added: ['Possibly'],
+    added: ['Possibly', P51_CONCESSIONS_LINK],
   },
   // Part D (IB-8 C4): RD-2 duplicate note removed from RD-1
   X_RD_house_gasheater: {
     removed: [RD2_DUPLICATE_NOTE],
-    added: [],
+    added: [P51_CONCESSIONS_LINK],
   },
   // Part D (IB-8 C4): RD-2 duplicate note removed from RD-1 (H1 not asked -> RD-2 fires)
   X_RD_apartment: {
     removed: [RD2_DUPLICATE_NOTE],
-    added: [],
+    added: [P51_CONCESSIONS_LINK],
   },
+  X_insul_metro_3000: { removed: [], added: [P51_CONCESSIONS_LINK] },
+  X_insul_bendigo_3550: { removed: [], added: [P51_CONCESSIONS_LINK] },
+  X_insul_geelong_3220: { removed: [], added: [P51_CONCESSIONS_LINK] },
+  X_insul_mildura_3500: { removed: [], added: [P51_CONCESSIONS_LINK] },
   // Part D (IB-8 C3): RH-3 adds per-unit single-split co-payment figure alongside multi-split co-payment
   X_multisplit_10kw: {
     removed: [],

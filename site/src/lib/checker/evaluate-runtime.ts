@@ -481,6 +481,9 @@ function buildCtas(
     if (answers.R3 === 'tenant') {
       primary.push(rk('renters'));
     }
+    if (answers.R3 !== 'landlord') {
+      secondary.push(rk('concession-card-holders'));
+    }
     if (answers.R2a === 'yes') {
       primary.push(rk('solstice-towns'));
       secondary.push(rk('get-off-gas-planner'));

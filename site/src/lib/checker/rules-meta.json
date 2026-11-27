@@ -202,6 +202,7 @@
       "vic-veu-rcac-ducted-gas-multisplit"
     ],
     "coPayFigureIds": [
+      "vic-veu-copay-split-under-10kw",
       "vic-veu-copay-multisplit-under-10kw",
       "vic-veu-copay-multisplit-10kw-plus"
     ],

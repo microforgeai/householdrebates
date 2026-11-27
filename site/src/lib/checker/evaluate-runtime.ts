@@ -689,10 +689,7 @@ export function evaluateWithCatalog(
     }
   }
 
-  const rd2Banner = banners.find((b) => b.ruleId === 'RD-2');
-  if (rd2Banner?.message) {
-    rawOutcomeLines.find((l) => l.ruleId === 'RD-1')?.notes.push(rd2Banner.message.text);
-  }
+  // Prompt 46 Part D (IB-8 C4): RD-2 stays a single info banner card (not duplicated into RD-1.notes).
 
   const byProg = (pg: ProgramGroup) =>
     rawOutcomeLines.filter((l) => l.status !== 'not-eligible' && l.programGroup === pg);

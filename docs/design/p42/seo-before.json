@@ -2112,6 +2112,91 @@
         "WebPage",
         "WebSite"
       ]
+    },
+    "/victoria/benalla/": {
+      "url": "https://householdrebates.com.au/victoria/benalla/",
+      "title": "Benalla Energy Rebates: VEU, Heat Pumps & LPG Homes",
+      "description": "VEU heating, hot water and insulation discounts across Benalla Rural City, where most postcodes have no mains gas. Check your postcode and options.",
+      "canonical": "https://householdrebates.com.au/victoria/benalla/",
+      "robots": "index,follow",
+      "h1": "What Energy Rebates Apply in Benalla and Surrounds?",
+      "ogTitle": "Benalla Energy Rebates: VEU, Heat Pumps & LPG Homes",
+      "ogImage": "https://householdrebates.com.au/og/area.png",
+      "twitterImage": "https://householdrebates.com.au/og/area.png",
+      "jsonLdTypes": [
+        "Answer",
+        "Answer",
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "ListItem",
+        "ListItem",
+        "Organization",
+        "PropertyValue",
+        "Question",
+        "Question",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    "/victoria/moira/": {
+      "url": "https://householdrebates.com.au/victoria/moira/",
+      "title": "Cobram, Yarrawonga & Numurkah Energy Rebates (Moira)",
+      "description": "VEU heating, cooling, hot water and insulation discounts across Moira Shire: Cobram, Yarrawonga, Numurkah, Nathalia and more. Check your postcode.",
+      "canonical": "https://householdrebates.com.au/victoria/moira/",
+      "robots": "index,follow",
+      "h1": "What Energy Rebates Apply in Cobram, Yarrawonga and Moira Shire?",
+      "ogTitle": "Cobram, Yarrawonga & Numurkah Energy Rebates (Moira)",
+      "ogImage": "https://householdrebates.com.au/og/area.png",
+      "twitterImage": "https://householdrebates.com.au/og/area.png",
+      "jsonLdTypes": [
+        "Answer",
+        "Answer",
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "ListItem",
+        "ListItem",
+        "Organization",
+        "PropertyValue",
+        "Question",
+        "Question",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ]
+    },
+    "/victoria/surf-coast/": {
+      "url": "https://householdrebates.com.au/victoria/surf-coast/",
+      "title": "Torquay & Surf Coast Energy Rebates: VEU Guide",
+      "description": "VEU heating, cooling, hot water and insulation discounts across the Surf Coast: Torquay, Jan Juc, Anglesea, Aireys Inlet, Lorne and more, by postcode.",
+      "canonical": "https://householdrebates.com.au/victoria/surf-coast/",
+      "robots": "index,follow",
+      "h1": "What Energy Rebates Apply in Torquay and the Surf Coast?",
+      "ogTitle": "Torquay & Surf Coast Energy Rebates: VEU Guide",
+      "ogImage": "https://householdrebates.com.au/og/area.png",
+      "twitterImage": "https://householdrebates.com.au/og/area.png",
+      "jsonLdTypes": [
+        "Answer",
+        "Answer",
+        "Answer",
+        "BreadcrumbList",
+        "FAQPage",
+        "ListItem",
+        "ListItem",
+        "ListItem",
+        "Organization",
+        "PropertyValue",
+        "Question",
+        "Question",
+        "Question",
+        "WebPage",
+        "WebSite"
+      ]
     }
-  }
+  },
+  "pageCount": 76
 }

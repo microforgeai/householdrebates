@@ -1,0 +1,117 @@
+---
+import { getCollection } from 'astro:content';
+import postcodesJson from '../data/postcodes.json';
+import { isUrlEnabled } from '../lib/rollout';
+
+export interface Props {
+  areaName: string;
+  areaSlug: string;
+  areaGroup?: 'melbourne-hubs' | 'corridors' | 'regional';
+  postcodes: string[];
+}
+
+const { areaName, areaSlug, areaGroup, postcodes } = Astro.props;
+
+interface PostcodeRow {
+  postcode: string;
+  localitiesList?: string[];
+  dwellings_2021?: number;
+  notes?: string;
+}
+
+const rowsMap = postcodesJson.rows as Record<string, PostcodeRow>;
+
+// On Melbourne metro hubs, exclude postcodes already covered by a more specific enabled
+// council/corridor page and link directly to those council pages (Prompt 52 Part D overlap rule).
+const coveredBySpecificCouncil = new Map<string, { url: string; name: string }>();
+const specificCouncilLinks = new Map<string, string>();
+
+if (areaGroup === 'melbourne-hubs') {
+  const allAreas = await getCollection('areas', (a) => !a.data.noindex);
+  const pcSet = new Set(postcodes);
+  for (const area of allAreas) {
+    if (area.data.slug === areaSlug) continue;
+    if (area.data.areaGroup === 'melbourne-hubs') continue;
+    const url = `/victoria/${area.data.slug}/`;
+    if (!isUrlEnabled(url)) continue;
+    for (const pc of area.data.postcodes) {
+      if (pcSet.has(pc)) {
+        coveredBySpecificCouncil.set(pc, { url, name: area.data.areaName });
+        specificCouncilLinks.set(url, area.data.areaName);
+      }
+    }
+  }
+}
+
+const seen = new Set<string>();
+const entries: { name: string; postcode: string }[] = [];
+
+for (const pc of postcodes) {
+  if (areaGroup === 'melbourne-hubs' && coveredBySpecificCouncil.has(pc)) continue;
+  const row = rowsMap[pc];
+  if (!row) continue;
+  if (!row.dwellings_2021 || row.dwellings_2021 <= 0) continue;
+  if (row.notes && /po box|non-residential/i.test(row.notes)) continue;
+  const locs = row.localitiesList ?? [];
+  for (const loc of locs) {
+    const name = loc.trim();
+    if (!name) continue;
+    const key = `${name.toLowerCase()}|${pc}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    entries.push({ name, postcode: pc });
+  }
+}
+
+entries.sort((a, b) => a.name.localeCompare(b.name, 'en-AU') || a.postcode.localeCompare(b.postcode));
+
+const linkedCouncils = [...specificCouncilLinks.entries()].sort((a, b) =>
+  a[1].localeCompare(b[1], 'en-AU'),
+);
+const useDetails = entries.length > 35;
+---
+
+{(entries.length > 0 || linkedCouncils.length > 0) && (
+  <section class="towns-covered" aria-labelledby="towns-covered-heading" data-towns-covered>
+    <h2 id="towns-covered-heading">Towns and suburbs covered</h2>
+    {linkedCouncils.length > 0 && (
+      <p class="u-text-sm">
+        Suburbs in council areas with their own guide are listed on:{' '}
+        {linkedCouncils.map(([url, name], idx) => (
+          <>
+            {idx > 0 ? ', ' : ''}
+            <a href={url}>{name}</a>
+          </>
+        ))}
+        .
+      </p>
+    )}
+    {entries.length > 0 &&
+      (useDetails ? (
+        <details class="towns-az__letter">
+          <summary>
+            <strong>Show all {entries.length} localities in {areaName}</strong>
+          </summary>
+          <ul class="towns-az__list">
+            {entries.map((t) => (
+              <li>
+                <a href={`/victoria/eligibility-checker/?pc=${t.postcode}`}>
+                  {t.name} ({t.postcode})
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : (
+        <ul class="towns-az__list">
+          {entries.map((t) => (
+            <li>
+              <a href={`/victoria/eligibility-checker/?pc=${t.postcode}`}>
+                {t.name} ({t.postcode})
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+  </section>
+)}

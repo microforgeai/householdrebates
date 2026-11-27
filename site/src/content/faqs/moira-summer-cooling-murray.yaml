@@ -1,0 +1,9 @@
+id: moira-summer-cooling-murray
+question: "Can Cobram and Yarrawonga homes get VEU discounts on air conditioning?"
+answer: "Yes. VEU discounts apply when an accredited provider installs an eligible reverse-cycle split system or ducted reverse-cycle system—with the largest discounts when decommissioning an existing gas or LPG heater—which handles both hot dry Murray Valley summers (NCC Climate Zone 4) and cool winters."
+state: vic
+canonicalPage: /victoria/moira/
+sources:
+  - energyvic-heating-cooling
+  - abcb-climate-zones-data
+checkedOn: 2026-11-27

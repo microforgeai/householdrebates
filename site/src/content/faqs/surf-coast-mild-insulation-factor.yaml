@@ -1,0 +1,9 @@
+id: surf-coast-mild-insulation-factor
+question: "Why is the Surf Coast ceiling insulation discount smaller than in inland regional towns?"
+answer: "VEU Table A classifies all eight Surf Coast postcodes as Regional and Mild rather than Cold. Because coastal heating loads are milder than in inland Cold areas like Ballarat or Shepparton, ceiling insulation creates fewer certificates and carries a smaller indicative discount, confirmed by your accredited provider."
+state: vic
+canonicalPage: /victoria/surf-coast/
+sources:
+  - vic-veu-spec-v25
+  - energyvic-insulation
+checkedOn: 2026-11-27

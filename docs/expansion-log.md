@@ -194,3 +194,24 @@
 - **Electricity Transfer Fee Waiver (`https://services.dffh.vic.gov.au/electricity-transfer-fee-waiver`):** **Not current / discontinued.** Returned HTTP 403 Forbidden on 27 Nov 2026 and is not listed on `https://services.dffh.vic.gov.au/energy`. Omitted from page copy.
 - **EWOV (`https://www.ewov.com.au/fact-sheets/concessions-and-grants`, `ewov-concessions`):** Opened 27 Nov 2026. Free, independent dispute resolution (`1800 500 509`) if a retailer does not resolve a concession issue; confirms card name, address, CRN and expiry must match account details and concessions can be backdated up to 12 months.
 - **Retailer confirmation (Origin, AGL, EnergyAustralia):** Confirmed all three publish Victorian energy concession pages for applying state concessions (EnergyAustralia verified directly at `energyaustralia.com.au/home/bills-and-accounts/concessions/victoria`; Origin and AGL verified via search). Used only for one plain sentence noting retailers apply state concessions, with no links or comparisons.
+
+
+### Regional pages verification, 27 Nov 2026 (12:49 AEDT, Prompt 52 Part A)
+- **Benalla Rural City (`/victoria/benalla/`, `primary_lga: "Benalla"`):**
+  - Table A (`postcodes.csv` / `postcodes.json`, checked 27 Nov 2026): 6 postcodes (5 residential + PO-box `3671`), 7,066 dwellings (2021 Census). All Regional, Cold, Heat Pump Zone 4. Only `3672` (Benalla, 5,412 dwellings) has reticulated mains gas; 5 of 6 postcodes (4 of 5 residential: `3670`, `3673`, `3725`, `3726`, plus PO-box `3671`) have no reticulated mains gas.
+  - ABCB NCC Climate Zone (`abcb-climate-zones-data`): Benalla is in NCC Climate Zone 6 (mild temperate).
+  - Council/alliance programs: Benalla Rural City Council is a member of the Goulburn Murray Climate Alliance (GMCA), but is **not** one of the seven councils in Goulburn Murray Solar Savers (`gmca.org.au`, checked 27 Nov 2026). No active council household cash rebate verified; `councilPrograms: []`.
+  - Energy Victoria Hume accredited provider counts (`vic-veu-providers-hume-hw`, `vic-veu-providers-hume-hc`) and Regional + Cold 150 m² insulation benchmark (`vic-veu-insulation-regional`).
+  - 5 verified local facts (3 non-Table-A: ABS dwellings, ABCB Zone 6, Energy Victoria Hume providers + Regional/Cold insulation).
+- **Moira Shire (`/victoria/moira/`, `primary_lga: "Moira"`):**
+  - Table A (`postcodes.csv` / `postcodes.json`, checked 27 Nov 2026): 13 postcodes (12 residential + PO-box `3643`), 14,720 dwellings. All Regional, Cold, Heat Pump Zone 4. 6 reticulated mains gas (`3636` Numurkah, `3640` Katunga, `3641` Strathmerton, `3643` Cobram PO boxes, `3644` Cobram, `3730` Yarrawonga/Bundalong); 7 off-gas (`3635` Wunghnu, `3637` Waaia, `3638` Nathalia, `3639` Barmah/Picola, `3649` Katamatite, `3727` St James, `3728` Tungamah).
+  - ABCB NCC Climate Zone (`abcb-climate-zones-data`): Cobram and Yarrawonga sit in NCC Climate Zone 4 (hot dry summer, cool winter).
+  - Council/alliance programs: Moira Shire is a GMCA member, **not** listed in the seven-council Goulburn Murray Solar Savers program (`gmca.org.au`, checked 27 Nov 2026). No active council household cash rebate verified; `councilPrograms: []`.
+  - Energy Victoria Hume accredited provider counts (`vic-veu-providers-hume-hw`, `vic-veu-providers-hume-hc`) and Regional + Cold 150 m² insulation benchmark (`vic-veu-insulation-regional`).
+  - 5 verified local facts (3 non-Table-A: ABS dwellings, ABCB Zone 4, Energy Victoria Hume providers + Regional/Cold insulation).
+- **Surf Coast Shire (`/victoria/surf-coast/`, `primary_lga: "Surf Coast"`):**
+  - Table A (`postcodes.csv` / `postcodes.json`, checked 27 Nov 2026): 8 postcodes (all 8 residential, no PO-box rows), 20,302 dwellings. All Regional, **Mild**, Heat Pump Zone 4. 4 reticulated mains gas (`3221` Gnarwarre/Ceres [68% Surf Coast, 32% Greater Geelong], `3228` Torquay/Jan Juc, `3230` Anglesea, `3231` Aireys Inlet/Fairhaven); 4 off-gas (`3232` Lorne, `3235` Deans Marsh, `3240` Moriac, `3241` Winchelsea).
+  - ABCB NCC Climate Zone (`abcb-climate-zones-data`): Torquay and Lorne sit in NCC Climate Zone 6 (mild temperate coastal).
+  - Council/alliance programs: Geelong Sustainability's **Electric Homes Program 2026–27** covers Surf Coast Shire alongside Greater Geelong, Golden Plains, Colac Otway, and Queenscliffe (`geelong-electric-homes-launch`, re-checked 27 Nov 2026, active; expressions of interest opened 5 Oct 2026).
+  - Regional + Mild ceiling insulation estimate (`vic-veu-insulation-est-regional-mild`, smaller factor than Cold inland regions).
+  - 5 verified local facts (3 non-Table-A: ABS dwellings + 3221 share, ABCB Zone 6, Geelong Sustainability Electric Homes Program 2026–27).

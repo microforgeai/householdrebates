@@ -1,0 +1,8 @@
+id: benalla-off-gas-postcodes
+question: "Which Benalla Rural City postcodes have no reticulated mains gas?"
+answer: "Under VEU Specifications v25.0 Table A, only Benalla township (postcode 3672) has reticulated mains gas. Postcodes 3670 (Baddaginnie, Warrenbayne), 3673 (Tatong, Swanpool, Winton), 3725 (Goorambat, Stewarton), and 3726 (Devenish, Thoona), plus PO-box postcode 3671, have no reticulated mains gas—homes there can still claim VEU discounts when replacing bottled LPG or electric appliances through an accredited provider."
+state: vic
+canonicalPage: /victoria/benalla/
+sources:
+  - vic-veu-spec-v25
+checkedOn: 2026-11-27

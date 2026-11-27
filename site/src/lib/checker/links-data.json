@@ -73,6 +73,18 @@
     "Mildura": {
       "url": "/victoria/mildura/",
       "label": "More about Mildura rebates"
+    },
+    "Benalla": {
+      "url": "/victoria/benalla/",
+      "label": "More about Benalla rebates"
+    },
+    "Moira": {
+      "url": "/victoria/moira/",
+      "label": "More about Moira Shire rebates"
+    },
+    "Surf Coast": {
+      "url": "/victoria/surf-coast/",
+      "label": "More about Surf Coast rebates"
     }
   },
   "metroHubByLga": {

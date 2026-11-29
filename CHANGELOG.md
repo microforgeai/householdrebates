@@ -10,6 +10,10 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ---
 
+## 30 Nov 2026
+
+- **Changed:** Updated four source records (`energyvic-caretaker-banner.yaml` post-election caretaker banner wording, `cav-min-energy-standards.yaml` `pageLastUpdated: 2026-11-27`, `bpc-plumbing-compliance.yaml` BPC URL + `vic-plumbing-cert-threshold` `checkedOn: 2026-11-30`, and `premier-latrobe-pilot.yaml` caretaker redirect note) and updated the Shepparton row note in `docs/url-map.csv`. (fix/sources-2026-11-30)
+
 ## 29 Nov 2026
 
 - **Fixed:** Updated Goulburn Murray Solar Savers to `status: "closed"` across `council-programs.json`, `gmca-solar-savers.yaml` (now pointing to `gmca.org.au/goulburn-murray-solar-savers.html`), Shepparton, Mitchell, Melbourne North, Benalla, Moira, `get-off-gas-planner.mdx`, FAQs, and `docs/url-map.csv` after verifying GMCA's page states the two-year trial finalised in July 2026; updated `/victoria/mitchell/` and `/victoria/shepparton/` meta descriptions in `seo-before.json`. (fix/gmca-solar-savers-ended)

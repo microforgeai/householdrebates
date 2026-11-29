@@ -115,8 +115,8 @@ const parsed = dataRows.map((cols, idx) => {
   };
 });
 
-if (parsed.length !== 74) {
-  errors.push(`Expected 74 rows, got ${parsed.length}`);
+if (parsed.length !== 77) {
+  errors.push(`Expected 77 rows, got ${parsed.length}`);
 }
 
 const waveCounts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };

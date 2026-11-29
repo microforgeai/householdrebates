@@ -850,7 +850,7 @@
   amountMax: 750
   currency: AUD
   sourceId: bpc-plumbing-compliance
-  checkedOn: 2026-11-13
+  checkedOn: 2026-11-30
 
 
 - id: vic-concession-electricity-rate
@@ -865,7 +865,7 @@
   kind: rate
   amountMax: 17.5
   sourceId: dffh-electricity-concession
-  checkedOn: 2026-11-13
+  checkedOn: 2026-11-27
 
 - id: vic-concession-electricity-excluded
   group: vic-concessions
@@ -881,7 +881,7 @@
   amountMax: 171.60
   currency: AUD
   sourceId: dffh-electricity-concession
-  checkedOn: 2026-11-13
+  checkedOn: 2026-11-27
 
 - id: vic-concession-gas-rate
   group: vic-concessions
@@ -895,7 +895,7 @@
   kind: rate
   amountMax: 17.5
   sourceId: dffh-winter-gas-concession
-  checkedOn: 2026-11-13
+  checkedOn: 2026-11-27
 
 - id: vic-concession-gas-excluded
   group: vic-concessions
@@ -911,7 +911,83 @@
   amountMax: 62.40
   currency: AUD
   sourceId: dffh-winter-gas-concession
-  checkedOn: 2026-11-13
+  checkedOn: 2026-11-27
+
+- id: vic-concession-excess-gas-threshold
+  group: vic-concessions
+  state: vic
+  program: DFFH
+  activity: rcac
+  audience: household
+  scenario: "Winter gas bill threshold above which the Excess Gas Concession applies (1 May to 31 Oct 2026)"
+  qualifier: exact
+  unit: AUD
+  kind: threshold
+  display: cents
+  amountMax: 2598.58
+  currency: AUD
+  sourceId: dffh-excess-gas-concession
+  checkedOn: 2026-11-27
+
+- id: vic-concession-non-mains-range
+  group: vic-concessions
+  state: vic
+  program: DFFH
+  activity: rcac
+  audience: household
+  scenario: "Non-mains energy concession annual rebate per eligible fuel type (2026 calendar year)"
+  qualifier: range
+  unit: AUD
+  kind: discount
+  amountMin: 58
+  amountMax: 666
+  currency: AUD
+  sourceId: dffh-non-mains-concession
+  checkedOn: 2026-11-27
+
+- id: vic-concession-medical-cooling-rate
+  group: vic-concessions
+  state: vic
+  program: DFFH
+  activity: rcac
+  audience: household
+  scenario: "Medical cooling concession (1 Nov to 30 Apr), share of electricity usage and service costs"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 17.5
+  sourceId: dffh-medical-cooling-concession
+  checkedOn: 2026-11-27
+
+- id: vic-urgs-max-per-utility
+  group: vic-concessions
+  state: vic
+  program: DFFH
+  activity: rcac
+  audience: household
+  scenario: "Utility Relief Grant Scheme maximum per utility type over two years"
+  qualifier: up-to
+  unit: AUD
+  kind: discount
+  amountMax: 650
+  currency: AUD
+  sourceId: dffh-urgs
+  checkedOn: 2026-11-27
+
+- id: vic-urgs-max-single-source
+  group: vic-concessions
+  state: vic
+  program: DFFH
+  activity: rcac
+  audience: household
+  scenario: "Utility Relief Grant Scheme maximum over two years for a single-source energy household"
+  qualifier: up-to
+  unit: AUD
+  kind: discount
+  amountMax: 1300
+  currency: AUD
+  sourceId: dffh-urgs
+  checkedOn: 2026-11-27
 
 - id: vic-new-home-electric-saving
   group: vic-electrify-savings

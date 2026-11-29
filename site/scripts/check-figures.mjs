@@ -489,7 +489,8 @@ for (const file of mdxFiles) {
     if (
       fig.audience === 'business' &&
       fm.navGroup !== 'business' &&
-      fm.slug !== 'veu-minimum-co-payment'
+      fm.slug !== 'veu-minimum-co-payment' &&
+      fm.slug !== 'home'
     ) {
       businessOnHousehold++;
       throw new Error(

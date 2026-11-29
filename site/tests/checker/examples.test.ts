@@ -249,6 +249,16 @@ describe('Spec §8 acceptance examples (1–6)', () => {
 
     const shHw = res.solarHomesLines.find((l) => l.ruleId === 'SH-HW');
     expect(shHw?.status).toBe('likely');
+    // Prompt 46 Part C (IB-8 C2): no VEU hot water line (RW-1..RW-4) is Likely,
+    // so combined VEU + Solar Homes figures must be omitted from SH-HW.
+    expect(shHw?.figureIds).toEqual([
+      'vic-solar-homes-hw-rebate',
+      'vic-solar-homes-hw-rebate-local',
+    ]);
+    expect(shHw?.figures.map((f) => f.id)).toEqual([
+      'vic-solar-homes-hw-rebate',
+      'vic-solar-homes-hw-rebate-local',
+    ]);
 
     const primaryHrefs = res.ctas.primary.map((c) => c.href);
     expect(primaryHrefs).toContain('/victoria/solstice-gas-shutdown-towns/');

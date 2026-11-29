@@ -30,8 +30,14 @@
 .breadcrumbs {
   font-size: var(--text-xs);
   color: var(--text-secondary);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .breadcrumbs {
+    margin-bottom: var(--space-1);
+  }
 }
 
 .breadcrumbs ol {
@@ -160,7 +166,13 @@ li {
 }
 
 .tool-h1 {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+@media (min-width: 768px) {
+  .tool-h1 {
+    margin-bottom: var(--space-2);
+  }
 }
 
 @media (max-width: 479px) {
@@ -175,7 +187,7 @@ li {
   border-radius: 0;
   box-shadow: none;
   padding: 0;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
   color: var(--text-secondary);
 }
 
@@ -455,6 +467,7 @@ li {
 
 .home-hero__title {
   margin-bottom: var(--space-3);
+  font-size: clamp(1.5rem, 5.5vw, var(--text-3xl));
 }
 
 .home-hero__lead .answer-block {
@@ -551,8 +564,25 @@ li {
   }
 }
 
-.home-hero__secondary {
+.home-audience-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin: var(--space-2) 0 0;
+  max-width: 28rem;
+}
+
+.home-audience-links__btn {
+  flex: 1 1 0;
+  justify-content: center;
+  min-height: var(--target-min);
+  padding: 0.45rem 0.75rem;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.home-hero__secondary {
+  margin: var(--space-1) 0 0;
   font-size: var(--text-sm);
 }
 
@@ -636,8 +666,14 @@ li {
 
 /* Homepage section rhythm */
 .home-section {
-  margin-top: var(--section-space);
+  margin-top: var(--space-7);
   min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .home-section {
+    margin-top: var(--section-space);
+  }
 }
 
 .home-section > h2,
@@ -1740,7 +1776,7 @@ li {
 
 #eligibility-checker.checker-card {
   margin: 0 0 var(--space-5);
-  padding: var(--space-4);
+  padding: var(--space-3);
 }
 
 @media (min-width: 768px) {
@@ -2491,4 +2527,45 @@ li {
   .checker-estimate-disclosure p {
     display: block;
   }
+}
+
+/* Victorian towns A-Z server-rendered index (Prompt 49 Part B) */
+.towns-az {
+  margin-top: var(--space-8);
+}
+
+.towns-az__groups {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.towns-az__letter {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-surface);
+}
+
+.towns-az__letter > summary {
+  cursor: pointer;
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+}
+
+.towns-az__list {
+  list-style: none;
+  margin: var(--space-2) 0 var(--space-2);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.35rem var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.towns-az__list li {
+  margin: 0;
 }

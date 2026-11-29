@@ -225,7 +225,10 @@ export const RULE_HOOKS: Readonly<Record<string, RuleHookEntry>> = {
       hasHc(a) &&
       a.H1 === 'ducted-gas-heater' &&
       (a.H2 === 'several-splits-or-multi-split' || a.H2 === 'split-one-room'),
-    resolveCoPayFigureIds: resolveMultiSplitCopay,
+    resolveCoPayFigureIds: (a) =>
+      a.H2 === 'split-one-room'
+        ? ['vic-veu-copay-split-under-10kw']
+        : ['vic-veu-copay-split-under-10kw', ...resolveMultiSplitCopay(a)],
   },
   'RH-4': (a) =>
     hasHc(a) &&
@@ -331,6 +334,7 @@ export const RULE_HOOKS: Readonly<Record<string, RuleHookEntry>> = {
   'I-APT': (a) => hasIns(a) && a.R4 === 'apartment',
   'RD-1': {
     when: (a) => hasResUpgrade(a, 'draughts') && a.R3 !== 'building-it',
+    resolveStatus: (a) => (a.R4 === 'other-not-sure' ? 'possibly' : 'likely'),
     resolveFigureIds: (a) => {
       const types =
         a.R4 === 'apartment'

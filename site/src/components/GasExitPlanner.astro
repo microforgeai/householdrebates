@@ -59,9 +59,9 @@ const serializedFigures = allFigures
 
   <fieldset class="field-group">
     <legend class="field-label">Tick the gas appliances you have</legend>
-    <div style="display: grid; gap: 0.5rem; margin-top: 0.35rem;">
+    <div class="u-choice-grid">
       {GAS_PLANNER_STEPS.map((step) => (
-        <label style="display: flex; align-items: center; gap: 0.5rem;">
+        <label class="u-choice-row">
           <input
             type="checkbox"
             name="gasAppliances"
@@ -78,9 +78,8 @@ const serializedFigures = allFigures
   <p
     data-planner-empty
     hidden
-    class="callout callout--caution"
+    class="callout callout--caution u-mt-4"
     role="status"
-    style="margin-top: 1rem;"
   >
     Tick at least one gas appliance above to view its indicative VEU discount and gas abolishment steps.
   </p>
@@ -88,16 +87,15 @@ const serializedFigures = allFigures
   <div data-planner-steps aria-live="polite">
     {GAS_PLANNER_STEPS.map((step) => (
       <div
-        class="callout callout--info"
+        class="callout callout--info u-mt-4"
         data-planner-step={step.key}
-        style="margin-top: 1rem;"
       >
-        <h3 style="margin-top: 0;">{step.label}</h3>
-        <div style="margin-bottom: 0.65rem;">
+        <h3 class="u-mt-0">{step.label}</h3>
+        <div class="u-mb-snug">
           <Money id={step.figureId} variant="block" label={STEP_BLOCK_LABELS[step.figureId]} />
         </div>
-        <p style="margin-bottom: 0.5rem;">{step.detail}</p>
-        <p style="margin-bottom: 0;">
+        <p class="u-mb-2">{step.detail}</p>
+        <p class="u-mb-0">
           See full rules: <a href={step.guideHref}>{step.guideLabel}</a>.
         </p>
       </div>
@@ -105,12 +103,11 @@ const serializedFigures = allFigures
   </div>
 
   <div
-    class="callout callout--info"
+    class="callout callout--info u-mt-5"
     data-planner-abolishment
-    style="margin-top: 1.25rem;"
   >
-    <h3 style="margin-top: 0;">Once your last gas appliance goes: supply-charge saving and abolishment</h3>
-    <div style="margin-bottom: 0.75rem;">
+    <h3 class="u-mt-0">Once your last gas appliance goes: supply-charge saving and abolishment</h3>
+    <div class="u-mb-3">
       <Money
         id="vic-gas-supply-saving"
         variant="block"

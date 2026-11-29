@@ -1,0 +1,8 @@
+id: moira-border-vic-vs-nsw
+question: "Do VEU rebates cover NSW border towns across the Murray from Cobram or Yarrawonga?"
+answer: "No. Victorian Energy Upgrades (VEU) discounts apply only to Victorian properties with a Victorian postcode (such as Cobram 3644 or Yarrawonga 3730). Properties across the Murray River in NSW (such as Barooga or Mulwala) sit outside the Victorian scheme."
+state: vic
+canonicalPage: /victoria/moira/
+sources:
+  - vic-veu-spec-v25
+checkedOn: 2026-11-27

@@ -1,0 +1,9 @@
+id: benalla-cold-climate-heat-pumps
+question: "How does Benalla's Regional + Cold classification affect VEU discounts?"
+answer: "Every Benalla Rural City postcode is classed Regional, Cold, and heat pump zone 4 in VEU Table A. That puts uninsulated or under-R2.0 roofs in the higher regional cold ceiling insulation band, while heat pump hot water and reverse-cycle split-system discounts are confirmed on the written quote by an accredited Hume-region provider."
+state: vic
+canonicalPage: /victoria/benalla/
+sources:
+  - vic-veu-spec-v25
+  - energyvic-insulation
+checkedOn: 2026-11-27

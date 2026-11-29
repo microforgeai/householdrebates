@@ -114,17 +114,17 @@ const renderedGroups = activeGroups
 {variant === 'full' ? (
   <div class="hub-index" data-hub-index>
     {checkerItem && (
-      <section class="callout callout--info" aria-labelledby="hub-checker-heading" style="margin-bottom: 1.5rem;">
-        <h2 id="hub-checker-heading" style="margin-top: 0;">Start with the Victoria Eligibility Checker</h2>
+      <section class="callout callout--info u-mb-6" aria-labelledby="hub-checker-heading">
+        <h2 id="hub-checker-heading" class="u-mt-0">Start with the Victoria Eligibility Checker</h2>
         <p>{checkerItem.description}</p>
-        <p style="margin-bottom: 0;">
+        <p class="u-mb-0">
           <a class="btn" href={checkerItem.url}>{checkerItem.title}</a>
         </p>
       </section>
     )}
 
     {renderedGroups.map((grp) => (
-      <section aria-labelledby={`hub-group-${grp.key}`} style="margin-bottom: 1.5rem;">
+      <section aria-labelledby={`hub-group-${grp.key}`} class="u-mb-6">
         <h2 id={`hub-group-${grp.key}`}>{grp.heading}</h2>
         <ul>
           {grp.items.map((item) => (

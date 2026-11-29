@@ -1,6 +1,9 @@
 {
   "electionWatch": {
     "status": "pending",
+    "outcome": "pending",
+    "verifiedOn": null,
+    "verifiedBy": null,
     "electionDate": "2026-11-28",
     "caretakerFrom": "2026-11-03",
     "recheckFrom": "2026-11-30",

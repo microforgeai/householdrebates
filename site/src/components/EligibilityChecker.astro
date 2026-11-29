@@ -6,6 +6,7 @@ import type { CheckerBootstrapPayload } from './CheckerApp';
 import { assertFigureNotStale, formatAuDate } from '../lib/dates';
 import { formatAud, formatFigureAmount, KIND_TAGS, type FigureData } from '../lib/figures';
 import { getEnabledUrls } from '../lib/rollout';
+import { getElectionCopyText, getElectionOutcome } from '../lib/election-copy';
 import { resolveElectionWatchNotice } from '../lib/rule-status';
 import {
   FIELDS_META,
@@ -121,6 +122,20 @@ const x1Message = renderMessage(
   formatAuDate(oldestCheckedIso),
 );
 
+const electionOutcome = getElectionOutcome();
+const CHECKER_ELECTION_SURFACES: Readonly<Record<string, string>> = {
+  'RW-8': 'checker-rw-8',
+  'RH-9': 'checker-rh-9',
+  'RI-5': 'checker-ri-5',
+};
+const serializedRules =
+  electionOutcome === 'pending'
+    ? [...RULES_META]
+    : RULES_META.map((rule) => {
+        const surfId = CHECKER_ELECTION_SURFACES[rule.id];
+        return surfId ? { ...rule, why: getElectionCopyText(surfId, electionOutcome) } : rule;
+      });
+
 const bootstrapPayload: CheckerBootstrapPayload = {
   postcodesUrl: postcodesArtifact.url,
   figures: serializedFigures,
@@ -130,7 +145,7 @@ const bootstrapPayload: CheckerBootstrapPayload = {
   solsticePostcodes: loadSolsticePostcodesFromRow53(),
   x1Message,
   catalog: {
-    rules: [...RULES_META],
+    rules: serializedRules,
     fields: serializedFields,
     messages: [...MESSAGES],
     links: LINKS_DATA,

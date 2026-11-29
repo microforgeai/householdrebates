@@ -80,6 +80,12 @@ const ogKind =
 const figIdSet = new Set(d.figures ?? []);
 const matchedFigs =
   figIdSet.size > 0 ? await getCollection('figures', (f) => figIdSet.has(f.id)) : [];
+let oldestCheckedDate: Date = matchedFigs.length > 0 ? matchedFigs[0].data.checkedOn : d.checkedOn;
+for (const f of matchedFigs) {
+  if (f.data.checkedOn.getTime() < oldestCheckedDate.getTime()) {
+    oldestCheckedDate = f.data.checkedOn;
+  }
+}
 const showRuleStatusNotice =
   d.ruleStatus === 'election-watch' ||
   (isElectionBannerPending() && hasVicElectionFigure(matchedFigs.map((f) => f.data.program)));
@@ -112,10 +118,10 @@ const showRuleStatusNotice =
         <AnswerText text={d.answer} />
         <HeroBlock hero={heroValue} />
       </AnswerBlock>
-      {showRuleStatusNotice && <RuleStatusNotice checkedOn={d.checkedOn} />}
+      {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
       <Byline
         author={d.author}
-        checkedOn={d.checkedOn}
+        checkedOn={oldestCheckedDate}
         updatedOn={d.updatedOn}
         pathname={pathname}
       />

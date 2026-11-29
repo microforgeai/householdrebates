@@ -1910,7 +1910,7 @@
     "cta": "Eligibility checker (/victoria/eligibility-checker/). Quote form stays off.",
     "priority": "P2",
     "priorityAndIntent": "P2 · Intent: High (regional SC demand)",
-    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Benalla is a GMCA member but not in Goulburn Murray Solar Savers; no unverified council rebate claimed.",
+    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Benalla is a GMCA member but was not part of GMCA's Solar Savers trial, which ended in July 2026; no unverified council rebate claimed.",
     "factsCheckedOn": "27 Nov 2026",
     "checkedOn": "27 Nov 2026",
     "gated": false
@@ -1937,7 +1937,7 @@
     "cta": "Eligibility checker (/victoria/eligibility-checker/). Quote form stays off.",
     "priority": "P2",
     "priorityAndIntent": "P2 · Intent: High (regional SC demand)",
-    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Moira is a GMCA member but not in Goulburn Murray Solar Savers; no unverified council rebate claimed.",
+    "notes": "Approved by Guri (prompt 52, 27 Nov 2026). Moira is a GMCA member but was not part of GMCA's Solar Savers trial, which ended in July 2026; no unverified council rebate claimed.",
     "factsCheckedOn": "27 Nov 2026",
     "checkedOn": "27 Nov 2026",
     "gated": false

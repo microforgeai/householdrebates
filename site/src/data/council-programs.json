@@ -163,9 +163,9 @@
         "Alpine",
         "Indigo"
       ],
-      "status": "open",
-      "statusNote": "Vetted-provider program for solar, batteries, heat pump hot water, split systems, insulation, draught proofing and home energy assessments across seven GMCA councils (Feb 2026 notice).",
-      "statusCheckedOn": "2026-11-15",
+      "status": "closed",
+      "statusNote": "Two-year GMCA trial across seven councils; finished July 2026 (GMCA).",
+      "statusCheckedOn": "2026-11-29",
       "sourceId": "gmca-solar-savers"
     },
     {

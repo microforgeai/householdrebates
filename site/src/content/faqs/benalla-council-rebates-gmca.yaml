@@ -1,9 +1,9 @@
 id: benalla-council-rebates-gmca
 question: "Does Benalla Rural City Council offer a separate council energy rebate?"
-answer: "No separate Benalla Rural City Council household cash rebate is currently verified. Benalla is a member of the Goulburn Murray Climate Alliance (GMCA), though it is not one of the seven councils participating in Goulburn Murray Solar Savers; local households rely on statewide VEU upfront discounts and eligible Solar Homes rebates."
+answer: "No separate Benalla Rural City Council household cash rebate is currently verified. Benalla is a member of the Goulburn Murray Climate Alliance (GMCA), though it was not part of GMCA's Solar Savers trial, which ended in July 2026; local households rely on statewide VEU upfront discounts and eligible Solar Homes rebates."
 state: vic
 canonicalPage: /victoria/benalla/
 sources:
   - gmca-solar-savers
   - energyvic-hot-water
-checkedOn: 2026-11-27
+checkedOn: 2026-11-29

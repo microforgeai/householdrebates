@@ -10,6 +10,10 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ---
 
+## 29 Nov 2026
+
+- **Fixed:** Updated Goulburn Murray Solar Savers to `status: "closed"` across `council-programs.json`, `gmca-solar-savers.yaml` (now pointing to `gmca.org.au/goulburn-murray-solar-savers.html`), Shepparton, Mitchell, Melbourne North, Benalla, Moira, `get-off-gas-planner.mdx`, FAQs, and `docs/url-map.csv` after verifying GMCA's page states the two-year trial finalised in July 2026; updated `/victoria/mitchell/` and `/victoria/shepparton/` meta descriptions in `seo-before.json`. (fix/gmca-solar-savers-ended)
+
 ## 27 Nov 2026
 
 - **Added:** Added central `"'Free' upgrade offers: what's real?"` explainer on `/victoria/veu-scams-cold-calls/` with sourced VEU minimum co-payments, short myth-buster answers on `/victoria/heat-pump-rebate/`, `/victoria/draught-proofing-rebate/`, `/victoria/business-led-lighting/`, and `/victoria/air-conditioner-rebate/`, VEET history note on `/victoria/what-is-a-veec/` (omitting "VESI" as unconfirmed on official ESC/Energy Victoria pages), and natural `"double glazing"` mention in the first body paragraph of `/victoria/other-veu-discounts/` with zero SEO-field changes. (prompt 53)

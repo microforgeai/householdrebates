@@ -1152,7 +1152,7 @@
     "cta": "Eligibility checker (/victoria/eligibility-checker/). Quote form stays off.",
     "priority": "P3",
     "priorityAndIntent": "P3 · Intent: Medium (local)",
-    "notes": "INCLUDED. Goulburn Murray Solar Savers is confirmed through GMCA (gmca.org.au, Feb 2026 notice; checked 14 Nov 2026). The Greater Shepparton council's own Solar Savers page is NOT verified (504 Gateway Timeout on 13 and 14 Nov 2026). Prompts cite GMCA only, never the council page. Shepparton is Regional + Cold in Table A, so the $2,100 regional/cold insulation example applies. Inbound links added from /victoria/bendigo/, /victoria/mitchell/ and /victoria/solstice-gas-shutdown-towns/.",
+    "notes": "INCLUDED. Goulburn Murray Solar Savers is confirmed through GMCA (gmca.org.au, Feb 2026 notice; checked 14 Nov 2026) (trial ended July 2026; see 29 Nov fix). The Greater Shepparton council's own Solar Savers page is NOT verified (504 Gateway Timeout on 13 and 14 Nov 2026). Prompts cite GMCA only, never the council page. Shepparton is Regional + Cold in Table A, so the $2,100 regional/cold insulation example applies. Inbound links added from /victoria/bendigo/, /victoria/mitchell/ and /victoria/solstice-gas-shutdown-towns/.",
     "factsCheckedOn": "14 Nov 2026",
     "checkedOn": "14 Nov 2026",
     "gated": true

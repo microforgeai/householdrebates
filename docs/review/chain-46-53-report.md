@@ -159,12 +159,30 @@
 
 ---
 
-## 6. Open Questions for Guri
+## 6. Open Questions for Guri (Updated 29 Nov 2026)
 
-1. **Homepage H1 (Prompt 46):** The approved 61-char H1 wrapped to 4 lines on 375px, so we used `Energy Upgrade Discounts for Victorian Homes & Businesses` (57 chars, 2 lines at 375px) per Part A §2. Happy to keep this wording?
-2. **Concession page H1 (Prompt 51):** The 68-char candidate H1 wrapped to 5 lines on 375px, so we used `Victorian Energy Concessions for Card Holders` (45 chars) per Part C. Happy to keep?
+1. **Homepage H1 (Prompt 46):** ~~Happy to keep?~~ **RESOLVED (29 Nov 2026):** Guri accepted `Energy Upgrade Discounts for Victorian Homes & Businesses`.
+2. **Concession page H1 (Prompt 51):** ~~Happy to keep?~~ **RESOLVED (29 Nov 2026):** Guri accepted `Victorian Energy Concessions for Card Holders`.
 3. **Post-election re-check (30 Nov–5 Dec 2026):** After 1 Dec 2026, re-check DFFH's Excess Electricity Concession threshold and Non-Mains Life Support amounts alongside Prompt 47's election switch and Prompt 54.
 4. **Prompt 48:** Ready to run on its own branch after `release/p46-53` is reviewed and merged to `main`.
+
+---
+
+## Fix: GMCA Solar Savers ended (29 Nov 2026)
+
+- **Branch & commits:** `fix/gmca-solar-savers-ended` commit `276f9a1` → merged `--no-ff` into `release/p46-53` at `1ae3975`.
+- **Source verified (29 Nov 2026):** Re-opened `https://www.gmca.org.au/goulburn-murray-solar-savers.html` (HTTP 200), which states: *"Seven of our Alliance members were involved in our 2 year trial electrification program, Goulburn Murray Solar Savers... The trial finalised with in July 2026."* Logged in `docs/expansion-log.md`; updated `site/src/content/sources/gmca-solar-savers.yaml` (`url`, `title`, `notes`, `checkedOn: 2026-11-29`).
+- **`site/src/data/council-programs.json` change:** `gmca-solar-savers` changed from `status: "open"` (`statusCheckedOn: "2026-11-15"`) → `status: "closed"`, `statusNote: "Two-year GMCA trial across seven councils; finished July 2026 (GMCA)."`, `statusCheckedOn: "2026-11-29"`.
+- **Rewritten copy (all present-tense/active claims removed or rewritten to past tense):** `shepparton.mdx`, `mitchell.mdx`, `melbourne-north.mdx`, `benalla.mdx`, `moira.mdx`, `get-off-gas-planner.mdx`, `shepparton-solar-savers-gmca.yaml`, `mitchell-is-solar-savers-available.yaml`, `melbourne-north-open-council-programs.yaml`, `benalla-council-rebates-gmca.yaml`, `docs/url-map.csv` (re-imported to `site/src/data/url-map.json`), and `CHANGELOG.md`.
+- **Shepparton `localFacts` count:** **5** verified facts (retained 5 by updating the GMCA Solar Savers fact to past tense citing `gmca-solar-savers`).
+- **SEO baseline (`docs/design/p42/seo-before.json`) — ONLY these two descriptions changed:**
+  - `/victoria/mitchell/` `description`:
+    - Before (139 chars): `VEU discounts and Solar Savers in Mitchell Shire: Wallan and Beveridge estate rules, Kilmore and Seymour cold insulation, and off-gas towns.`
+    - After (146 chars): `VEU discounts in Mitchell Shire: Wallan and Beveridge 2-year estate rules, Kilmore and Seymour cold ceiling insulation, and six off-gas postcodes.`
+  - `/victoria/shepparton/` `description`:
+    - Before (146 chars): `Greater Shepparton VEU ceiling insulation, reverse-cycle cooling, and hot water discounts, Hume provider counts, and Goulburn Murray Solar Savers.`
+    - After (148 chars): `Greater Shepparton VEU ceiling insulation, reverse-cycle cooling, and hot water discounts across 13 postcodes, plus Hume accredited provider counts.`
+- **Verification (`fix/gmca-solar-savers-ended`):** `npm --workspace=site run import:urlmap` OK (77 rows, 0 errors); `npm run build` OK; `npm run check` OK (`check-council-status`, `check-seo-unchanged`, `check-overlap`, `check-copy`, `check-faqs`, `check-text`, `check-links`, `astro check` 0 errors); Vitest **100/100** site + **15/15** api; Playwright **45/45** passed (including axe).
 
 ---
 

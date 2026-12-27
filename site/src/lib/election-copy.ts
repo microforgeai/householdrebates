@@ -41,6 +41,11 @@ export function getElectionCopyText(
   id: string,
   outcome: ElectionOutcome = getElectionOutcome(),
 ): string {
+  if (outcome === 'mixed') {
+    throw new Error(
+      `getElectionCopyText("${id}", "mixed") is invalid: outcome "mixed" has no single election-copy variant; use the page or rules-meta.json text directly.`,
+    );
+  }
   const surface = getElectionSurface(id);
-  return outcome === 'mixed' ? surface.pending : surface[outcome];
+  return surface[outcome];
 }

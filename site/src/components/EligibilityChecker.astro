@@ -129,7 +129,7 @@ const CHECKER_ELECTION_SURFACES: Readonly<Record<string, string>> = {
   'RI-5': 'checker-ri-5',
 };
 const serializedRules =
-  electionOutcome === 'pending'
+  electionOutcome === 'pending' || electionOutcome === 'mixed'
     ? [...RULES_META]
     : RULES_META.map((rule) => {
         const surfId = CHECKER_ELECTION_SURFACES[rule.id];

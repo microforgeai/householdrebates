@@ -201,16 +201,34 @@ for (const file of htmlFiles) {
     errors.push(`${urlPath}: still contains retired "election may change these rules" notice`);
   }
 
-  // Part C guard: fail if any page claims owner-occupier / existing-home gas water heater MUST be replaced with electric
-  const mainOnly = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html)?.[1] ?? html;
-  const plainText = stripTags(mainOnly);
-  const BAD_OWNER_MANDATE_RE =
-    /(?:failed|broken|existing|owner-occupi(?:er|ed)[^.]{0,60})\s+(?:mains\s+)?gas\s+(?:hot\s+)?water\s+heater[^.]{0,90}\bmust\s+be\s+replaced\s+with\s+(?:an?\s+)?electric/i;
-  if (BAD_OWNER_MANDATE_RE.test(plainText)) {
-    const match = plainText.match(BAD_OWNER_MANDATE_RE);
-    const snippet = match ? match[0] : '';
-    if (!/rental|revoked|would have|previously|no longer/i.test(snippet)) {
-      errors.push(`${urlPath}: states owner-occupier gas water heater must be replaced with electric: "${snippet.slice(0, 140)}"`);
+  // Part C / FIX-p56 guard: scan FULL built HTML (including embedded JSON & FAQ schema)
+  const fullPlainText = stripTags(html)
+    .replace(/\\"/g, '"')
+    .replace(/\\n/g, ' ')
+    .replace(/\s+/g, ' ');
+  const fullSentences = fullPlainText
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const BANNED_REVOKED_PATTERNS = [
+    { label: 'cannot be replaced with another mains gas', re: /cannot be replaced with another mains gas/i },
+    { label: 'must generally switch to an electric', re: /must generally switch to an electric/i },
+    { label: 'must be built all-electric', re: /must be built all-electric/i },
+    { label: 'fall under gas hot water replacement rule', re: /fall under\b[^.]{0,80}\bgas hot water replacement rule/i },
+    { label: 'phased out from 1 March 2027', re: /phased out from 1 March 2027/i },
+    { label: 'failed mains-gas water heater must be replaced', re: /failed mains[- ]gas water heater[^.]{0,90}\bmust be replaced/i },
+    { label: 'currently legislated gas hot water or new homes', re: /currently legislated[^.]{0,140}(?:gas\s+(?:hot\s+)?water|all-electric|new\s+(?:homes|residential\s+buildings))/i },
+    { label: 'owner-occupier gas water heater must be replaced with electric', re: /(?:failed|broken|existing|owner-occupi(?:er|ed)[^.]{0,60})\s+(?:mains\s+)?gas\s+(?:hot\s+)?water\s+heater[^.]{0,90}\bmust\s+be\s+replaced\s+with\s+(?:an?\s+)?electric/i },
+  ];
+
+  const ALLOW_IN_SENTENCE_RE = /\b(rental|rentals|landlord|landlords|revoked|would have|previously|no longer)\b/i;
+
+  for (const sentence of fullSentences) {
+    for (const pat of BANNED_REVOKED_PATTERNS) {
+      if (pat.re.test(sentence) && !ALLOW_IN_SENTENCE_RE.test(sentence)) {
+        errors.push(`${urlPath}: revoked gas-rule wording (${pat.label}): "${sentence.slice(0, 160)}"`);
+      }
     }
   }
 

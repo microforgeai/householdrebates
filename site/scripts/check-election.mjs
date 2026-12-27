@@ -7,7 +7,7 @@ import YAML from 'yaml';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(__dirname, '..');
 
-const VALID_OUTCOMES = new Set(['pending', 'kept', 'under-review']);
+const VALID_OUTCOMES = new Set(['pending', 'kept', 'under-review', 'mixed']);
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const MIN_VERIFIED_ON = '2026-11-30';
 const MIN_SOURCE_CHECKED_ON = '2026-11-29';
@@ -79,7 +79,7 @@ export function validateElectionKit({ ruleStatus, electionCopy, sourcesMap }) {
     }
   }
 
-  if (outcome !== 'pending') {
+  if (outcome !== 'pending' && outcome !== 'mixed') {
     if (typeof ew.verifiedOn !== 'string' || !ISO_DATE_RE.test(ew.verifiedOn)) {
       errors.push(`electionWatch.verifiedOn must be YYYY-MM-DD when outcome="${outcome}"`);
     } else if (ew.verifiedOn < MIN_VERIFIED_ON) {

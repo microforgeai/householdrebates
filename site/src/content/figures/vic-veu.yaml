@@ -2305,22 +2305,6 @@
   sourceId: dcceew-cheaper-home-batteries
   checkedOn: 2026-12-14
 
-- id: fed-battery-stc-factor-2030-onward
-  group: fed-batteries-proposed-stc
-  state: national
-  program: "Cheaper Home Batteries"
-  activity: battery
-  audience: both
-  jurisdiction: federal
-  scenario: "Proposed STC factor per kWh of usable capacity from January–March 2030 onward (announced, subject to Regulations)"
-  qualifier: exact
-  unit: count
-  kind: rate
-  amountMax: 0
-  effectiveFrom: 2030-01-01
-  sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-12-14
-
 - id: vic-onfarm-demo-grant-range
   group: vic-onfarm-demo-grant
   state: vic
@@ -2428,25 +2412,6 @@
   amountMax: 14
   sourceId: solarvic-community-languages
   checkedOn: 2026-11-14
-
-- id: local-boroondara-solar-savers-max
-  group: local-boroondara-solar-savers
-  state: vic
-  program: "City of Boroondara BooST Home Energy Upgrade Program"
-  activity: rcac
-  audience: household
-  jurisdiction: local
-  scenario: "City of Boroondara BooST home energy upgrade program one-off discount across eligible home energy upgrades (ends 31 December 2026 or until funds are exhausted)"
-  qualifier: up-to
-  unit: AUD
-  kind: discount
-  amountMax: 2000
-  currency: AUD
-  expiresOn: 2026-12-31
-  sourceId: energygov-boroondara-solar-savers
-  checkedOn: 2026-12-14
-  conditions:
-    - "Available to Boroondara residents until 31 December 2026 or until program funds are exhausted"
 
 - id: vic-veu-table-a-no-gas-postcodes
   group: vic-veu-table-a-counts

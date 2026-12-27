@@ -357,14 +357,15 @@
     "section": "residential",
     "branch": "residential",
     "programGroup": "veu",
-    "title": "Rental heating replacement rule from 1 March 2027",
+    "title": "Rental heating replacement rule from 1 March 2027 (still listed)",
     "status": "info",
     "figureIds": [],
     "sourceIds": [
       "energyvic-heating-cooling",
-      "energyvic-rental-efficiency"
+      "energyvic-rental-efficiency",
+      "planningvic-lifting-gas-ban"
     ],
-    "why": "Under rules currently legislated from 1 March 2027, a rental heater that fails in the main living area must be replaced with an efficient reverse-cycle air conditioner.",
+    "why": "Energy Victoria still lists that from 1 March 2027 a rental heater that fails in the main living area must be replaced with an efficient reverse-cycle air conditioner. The 22 December 2026 revocation notice does not mention rental standards; confirm with Consumer Affairs Victoria.",
     "links": [
       "landlords-2027",
       "find-provider"
@@ -539,15 +540,16 @@
     "section": "residential",
     "branch": "residential",
     "programGroup": "veu",
-    "title": "Failed mains-gas water heater rule from 1 March 2027",
+    "title": "Gas hot water replacement rule revoked (22 Dec 2026)",
     "status": "info",
     "figureIds": [],
     "sourceIds": [
+      "planningvic-lifting-gas-ban",
+      "premier-gas-ban-revocation-2026",
       "energyvic-hot-water",
-      "legvic-bpar-2025",
-      "austlii-reg-45e"
+      "energyvic-rental-efficiency"
     ],
-    "why": "Under rules currently legislated from 1 March 2027, a failed mains-gas water heater in an existing home must be replaced with an electric system; before then you can still choose.",
+    "why": "The 1 March 2027 gas hot water replacement rule for existing homes was revoked on 22 December 2026. Owner-occupiers can choose gas or electric (with optional VEU discounts for switching). Note: the revocation notice does not mention rental standards, which Energy Victoria still lists separately from 1 March 2027.",
     "links": [
       "gas-hw-broken-2027",
       "gas-hw-ban-exemptions"
@@ -711,13 +713,14 @@
     "section": "residential",
     "branch": "residential",
     "programGroup": "veu",
-    "title": "Rental ceiling insulation standard from 1 March 2027",
+    "title": "Rental ceiling insulation standard from 1 March 2027 (still listed)",
     "status": "info",
     "figureIds": [],
     "sourceIds": [
-      "energyvic-rental-efficiency"
+      "energyvic-rental-efficiency",
+      "planningvic-lifting-gas-ban"
     ],
-    "why": "Under rules currently legislated from 1 March 2027, rentals entering a new lease require R5.0 ceiling insulation where no ceiling insulation is present.",
+    "why": "Energy Victoria still lists that from 1 March 2027 rentals entering a new lease require R5.0 ceiling insulation where no ceiling insulation is present. The 22 December 2026 revocation notice does not mention rental standards; confirm with Consumer Affairs Victoria.",
     "links": [
       "landlords-2027"
     ],

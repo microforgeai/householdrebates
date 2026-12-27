@@ -151,7 +151,7 @@ const pageBase = z.object({
   navGroup: NavGroup,
   mapRow: z.number().int(),
   reviewBy: z.coerce.date().optional(),
-  ruleStatus: z.enum(['election-watch']).optional(),
+  ruleStatus: z.enum(['gas-rule-revoked', 'election-watch']).optional(),
   answer: z.string(),
   hero: HeroConfig.optional(),
   author: z.literal('Gurinder Singh'),

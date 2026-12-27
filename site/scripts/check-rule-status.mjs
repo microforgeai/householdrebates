@@ -87,8 +87,8 @@ if (!fs.existsSync(ruleStatusPath)) {
 }
 const rawStatus = JSON.parse(fs.readFileSync(ruleStatusPath, 'utf8'));
 const ew = rawStatus?.electionWatch;
-if (!ew || !['pending', 'rechecked-unchanged', 'rechecked-changed'].includes(ew.status)) {
-  throw new Error('rule-status.json: electionWatch.status must be pending | rechecked-unchanged | rechecked-changed');
+if (!ew || !['pending', 'rechecked-unchanged', 'rechecked-changed', 'rechecked-mixed'].includes(ew.status)) {
+  throw new Error('rule-status.json: electionWatch.status must be pending | rechecked-unchanged | rechecked-changed | rechecked-mixed');
 }
 assertFresh('rule-status.json (electionWatch.checkedOn)', ew.checkedOn);
 
@@ -141,7 +141,7 @@ for (const f of mdxFiles) {
   const txt = fs.readFileSync(f, 'utf8');
   const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(txt);
   if (!fm) continue;
-  if (/^\s*ruleStatus:\s*election-watch\b/m.test(fm[1])) {
+  if (/^\s*ruleStatus:\s*(?:election-watch|gas-rule-revoked)\b/m.test(fm[1])) {
     mdxFlagged.push(f);
   }
   const fmData = YAML.parse(fm[1]) || {};
@@ -193,13 +193,39 @@ for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');
 
   const isNoindex = /meta\s+name=["']robots["']\s+content=["']noindex/i.test(html);
-  const isElectionWatch = /<main\b[^>]*\bdata-rule-status=["']election-watch["']/i.test(html);
+  const isElectionWatch = /<main\b[^>]*\bdata-rule-status=["'](?:election-watch|gas-rule-revoked)["']/i.test(html);
+  const isGasRevoked = /<main\b[^>]*\bdata-rule-status=["']gas-rule-revoked["']/i.test(html);
+
+  // Part C guard: fail if retired election notice appears anywhere
+  if (/election\s+(?:on\s+28\s+November\s+2026\s+)?may\s+change\s+these\s+rules/i.test(html)) {
+    errors.push(`${urlPath}: still contains retired "election may change these rules" notice`);
+  }
+
+  // Part C guard: fail if any page claims owner-occupier / existing-home gas water heater MUST be replaced with electric
+  const mainOnly = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(html)?.[1] ?? html;
+  const plainText = stripTags(mainOnly);
+  const BAD_OWNER_MANDATE_RE =
+    /(?:failed|broken|existing|owner-occupi(?:er|ed)[^.]{0,60})\s+(?:mains\s+)?gas\s+(?:hot\s+)?water\s+heater[^.]{0,90}\bmust\s+be\s+replaced\s+with\s+(?:an?\s+)?electric/i;
+  if (BAD_OWNER_MANDATE_RE.test(plainText)) {
+    const match = plainText.match(BAD_OWNER_MANDATE_RE);
+    const snippet = match ? match[0] : '';
+    if (!/rental|revoked|would have|previously|no longer/i.test(snippet)) {
+      errors.push(`${urlPath}: states owner-occupier gas water heater must be replaced with electric: "${snippet.slice(0, 140)}"`);
+    }
+  }
 
   if (ew.status === 'rechecked-changed' && isElectionWatch) {
     errors.push(`${urlPath}: page still flagged with data-rule-status="election-watch" while status is rechecked-changed`);
   }
 
-  if (isElectionWatch) {
+  if (isGasRevoked) {
+    flaggedPages++;
+    const hasNotice = /\bdata-rule-status-notice\b/.test(html);
+    if (!hasNotice) {
+      missingNotices++;
+      errors.push(`${urlPath}: missing [data-rule-status-notice] on gas-rule-revoked page`);
+    }
+  } else if (isElectionWatch) {
     flaggedPages++;
     const hasNotice = /\bdata-rule-status-notice\b/.test(html);
     if (noticeShouldBeVisible && !hasNotice) {

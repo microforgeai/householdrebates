@@ -221,7 +221,6 @@ describe('Rule-change email alerts (Prompt 29b & Prompt 40 legal fixes)', () => 
     expect(alertsStderr).toContain('<<ALERTS_SENDER_ADDRESS>>');
     expect(alertsStderr).toContain('alertsLegalReviewed=false');
     expect(alertsStderr).toContain('legalReviewed=false');
-    expect(alertsStderr).toContain('electionWatch.status="pending"');
 
     // Leads enabled -> blocked by lawyer flags and pending election (#11)
     let leadsFailed = false;
@@ -243,6 +242,6 @@ describe('Rule-change email alerts (Prompt 29b & Prompt 40 legal fixes)', () => 
     }
     expect(leadsFailed).toBe(true);
     expect(leadsStderr).toContain('legalReviewed=false');
-    expect(leadsStderr).toContain('electionWatch.status="pending"');
+    expect(leadsStderr).toContain('electionWatch.status="rechecked-mixed"');
   });
 });

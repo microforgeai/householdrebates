@@ -58,7 +58,7 @@ export interface Props {
         statusCheckedOn: Date;
         sourceId: string | { id: string };
       }[];
-      ruleStatus?: 'election-watch';
+      ruleStatus?: 'gas-rule-revoked' | 'election-watch';
     };
   };
   pathname: string;
@@ -212,6 +212,7 @@ for (const f of matchedAreaFigs) {
   }
 }
 const showRuleStatusNotice =
+  d.ruleStatus === 'gas-rule-revoked' ||
   d.ruleStatus === 'election-watch' ||
   (isElectionBannerPending() && hasVicElectionFigure(matchedAreaFigs.map((f) => f.data.program)));
 ---

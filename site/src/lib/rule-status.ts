@@ -24,8 +24,8 @@ export function hasVicElectionFigure(figurePrograms: Iterable<string>): boolean 
 
 export const RuleStatusSchema = z.object({
   electionWatch: z.object({
-    status: z.enum(['pending', 'rechecked-unchanged', 'rechecked-changed']),
-    outcome: z.enum(['pending', 'kept', 'under-review']).default('pending'),
+    status: z.enum(['pending', 'rechecked-unchanged', 'rechecked-changed', 'rechecked-mixed']),
+    outcome: z.enum(['pending', 'kept', 'under-review', 'mixed']).default('pending'),
     verifiedOn: ISO_DATE.nullable().optional(),
     verifiedBy: z.string().nullable().optional(),
     electionDate: ISO_DATE,
@@ -76,6 +76,16 @@ export function resolveElectionWatchNotice(
     throw new Error(
       'Build blocked: rule-status.json has status="rechecked-changed" while an election-watch page still carries ruleStatus="election-watch". Update the page copy per the Prompt 23 STOP list and clear ruleStatus.',
     );
+  }
+
+  if (ew.status === 'rechecked-mixed' || ew.outcome === 'mixed') {
+    const checkRef = ew.recheckedOn ?? ew.verifiedOn ?? ew.checkedOn;
+    return {
+      visible: true,
+      message: ew.text,
+      sourceId: ew.sourceId,
+      checkedOnFormatted: formatAuDate(checkRef),
+    };
   }
 
   if (ew.status === 'rechecked-unchanged') {

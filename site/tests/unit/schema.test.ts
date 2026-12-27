@@ -287,7 +287,6 @@ describe('People & check-legal publishing rules', () => {
     expect(resolved.knowsAbout.length).toBeGreaterThan(0);
     expect(resolved.sameAs).toEqual([
       'https://www.linkedin.com/in/gurisinghji/',
-      'https://agenorit.com.au/about/gurinder-singh/',
     ]);
     expect(getSignedPageReviews('/victoria/heat-pump-hot-water-rebate/', def)).toEqual([]);
   });

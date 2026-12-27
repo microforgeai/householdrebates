@@ -62,8 +62,8 @@ export const ELIGIBILITY_NOTES: Record<NoteId, NoteDefinition> = {
     sourceId: 'solarvic-hot-water-rebate',
   },
   'hw-gas-2027': {
-    text: 'From 1 March 2027, a mains gas water heater needing replacement in an existing Victorian home must generally be replaced with an efficient electric system unless an exemption applies.',
-    sourceId: 'energyvic-electrification',
+    text: 'The 1 March 2027 mains gas hot water replacement rule for existing homes was revoked on 22 December 2026. Owner-occupiers can choose gas or electric (with optional VEU discounts for switching). Rental standards are separate and still listed by Energy Victoria.',
+    sourceId: 'planningvic-lifting-gas-ban',
   },
   'hw-broken-solar': {
     text: 'For a broken solar hot water unit, the accredited provider confirms whether the electric-boosted or gas-boosted replacement category applies.',
@@ -74,8 +74,8 @@ export const ELIGIBILITY_NOTES: Record<NoteId, NoteDefinition> = {
     sourceId: 'energyvic-hot-water',
   },
   'lpg-not-covered': {
-    text: "Victoria's 1 March 2027 mains gas hot water replacement rule does not apply to bottled LPG systems.",
-    sourceId: 'energyvic-electrification',
+    text: "Bottled LPG systems are not affected by mains gas replacement rules, and the 1 March 2027 mains gas hot water replacement rule for existing homes was revoked on 22 December 2026.",
+    sourceId: 'planningvic-lifting-gas-ban',
   },
   'insulation-safety-fix-first': {
     text: "Energy Victoria says halogen downlights or unsafe wiring make a home ineligible until they're fixed.",
@@ -106,11 +106,11 @@ export const ELIGIBILITY_NOTES: Record<NoteId, NoteDefinition> = {
     sourceId: 'energyvic-renters-landlords',
   },
   'rental-standards-2027': {
-    text: 'From 1 March 2027, Victorian rental minimum standards require an efficient electric water heater when an unrepairable unit is replaced, an efficient reverse-cycle air conditioner when a main living area heater fails, and efficient cooling in the main living area at the start of a new lease.',
+    text: 'Energy Victoria still lists that from 1 March 2027, Victorian rental minimum standards require an efficient electric water heater when an unrepairable unit is replaced, an efficient reverse-cycle air conditioner when a main living area heater fails, and efficient cooling in the main living area at the start of a new lease. The 22 December 2026 revocation notice does not mention rental standards.',
     sourceId: 'energyvic-rental-efficiency',
   },
   'rental-insulation-2027': {
-    text: 'Under Victorian rental minimum standards, ceilings where no insulation is present must be upgraded to at least R5.0 at a new lease from 1 March 2027.',
+    text: 'Energy Victoria still lists that ceilings where no insulation is present must be upgraded to at least R5.0 at a new lease from 1 March 2027. The 22 December 2026 revocation notice does not mention rental standards.',
     sourceId: 'energyvic-rental-efficiency',
   },
   'induction-must-replace-gas': {

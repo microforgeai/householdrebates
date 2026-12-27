@@ -34,18 +34,20 @@ function labelForProfileUrl(rawUrl: string): string {
         <strong>Credentials:</strong> {author.credentials}
       </p>
     )}
-    {author.sameAs.length > 0 && (
-      <p class="u-mb-0">
-        <strong>Profiles:</strong>{' '}
-        {author.sameAs.map((url, idx) => (
-          <>
-            {idx > 0 ? ' · ' : ''}
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              {labelForProfileUrl(url)}
-            </a>
-          </>
-        ))}
-      </p>
-    )}
+    <p class="u-mb-0">
+      <strong>Profiles:</strong>{' '}
+      {author.sameAs.map((url, idx) => (
+        <>
+          {idx > 0 ? ' · ' : ''}
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {labelForProfileUrl(url)}
+          </a>
+        </>
+      ))}
+      {author.sameAs.length > 0 ? ' · ' : ''}
+      <a href="https://www.agenorit.com.au/about" target="_blank" rel="noopener noreferrer">
+        AgenorIT
+      </a>
+    </p>
   </section>
 )}

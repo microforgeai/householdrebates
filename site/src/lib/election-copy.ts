@@ -1,7 +1,7 @@
 import rawElectionCopy from '../data/election-copy.json';
 import rawRuleStatus from '../data/rule-status.json';
 
-export type ElectionOutcome = 'pending' | 'kept' | 'under-review';
+export type ElectionOutcome = 'pending' | 'kept' | 'under-review' | 'mixed';
 
 export interface ElectionSurface {
   surface: string;
@@ -23,7 +23,7 @@ export function getElectionOutcome(
   ruleStatus: { electionWatch?: { outcome?: string } } = rawRuleStatus,
 ): ElectionOutcome {
   const raw = ruleStatus?.electionWatch?.outcome;
-  if (raw === 'kept' || raw === 'under-review' || raw === 'pending') {
+  if (raw === 'kept' || raw === 'under-review' || raw === 'pending' || raw === 'mixed') {
     return raw;
   }
   return 'pending';
@@ -42,5 +42,5 @@ export function getElectionCopyText(
   outcome: ElectionOutcome = getElectionOutcome(),
 ): string {
   const surface = getElectionSurface(id);
-  return surface[outcome];
+  return outcome === 'mixed' ? surface.pending : surface[outcome];
 }

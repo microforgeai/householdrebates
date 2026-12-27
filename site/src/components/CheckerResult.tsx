@@ -336,23 +336,7 @@ export function CheckerResult({
         </div>
       )}
 
-      {bootstrap.electionNotice.visible && (
-        <div class="rule-status-notice" role="note" data-checker-election-notice>
-          <strong class="rule-status-notice__label">Election watch:</strong>{' '}
-          {bootstrap.electionNotice.message}{' '}
-          <span class="rule-status-notice__source">
-            (Source:{' '}
-            <a
-              href={bootstrap.electionNotice.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {bootstrap.electionNotice.sourcePublisher}
-            </a>
-            , checked {bootstrap.electionNotice.checkedOnFormatted}.)
-          </span>
-        </div>
-      )}
+      {/* Election-watch notice retired on 27 Dec 2026 (Part C). */}
 
       {result.areaCard && <AreaCardView card={result.areaCard} />}
 

@@ -450,7 +450,7 @@
       "external": false
     },
     "new-homes-2027": {
-      "label": "Read the guide for new homes and all-electric rules",
+      "label": "Read the guide for new homes and gas connection rules",
       "specHref": "/victoria/new-homes-all-electric-2027/",
       "external": false
     },
@@ -460,12 +460,12 @@
       "external": false
     },
     "gas-hw-broken-2027": {
-      "label": "Gas hot water broken before or after 1 March 2027",
+      "label": "Broken gas hot water: gas or electric options",
       "specHref": "/victoria/gas-hot-water-broken-before-or-after-march-2027/",
       "external": false
     },
     "gas-hw-ban-exemptions": {
-      "label": "Check exemptions to the gas hot water replacement rule",
+      "label": "Historical summary of reg 45E gas hot water exemptions",
       "specHref": "/victoria/gas-hot-water-ban-exemptions/",
       "external": false
     },

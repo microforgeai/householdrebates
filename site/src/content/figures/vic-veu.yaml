@@ -1935,7 +1935,7 @@
   kind: rate
   amountMax: 30
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-size-kwh
   group: fed-batteries
@@ -1951,7 +1951,7 @@
   amountMin: 5
   amountMax: 100
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-taper-0-14kwh
   group: fed-batteries
@@ -1967,7 +1967,7 @@
   amountMax: 100
   effectiveFrom: 2026-05-01
   sourceId: cer-battery-changes-may-2026
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-taper-14-28kwh
   group: fed-batteries
@@ -1976,14 +1976,14 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor taper share applied for usable capacity from over 14 kWh to 28 kWh"
+  scenario: "Current STC factor taper share applied for usable capacity from over 14 kWh to 28 kWh (proposed to drop to 30% from 1 March 2027)"
   qualifier: exact
   unit: percent
   kind: rate
   amountMax: 60
   effectiveFrom: 2026-05-01
   sourceId: cer-battery-changes-may-2026
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-taper-28-50kwh
   group: fed-batteries
@@ -1992,14 +1992,110 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor taper share applied for usable capacity from over 28 kWh to 50 kWh"
+  scenario: "Current STC factor taper share applied for usable capacity from over 28 kWh to 50 kWh (proposed to end above 25 kWh from 1 April 2027)"
   qualifier: exact
   unit: percent
   kind: rate
   amountMax: 15
   effectiveFrom: 2026-05-01
   sourceId: cer-battery-changes-may-2026
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-mar2027-0-14kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for 0–14 kWh usable capacity, 1–31 March 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 100
+  effectiveFrom: 2027-03-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-mar2027-14-28kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for >14–28 kWh usable capacity, 1–31 March 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 30
+  effectiveFrom: 2027-03-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-mar2027-28-50kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for >28–50 kWh usable capacity, 1–31 March 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 15
+  effectiveFrom: 2027-03-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-apr2027-0-14kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for 0–14 kWh usable capacity from 1 April 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 100
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-apr2027-14-25kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for >14–25 kWh usable capacity from 1 April 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 30
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-apr2027-over-25kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for usable capacity over 25 kWh from 1 April 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 0
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
 
 - id: fed-battery-stc-factor-2026-h2
   group: fed-batteries
@@ -2008,14 +2104,14 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor per kWh of usable capacity for installations from May to December 2026"
+  scenario: "STC factor per kWh of usable capacity for installations from July to December 2026 (unchanged)"
   qualifier: exact
   unit: count
   kind: rate
   amountMax: 6.8
   effectiveFrom: 2026-05-01
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-stc-factor-2027-h1
   group: fed-batteries
@@ -2024,14 +2120,206 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor per kWh of usable capacity for installations from 1 January 2027"
+  scenario: "STC factor per kWh of usable capacity for installations from January to March 2027 (unchanged)"
   qualifier: exact
   unit: count
   kind: rate
   amountMax: 5.7
   effectiveFrom: 2027-01-01
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2027-q2
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, April to June 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 5
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2027-q3
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, July to September 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 4.4
+  effectiveFrom: 2027-07-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2027-q4
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, October to December 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 3.9
+  effectiveFrom: 2027-10-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q1
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, January to March 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 3.4
+  effectiveFrom: 2028-01-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q2
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, April to June 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 2.9
+  effectiveFrom: 2028-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q3
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, July to September 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 2.4
+  effectiveFrom: 2028-07-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q4
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, October to December 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 2
+  effectiveFrom: 2028-10-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q1
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, January to March 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1.7
+  effectiveFrom: 2029-01-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q2
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, April to June 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1.5
+  effectiveFrom: 2029-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q3
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, July to September 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1.3
+  effectiveFrom: 2029-07-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q4
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, October to December 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1
+  effectiveFrom: 2029-10-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2030-onward
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity from January–March 2030 onward (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 0
+  effectiveFrom: 2030-01-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
 
 - id: vic-onfarm-demo-grant-range
   group: vic-onfarm-demo-grant
@@ -2039,7 +2327,7 @@
   program: Agriculture Victoria
   activity: motors
   audience: business
-  scenario: "On-Farm Energy and Electrification Demonstration Program grant per large demonstration project"
+  scenario: "Closed — On-Farm Energy and Electrification Demonstration Program grant (closed 11 December 2026)"
   qualifier: range
   unit: AUD
   kind: discount
@@ -2047,10 +2335,11 @@
   amountMax: 750000
   currency: AUD
   expiresOn: 2026-12-11
+  status: closed
   sourceId: businessgov-onfarm-demonstration-vic
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
   conditions:
-    - "Competitive grant for large agricultural demonstration projects; closes 11 December 2026"
+    - "Closed. This grant is currently closed to applications (closed 11 December 2026)."
 
 - id: vic-electrification-grants-pv
   group: vic-electrification-grants
@@ -2143,11 +2432,11 @@
 - id: local-boroondara-solar-savers-max
   group: local-boroondara-solar-savers
   state: vic
-  program: "City of Boroondara Solar Savers"
+  program: "City of Boroondara BooST Home Energy Upgrade Program"
   activity: rcac
   audience: household
   jurisdiction: local
-  scenario: "City of Boroondara Solar Savers one-off discount across eligible home energy upgrades (until 31 December 2026 or until funds run out)"
+  scenario: "City of Boroondara BooST home energy upgrade program one-off discount across eligible home energy upgrades (ends 31 December 2026 or until funds are exhausted)"
   qualifier: up-to
   unit: AUD
   kind: discount
@@ -2155,7 +2444,7 @@
   currency: AUD
   expiresOn: 2026-12-31
   sourceId: energygov-boroondara-solar-savers
-  checkedOn: 2026-11-15
+  checkedOn: 2026-12-14
   conditions:
     - "Available to Boroondara residents until 31 December 2026 or until program funds are exhausted"
 

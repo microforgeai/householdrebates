@@ -122,7 +122,7 @@ export const GAS_PLANNER_STEPS: GasPlannerStep[] = [
     guideHref: '/victoria/gas-hot-water-to-heat-pump/',
     guideLabel: 'Gas hot water to heat pump guide',
     detail:
-      'Trigger note: under the currently legislated rule, from 1 March 2027, a mains gas water heater in an existing home that needs replacing generally cannot be replaced with another mains gas heater.',
+      'Rule update (22 Dec 2026): Victoria revoked the planned 1 March 2027 mains gas hot water replacement rule for existing homes. Owner-occupiers can choose gas or electric (with optional VEU discounts for switching). Rental standards are separate and still listed by Energy Victoria.',
   },
   {
     key: 'room',

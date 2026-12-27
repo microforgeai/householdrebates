@@ -21,7 +21,11 @@ function normLines(text: string): string[] {
   return text
     .replace(/\r\n/g, '\n')
     .split('\n')
-    .map((l) => l.trim().replace(/Checked \d{1,2} [A-Z][a-z]{2} 20\d\d/g, 'Checked <DATE>'))
+    .map((l) =>
+      l
+        .trim()
+        .replace(/Checked (?:on )?\d{1,2} [A-Z][a-z]{2} 20\d\d/g, 'Checked <DATE>'),
+    )
     .filter((l) => l.length > 0);
 }
 
@@ -85,11 +89,11 @@ const EXPECTED_DIFFS: Record<string, { removed: string[]; added: string[] }> = {
       'Combined VEU discount and Solar Homes hot water rebate (eligible standard product)',
       'Indicative discount (the provider confirms)',
       'up to $1,560',
-      'Checked on 13 Nov 2026 · Energy Victoria (DEECA) ↗',
+      'Checked <DATE> · Energy Victoria (DEECA) ↗',
       'Combined VEU discount and Solar Homes hot water rebate (with eligible locally made product)',
       'Indicative discount (the provider confirms)',
       'up to $1,960',
-      'Checked on 13 Nov 2026 · Energy Victoria (DEECA) ↗',
+      'Checked <DATE> · Energy Victoria (DEECA) ↗',
     ],
     added: [P51_CONCESSIONS_LINK],
   },
@@ -97,26 +101,16 @@ const EXPECTED_DIFFS: Record<string, { removed: string[]; added: string[] }> = {
     removed: [P56_RETIRED_ELECTION_NOTICE],
     added: [],
   },
-  // December 2026 battery check dates + two taper descriptions
+  // December 2026 battery taper descriptions (check dates normalized in normLines)
   T6_biz_scheduled: {
     removed: [
       P56_RETIRED_ELECTION_NOTICE,
-      'Checked on 14 Nov 2026 · Department of Climate Change, Energy, the Environment and Water (DCCEEW) ↗',
-      'Checked on 14 Nov 2026 · Department of Climate Change, Energy, the Environment and Water (DCCEEW) ↗',
-      'Checked on 14 Nov 2026 · Clean Energy Regulator (CER) ↗',
-      'Checked on 14 Nov 2026 · Clean Energy Regulator (CER) ↗',
-      'Checked on 14 Nov 2026 · Clean Energy Regulator (CER) ↗',
       'STC factor taper share applied for usable capacity from over 14 kWh to 28 kWh',
       'STC factor taper share applied for usable capacity from over 28 kWh to 50 kWh',
     ],
     added: [
-      'Checked on 14 Dec 2026 · Department of Climate Change, Energy, the Environment and Water (DCCEEW) ↗',
-      'Checked on 14 Dec 2026 · Department of Climate Change, Energy, the Environment and Water (DCCEEW) ↗',
-      'Checked on 14 Dec 2026 · Clean Energy Regulator (CER) ↗',
       'Current STC factor taper share applied for usable capacity from over 14 kWh to 28 kWh (proposed to drop to 30% from 1 March 2027)',
-      'Checked on 14 Dec 2026 · Clean Energy Regulator (CER) ↗',
       'Current STC factor taper share applied for usable capacity from over 28 kWh to 50 kWh (proposed to end above 25 kWh from 1 April 2027)',
-      'Checked on 14 Dec 2026 · Clean Energy Regulator (CER) ↗',
     ],
   },
   // Part D (IB-8 C1 + C4): RD-1 status Likely -> Possibly, and RD-2 duplicate note removed from RD-1
@@ -165,7 +159,7 @@ const EXPECTED_DIFFS: Record<string, { removed: string[]; added: string[] }> = {
       'Single non-ducted split system, below 10 kW',
       'Minimum you pay',
       'at least $200 (including GST)',
-      'Checked on 14 Nov 2026 · Department of Energy, Environment and Climate Action (DEECA) ↗',
+      'Checked <DATE> · Department of Energy, Environment and Climate Action (DEECA) ↗',
     ],
   },
   X_biz_ducted56: {

@@ -178,6 +178,10 @@
 /* Cutaway house zero-JS radio selector */
 .p55-house-widget {
   position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .p55-pin-radio {

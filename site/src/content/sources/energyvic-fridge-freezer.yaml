@@ -3,8 +3,8 @@ publisher: Energy Victoria (DEECA)
 url: https://www.energy.vic.gov.au/victorian-energy-upgrades/products/refrigerator-and-freezer-discounts
 official: true
 state: vic
-checkedOn: 2026-11-14
-pageLastUpdated: 2026-11-11
+checkedOn: 2026-12-27
+pageLastUpdated: 2026-12-14
 mapKey: EVFRIDGE
 kind: department
 notes: Verified by hand on 2026-11-14 (Cloudflare Turnstile challenge on scripted fetch).

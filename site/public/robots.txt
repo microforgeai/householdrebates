@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /thanks/
-Disallow: /form-error/
 
 Sitemap: https://householdrebates.com.au/sitemap-index.xml

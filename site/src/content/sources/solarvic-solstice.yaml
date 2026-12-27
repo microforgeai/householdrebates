@@ -6,3 +6,4 @@ state: vic
 checkedOn: 2026-11-13
 mapKey: SVSOL
 kind: department
+notes: "On 27 Dec 2026 this URL redirected to https://www.energy.vic.gov.au/households/understanding-energy-prices-and-how-you-are-protected/supporting-solstice-energy-customers (updated 18 Dec 2026), which no longer lists the top-up figure. Review vic-solstice-topup after release."

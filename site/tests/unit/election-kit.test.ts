@@ -6,8 +6,9 @@ import { resolveElectionWatchNotice } from '../../src/lib/rule-status';
 import { loadSourcesMap, validateElectionKit } from '../../scripts/check-election.mjs';
 
 describe('Prompt 47 election-day kit', () => {
-  it('defaults to outcome="pending" and resolves all 11 surfaces for pending, kept, and under-review', () => {
-    expect(getElectionOutcome()).toBe('pending');
+  it('uses outcome="mixed" and resolves all 11 surfaces for pending, kept, and under-review', () => {
+    expect(getElectionOutcome()).toBe('mixed');
+    expect(() => getElectionCopyText('checker-rw-8', 'mixed')).toThrow(/no single election-copy variant/);
     const ids = Object.keys(ELECTION_COPY);
     expect(ids.length).toBeGreaterThanOrEqual(11);
 
@@ -26,7 +27,9 @@ describe('Prompt 47 election-day kit', () => {
       {
         electionWatch: {
           ...rawRuleStatus.electionWatch,
-          outcome: 'kept',
+          status: 'pending' as const,
+          outcome: 'kept' as const,
+          checkedOn: '2026-12-01',
           verifiedOn: '2026-12-01',
           verifiedBy: 'Gurinder Singh',
         },

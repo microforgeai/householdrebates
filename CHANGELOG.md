@@ -10,6 +10,14 @@ One entry per day of releases, newest first. Big releases also get a dated chang
 
 ---
 
+## 27 Dec 2026
+
+- **Fixed:** Updated gas replacement rule copy across the four primary gas pages, the eligibility checker (`RW-8`, `RH-9`, `RI-5`), secondary guides, area pages, FAQs, `tools.ts`, `urls.ts`, and `llms.txt` to reflect the 22 December 2026 revocation of the *Building and Plumbing Amendment Regulations 2025* (existing homes can choose gas or electric; new homes without a planning permit can connect to gas; planning-scheme bans remain pending amendment; rental standards still listed by Energy Victoria). (prompt 56)
+- **Changed:** Retired the election-watch notice across all pages and the checker; modelled the mixed outcome in `rule-status.json`, `check-election.mjs`, and `check-rule-status.mjs` (full-HTML + embedded JSON + schema scan); forbade `getElectionCopyText()` from returning `pending` text for `mixed`. (prompt 56)
+- **Fixed:** Corrected December work pre-release items: removed broken AgenorIT URL from `sameAs`, replaced battery 2030 row with plain 31 Dec 2029 end date and updated DCCEEW date to 15 Dec 2026, retired Boroondara amount and switched status to `unverified`, closed On-Farm demonstration grant, removed finished Macedon Ranges bulk-buy notices, and updated overdue `reviewBy` dates. (prompt 56)
+- **Added:** Published `/about/gurinder-singh/` author profile with `ImageObject`/`Person` schema (77 sitemap URLs total). (prompt 56)
+- **Test:** Updated 11 Playwright assertions for the retired election notice and added built-checker `RW-8` + owner-occupier/rental browser flow tests. (prompt 56)
+
 ## 30 Nov 2026
 
 - **Changed:** Updated four source records (`energyvic-caretaker-banner.yaml` post-election caretaker banner wording, `cav-min-energy-standards.yaml` `pageLastUpdated: 2026-11-27`, `bpc-plumbing-compliance.yaml` BPC URL + `vic-plumbing-cert-threshold` `checkedOn: 2026-11-30`, and `premier-latrobe-pilot.yaml` caretaker redirect note) and updated the Shepparton row note in `docs/url-map.csv`. (fix/sources-2026-11-30)

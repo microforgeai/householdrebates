@@ -143,9 +143,14 @@ describe('spec coverage and rule integrity', () => {
       ).not.toMatch(bannedPhrases);
     }
 
-    for (const id2027 of ['RH-9', 'RW-8', 'RI-5']) {
-      const rule = RULES.find((r) => r.id === id2027);
-      expect(rule?.why).toContain('currently legislated');
+    const rw8 = RULES.find((r) => r.id === 'RW-8');
+    expect(rw8?.why).toContain('revoked on 22 December 2026');
+    expect(rw8?.why).not.toMatch(/must be replaced with an electric/i);
+
+    for (const idRental of ['RH-9', 'RI-5']) {
+      const rule = RULES.find((r) => r.id === idRental);
+      expect(rule?.why).toContain('still lists');
+      expect(rule?.why).toContain('does not mention rental standards');
     }
   });
 

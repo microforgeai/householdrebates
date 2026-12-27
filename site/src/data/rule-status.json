@@ -1,15 +1,16 @@
 {
   "electionWatch": {
-    "status": "pending",
-    "outcome": "pending",
-    "verifiedOn": null,
-    "verifiedBy": null,
+    "status": "rechecked-mixed",
+    "outcome": "mixed",
+    "verifiedOn": "2026-12-27",
+    "verifiedBy": "Gurinder Singh / Antigravity",
     "electionDate": "2026-11-28",
     "caretakerFrom": "2026-11-03",
     "recheckFrom": "2026-11-30",
     "recheckBy": "2026-12-05",
-    "sourceId": "energyvic-caretaker-banner",
-    "checkedOn": "2026-11-14",
-    "text": "The Victorian election on 28 November 2026 may change these rules. Figures are as checked on 14 Nov 2026; we'll update this page once the new government confirms its policy."
+    "sourceId": "planningvic-lifting-gas-ban",
+    "checkedOn": "2026-12-27",
+    "recheckedOn": "2026-12-27",
+    "text": "The 1 March 2027 gas hot water replacement rule for existing homes was revoked on 22 December 2026. Owner-occupiers can replace a gas water heater with gas or electric. Rental minimum standards are not mentioned in the revocation notice and Energy Victoria still lists them from 1 March 2027."
   }
 }

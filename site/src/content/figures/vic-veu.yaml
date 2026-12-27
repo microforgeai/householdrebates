@@ -11,7 +11,7 @@
   amountMax: 1610
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
   conditions:
     - "Property must be more than 2 years old when replacing an existing heater"
     - "Must decommission the room gas heater"
@@ -28,7 +28,7 @@
   amountMax: 2520
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-ducted-gas-multisplit
   group: vic-veu-rcac-room-household
@@ -42,7 +42,7 @@
   amountMax: 2940
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-hardwired-electric
   group: vic-veu-rcac-room-household
@@ -56,7 +56,7 @@
   amountMax: 840
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-split-replaced
   group: vic-veu-rcac-room-household
@@ -70,7 +70,7 @@
   amountMax: 210
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-room-no-decomm
   group: vic-veu-rcac-room-household
@@ -85,7 +85,7 @@
   amountMax: 140
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-ducted-gas-10kw
   group: vic-veu-rcac-ducted-household
@@ -99,7 +99,7 @@
   amountMax: 2520
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-ducted-gas-16kw
   group: vic-veu-rcac-ducted-household
@@ -113,7 +113,7 @@
   amountMax: 4200
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-ducted-gas-22kw
   group: vic-veu-rcac-ducted-household
@@ -127,7 +127,7 @@
   amountMax: 5530
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-central-electric-ducted
   group: vic-veu-rcac-ducted-household
@@ -141,7 +141,7 @@
   amountMax: 5460
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-replaced-10kw
   group: vic-veu-rcac-ducted-household
@@ -155,7 +155,7 @@
   amountMax: 490
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-replaced-16kw
   group: vic-veu-rcac-ducted-household
@@ -169,7 +169,7 @@
   amountMax: 770
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-replaced-22kw
   group: vic-veu-rcac-ducted-household
@@ -183,7 +183,7 @@
   amountMax: 910
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-rcac-ducted-no-decomm
   group: vic-veu-rcac-ducted-household
@@ -197,7 +197,7 @@
   amountMax: 410
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-hw-electric-to-heatpump
   group: vic-veu-hotwater-household
@@ -211,7 +211,7 @@
   amountMax: 630
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-hw-gas-to-heatpump
   group: vic-veu-hotwater-household
@@ -225,7 +225,7 @@
   amountMax: 560
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-hw-electric-to-solar
   group: vic-veu-hotwater-household
@@ -239,7 +239,7 @@
   amountMax: 910
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-hw-gas-to-solar
   group: vic-veu-hotwater-household
@@ -253,7 +253,7 @@
   amountMax: 700
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-hw-combined-solar-homes
   group: vic-veu-hotwater-combined
@@ -267,7 +267,7 @@
   amountMax: 1560
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-hw-combined-solar-homes-local
   group: vic-veu-hotwater-combined
@@ -281,7 +281,7 @@
   amountMax: 1960
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-hw-min-contribution
   group: vic-veu-hotwater-combined
@@ -295,7 +295,7 @@
   amountMax: 200
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
   conditions:
     - "Activities 1 and 3"
 
@@ -311,7 +311,7 @@
   amountMax: 460
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-running-ducted-gas-to-rcac
   group: vic-veu-running-savings
@@ -325,7 +325,7 @@
   amountMax: 1140
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-running-gas-to-electric-hw
   group: vic-veu-running-savings
@@ -339,7 +339,7 @@
   amountMax: 400
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-copay-ducted
   group: vic-veu-copayments
@@ -489,7 +489,7 @@
   amountMax: 1500
   currency: AUD
   sourceId: energyvic-insulation
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-insulation-regional
   group: vic-veu-insulation-household
@@ -504,7 +504,7 @@
   amountMax: 2100
   currency: AUD
   sourceId: energyvic-insulation
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-hw-rebate
   group: vic-solar-homes-hotwater
@@ -519,7 +519,7 @@
   amountMax: 1000
   currency: AUD
   sourceId: solarvic-hot-water-rebate
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-hw-rebate-local
   group: vic-solar-homes-hotwater
@@ -534,7 +534,7 @@
   amountMax: 1400
   currency: AUD
   sourceId: solarvic-hot-water-rebate
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-hw-share
   group: vic-solar-homes-hotwater
@@ -548,7 +548,7 @@
   kind: rate
   amountMax: 50
   sourceId: solarvic-hot-water-rebate
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-income-cap
   group: vic-solar-homes-eligibility
@@ -564,7 +564,7 @@
   currency: AUD
   effectiveFrom: 2026-07-01
   sourceId: solarvic-income-cap-news
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-income-cap-until-jun-2026
   group: vic-solar-homes-eligibility-history
@@ -581,7 +581,7 @@
   effectiveTo: 2026-06-30
   supersededBy: vic-solar-homes-income-cap
   sourceId: solarvic-income-cap-news
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-property-cap
   group: vic-solar-homes-eligibility
@@ -597,7 +597,7 @@
   amountMax: 3000000
   currency: AUD
   sourceId: solarvic-hot-water-rebate
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-induction
   group: vic-veu-induction-household
@@ -612,7 +612,7 @@
   amountMax: 140
   currency: AUD
   sourceId: energyvic-induction
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-induction-cert-price-basis
   group: vic-veu-induction-household
@@ -627,7 +627,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-induction
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-sealing-apartment-2yr
   group: vic-veu-weather-sealing-household
@@ -642,7 +642,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-weather-sealing
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-sealing-apartment-5yr
   group: vic-veu-weather-sealing-household
@@ -657,7 +657,7 @@
   amountMax: 140
   currency: AUD
   sourceId: energyvic-weather-sealing
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-sealing-townhouse-2yr
   group: vic-veu-weather-sealing-household
@@ -672,7 +672,7 @@
   amountMax: 280
   currency: AUD
   sourceId: energyvic-weather-sealing
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-sealing-townhouse-5yr
   group: vic-veu-weather-sealing-household
@@ -687,7 +687,7 @@
   amountMax: 560
   currency: AUD
   sourceId: energyvic-weather-sealing
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-sealing-house-2yr
   group: vic-veu-weather-sealing-household
@@ -702,7 +702,7 @@
   amountMax: 350
   currency: AUD
   sourceId: energyvic-weather-sealing
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-sealing-house-5yr
   group: vic-veu-weather-sealing-household
@@ -717,7 +717,7 @@
   amountMax: 700
   currency: AUD
   sourceId: energyvic-weather-sealing
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-gas-supply-saving
   group: vic-electrify-savings
@@ -733,7 +733,7 @@
   amountMax: 400
   currency: AUD
   sourceId: energyvic-induction
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-insulation-cost-cut
   group: vic-veu-insulation-stats
@@ -748,7 +748,7 @@
   amountMin: 30
   amountMax: 50
   sourceId: energyvic-insulation
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-insulation-saving
   group: vic-veu-insulation-stats
@@ -763,7 +763,7 @@
   amountMax: 400
   currency: AUD
   sourceId: energyvic-insulation
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-homes-insulation-gap
   group: vic-veu-insulation-stats
@@ -777,7 +777,7 @@
   kind: rate
   amountMax: 60
   sourceId: energyvic-insulation
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-hp-electricity-reduction
   group: vic-veu-hotwater-efficiency
@@ -791,7 +791,7 @@
   kind: rate
   amountMax: 75
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-copay-business-large
   group: vic-veu-copayments-business
@@ -806,7 +806,7 @@
   amountMax: 10000
   currency: AUD
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-pv-rebate
   group: vic-solar-homes-pv
@@ -821,7 +821,7 @@
   amountMax: 1400
   currency: AUD
   sourceId: solarvic-pv-rebate
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-hw-extra-2026-27
   group: vic-solar-homes-hotwater
@@ -835,7 +835,7 @@
   kind: count
   amountMax: 27000
   sourceId: solarvic-income-cap-news
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-plumbing-cert-threshold
   group: vic-plumbing
@@ -1032,7 +1032,7 @@
   amountMax: 2800
   currency: AUD
   sourceId: solarvic-apartments
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solar-apartments-per-property
   group: vic-solar-apartments
@@ -1047,7 +1047,7 @@
   amountMax: 140000
   currency: AUD
   sourceId: solarvic-apartments
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-glazing-double
   group: vic-veu-glazing-household
@@ -1062,7 +1062,7 @@
   amountMax: 210
   currency: AUD
   sourceId: energyvic-window-glazing
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-glazing-secondary
   group: vic-veu-glazing-household
@@ -1077,7 +1077,7 @@
   amountMax: 140
   currency: AUD
   sourceId: energyvic-window-glazing
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: casey-diy-draught-rebate
   group: casey-council
@@ -1092,7 +1092,7 @@
   amountMax: 200
   currency: AUD
   sourceId: casey-home-energy-rebates
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 
 - id: vic-existing-home-electric-saving
@@ -1138,7 +1138,7 @@
   kind: count
   amountMax: 31
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-providers-grampians-hc
   group: vic-veu-provider-counts
@@ -1152,7 +1152,7 @@
   kind: count
   amountMax: 46
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-providers-loddon-mallee-hw
   group: vic-veu-provider-counts
@@ -1166,7 +1166,7 @@
   kind: count
   amountMax: 26
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-providers-loddon-mallee-hc
   group: vic-veu-provider-counts
@@ -1180,7 +1180,7 @@
   kind: count
   amountMax: 42
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-solstice-topup
   group: vic-solstice-support
@@ -1269,7 +1269,7 @@
   kind: count
   amountMax: 27
   sourceId: energyvic-hot-water
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-providers-hume-hc
   group: vic-veu-provider-counts
@@ -1283,7 +1283,7 @@
   kind: count
   amountMax: 60
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-appliance-dryer
   group: vic-veu-appliances
@@ -1298,7 +1298,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-veu-products
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
   conditions:
     - "ESC Part 25 lists clothes dryers for residential and non-residential premises; provider confirms business eligibility"
 
@@ -1315,7 +1315,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-fridge-freezer
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-appliance-tv
   group: vic-veu-appliances
@@ -1330,7 +1330,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-veu-products
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-appliance-showerhead
   group: vic-veu-appliances
@@ -1345,7 +1345,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-veu-products
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-appliance-ihd
   group: vic-veu-appliances
@@ -1360,7 +1360,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-veu-products
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
   conditions:
     - "ESC Part 30 applies to residential premises only"
 
@@ -1378,7 +1378,7 @@
   amountMax: 1050
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-gas-4splits
   group: vic-veu-biz-heating
@@ -1393,7 +1393,7 @@
   amountMax: 1680
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-gas-multisplit
   group: vic-veu-biz-heating
@@ -1408,7 +1408,7 @@
   amountMax: 1820
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-gas-16kw
   group: vic-veu-biz-heating
@@ -1423,7 +1423,7 @@
   amountMax: 2590
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-gas-25kw
   group: vic-veu-biz-heating
@@ -1438,7 +1438,7 @@
   amountMax: 3850
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-gas-32kw
   group: vic-veu-biz-heating
@@ -1453,7 +1453,7 @@
   amountMax: 6230
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-gas-56kw
   group: vic-veu-biz-heating
@@ -1468,7 +1468,7 @@
   amountMax: 8820
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-central-electric-ducted
   group: vic-veu-biz-heating
@@ -1483,7 +1483,7 @@
   amountMax: 4060
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-replaced-ducted-16kw
   group: vic-veu-biz-heating
@@ -1498,7 +1498,7 @@
   amountMax: 910
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-replaced-ducted-25kw
   group: vic-veu-biz-heating
@@ -1513,7 +1513,7 @@
   amountMax: 1400
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-replaced-ducted-32kw
   group: vic-veu-biz-heating
@@ -1528,7 +1528,7 @@
   amountMax: 3010
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-replaced-ducted-56kw
   group: vic-veu-biz-heating
@@ -1543,7 +1543,7 @@
   amountMax: 3290
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-replaced-room
   group: vic-veu-biz-heating
@@ -1559,7 +1559,7 @@
   amountMax: 490
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-hardwired-electric
   group: vic-veu-biz-heating
@@ -1574,7 +1574,7 @@
   amountMax: 490
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-ducted-no-decomm
   group: vic-veu-biz-heating
@@ -1589,7 +1589,7 @@
   amountMax: 1820
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-rcac-room-no-decomm
   group: vic-veu-biz-heating
@@ -1605,7 +1605,7 @@
   amountMax: 140
   currency: AUD
   sourceId: energyvic-heating-cooling
-  checkedOn: 2026-11-13
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-lighting-100-tubes
   group: vic-veu-biz-lighting
@@ -1620,7 +1620,7 @@
   amountMax: 1260
   currency: AUD
   sourceId: energyvic-lighting
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-lighting-20-carpark
   group: vic-veu-biz-lighting
@@ -1635,7 +1635,7 @@
   amountMax: 3150
   currency: AUD
   sourceId: energyvic-lighting
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-lighting-100-street
   group: vic-veu-biz-lighting
@@ -1650,7 +1650,7 @@
   amountMax: 21350
   currency: AUD
   sourceId: energyvic-lighting
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-coldroom-small
   group: vic-veu-biz-cold-rooms
@@ -1665,7 +1665,7 @@
   amountMax: 420
   currency: AUD
   sourceId: energyvic-cold-rooms
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-coldroom-medium
   group: vic-veu-biz-cold-rooms
@@ -1680,7 +1680,7 @@
   amountMax: 1540
   currency: AUD
   sourceId: energyvic-cold-rooms
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-coldroom-large
   group: vic-veu-biz-cold-rooms
@@ -1695,7 +1695,7 @@
   amountMax: 4620
   currency: AUD
   sourceId: energyvic-cold-rooms
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-coldroom-copay
   group: vic-veu-biz-cold-rooms
@@ -1710,7 +1710,7 @@
   amountMax: 500
   currency: AUD
   sourceId: energyvic-cold-rooms
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-motor-15kw-premium
   group: vic-veu-biz-motors
@@ -1725,7 +1725,7 @@
   amountMax: 280
   currency: AUD
   sourceId: energyvic-motors
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-motor-75kw-he
   group: vic-veu-biz-motors
@@ -1740,7 +1740,7 @@
   amountMax: 560
   currency: AUD
   sourceId: energyvic-motors
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-motor-75kw-premium
   group: vic-veu-biz-motors
@@ -1755,7 +1755,7 @@
   amountMax: 1120
   currency: AUD
   sourceId: energyvic-motors
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-motor-185kw-premium
   group: vic-veu-biz-motors
@@ -1770,7 +1770,7 @@
   amountMax: 2380
   currency: AUD
   sourceId: energyvic-motors
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-motor-copay
   group: vic-veu-biz-motors
@@ -1785,7 +1785,7 @@
   amountMax: 200
   currency: AUD
   sourceId: energyvic-motors
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-prv
   group: vic-veu-biz-kitchen
@@ -1800,7 +1800,7 @@
   amountMax: 210
   currency: AUD
   sourceId: energyvic-pre-rinse-spray-valve
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-solar-50kw
   group: vic-veu-biz-solar-pv
@@ -1815,7 +1815,7 @@
   amountMax: 4550
   currency: AUD
   sourceId: energyvic-solar-pv
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-solar-75kw
   group: vic-veu-biz-solar-pv
@@ -1830,7 +1830,7 @@
   amountMax: 6860
   currency: AUD
   sourceId: energyvic-solar-pv
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-solar-100kw
   group: vic-veu-biz-solar-pv
@@ -1845,7 +1845,7 @@
   amountMax: 9100
   currency: AUD
   sourceId: energyvic-solar-pv
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-solar-150kw
   group: vic-veu-biz-solar-pv
@@ -1860,7 +1860,7 @@
   amountMax: 25760
   currency: AUD
   sourceId: energyvic-solar-pv
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-solar-200kw
   group: vic-veu-biz-solar-pv
@@ -1875,7 +1875,7 @@
   amountMax: 34300
   currency: AUD
   sourceId: energyvic-solar-pv
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-solar-veec-basis
   group: vic-veu-biz-solar-pv
@@ -1890,7 +1890,7 @@
   amountMax: 70
   currency: AUD
   sourceId: energyvic-solar-pv
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-saving-small
   group: vic-veu-biz-savings
@@ -1905,7 +1905,7 @@
   amountMax: 500
   currency: AUD
   sourceId: energyvic-businesses
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-biz-saving-large
   group: vic-veu-biz-savings
@@ -1920,7 +1920,7 @@
   amountMax: 74000
   currency: AUD
   sourceId: energyvic-businesses
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: fed-battery-discount-pct
   group: fed-batteries
@@ -1935,7 +1935,7 @@
   kind: rate
   amountMax: 30
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-size-kwh
   group: fed-batteries
@@ -1951,7 +1951,7 @@
   amountMin: 5
   amountMax: 100
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-taper-0-14kwh
   group: fed-batteries
@@ -1967,7 +1967,7 @@
   amountMax: 100
   effectiveFrom: 2026-05-01
   sourceId: cer-battery-changes-may-2026
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-taper-14-28kwh
   group: fed-batteries
@@ -1976,14 +1976,14 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor taper share applied for usable capacity from over 14 kWh to 28 kWh"
+  scenario: "Current STC factor taper share applied for usable capacity from over 14 kWh to 28 kWh (proposed to drop to 30% from 1 March 2027)"
   qualifier: exact
   unit: percent
   kind: rate
   amountMax: 60
   effectiveFrom: 2026-05-01
   sourceId: cer-battery-changes-may-2026
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-taper-28-50kwh
   group: fed-batteries
@@ -1992,14 +1992,110 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor taper share applied for usable capacity from over 28 kWh to 50 kWh"
+  scenario: "Current STC factor taper share applied for usable capacity from over 28 kWh to 50 kWh (proposed to end above 25 kWh from 1 April 2027)"
   qualifier: exact
   unit: percent
   kind: rate
   amountMax: 15
   effectiveFrom: 2026-05-01
   sourceId: cer-battery-changes-may-2026
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-mar2027-0-14kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for 0–14 kWh usable capacity, 1–31 March 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 100
+  effectiveFrom: 2027-03-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-mar2027-14-28kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for >14–28 kWh usable capacity, 1–31 March 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 30
+  effectiveFrom: 2027-03-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-mar2027-28-50kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for >28–50 kWh usable capacity, 1–31 March 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 15
+  effectiveFrom: 2027-03-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-apr2027-0-14kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for 0–14 kWh usable capacity from 1 April 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 100
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-apr2027-14-25kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for >14–25 kWh usable capacity from 1 April 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 30
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-taper-apr2027-over-25kwh
+  group: fed-batteries-proposed-taper
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor taper share for usable capacity over 25 kWh from 1 April 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: percent
+  kind: rate
+  amountMax: 0
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
 
 - id: fed-battery-stc-factor-2026-h2
   group: fed-batteries
@@ -2008,14 +2104,14 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor per kWh of usable capacity for installations from May to December 2026"
+  scenario: "STC factor per kWh of usable capacity for installations from July to December 2026 (unchanged)"
   qualifier: exact
   unit: count
   kind: rate
   amountMax: 6.8
   effectiveFrom: 2026-05-01
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
 
 - id: fed-battery-stc-factor-2027-h1
   group: fed-batteries
@@ -2024,14 +2120,190 @@
   activity: battery
   audience: both
   jurisdiction: federal
-  scenario: "STC factor per kWh of usable capacity for installations from 1 January 2027"
+  scenario: "STC factor per kWh of usable capacity for installations from January to March 2027 (unchanged)"
   qualifier: exact
   unit: count
   kind: rate
   amountMax: 5.7
   effectiveFrom: 2027-01-01
   sourceId: dcceew-cheaper-home-batteries
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2027-q2
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, April to June 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 5
+  effectiveFrom: 2027-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2027-q3
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, July to September 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 4.4
+  effectiveFrom: 2027-07-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2027-q4
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, October to December 2027 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 3.9
+  effectiveFrom: 2027-10-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q1
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, January to March 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 3.4
+  effectiveFrom: 2028-01-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q2
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, April to June 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 2.9
+  effectiveFrom: 2028-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q3
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, July to September 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 2.4
+  effectiveFrom: 2028-07-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2028-q4
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, October to December 2028 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 2
+  effectiveFrom: 2028-10-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q1
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, January to March 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1.7
+  effectiveFrom: 2029-01-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q2
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, April to June 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1.5
+  effectiveFrom: 2029-04-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q3
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, July to September 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1.3
+  effectiveFrom: 2029-07-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
+
+- id: fed-battery-stc-factor-2029-q4
+  group: fed-batteries-proposed-stc
+  state: national
+  program: "Cheaper Home Batteries"
+  activity: battery
+  audience: both
+  jurisdiction: federal
+  scenario: "Proposed STC factor per kWh of usable capacity, October to December 2029 (announced, subject to Regulations)"
+  qualifier: exact
+  unit: count
+  kind: rate
+  amountMax: 1
+  effectiveFrom: 2029-10-01
+  sourceId: dcceew-cheaper-home-batteries
+  checkedOn: 2026-12-14
 
 - id: vic-onfarm-demo-grant-range
   group: vic-onfarm-demo-grant
@@ -2039,7 +2311,7 @@
   program: Agriculture Victoria
   activity: motors
   audience: business
-  scenario: "On-Farm Energy and Electrification Demonstration Program grant per large demonstration project"
+  scenario: "Closed — On-Farm Energy and Electrification Demonstration Program grant (closed 11 December 2026)"
   qualifier: range
   unit: AUD
   kind: discount
@@ -2047,10 +2319,11 @@
   amountMax: 750000
   currency: AUD
   expiresOn: 2026-12-11
+  status: closed
   sourceId: businessgov-onfarm-demonstration-vic
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-14
   conditions:
-    - "Competitive grant for large agricultural demonstration projects; closes 11 December 2026"
+    - "Closed. This grant is currently closed to applications (closed 11 December 2026)."
 
 - id: vic-electrification-grants-pv
   group: vic-electrification-grants
@@ -2065,7 +2338,7 @@
   amountMax: 1400
   currency: AUD
   sourceId: solarvic-electrification-grants
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-electrification-grants-hw
   group: vic-electrification-grants
@@ -2080,7 +2353,7 @@
   amountMax: 1400
   currency: AUD
   sourceId: solarvic-electrification-grants
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-hw-combined-solarvic-other
   group: vic-solarvic-hotwater-combined
@@ -2095,7 +2368,7 @@
   amountMax: 1630
   currency: AUD
   sourceId: solarvic-hot-water-rebate
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-hw-combined-solarvic-local
   group: vic-solarvic-hotwater-combined
@@ -2110,7 +2383,7 @@
   amountMax: 1960
   currency: AUD
   sourceId: solarvic-hot-water-rebate
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-veu-translations-listed-count
   group: vic-community-languages
@@ -2122,9 +2395,9 @@
   qualifier: exact
   unit: count
   kind: count
-  amountMax: 11
+  amountMax: 13
   sourceId: energyvic-translations
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-translations-count
   group: vic-community-languages
@@ -2139,25 +2412,6 @@
   amountMax: 14
   sourceId: solarvic-community-languages
   checkedOn: 2026-11-14
-
-- id: local-boroondara-solar-savers-max
-  group: local-boroondara-solar-savers
-  state: vic
-  program: "City of Boroondara Solar Savers"
-  activity: rcac
-  audience: household
-  jurisdiction: local
-  scenario: "City of Boroondara Solar Savers one-off discount across eligible home energy upgrades (until 31 December 2026 or until funds run out)"
-  qualifier: up-to
-  unit: AUD
-  kind: discount
-  amountMax: 2000
-  currency: AUD
-  expiresOn: 2026-12-31
-  sourceId: energygov-boroondara-solar-savers
-  checkedOn: 2026-11-15
-  conditions:
-    - "Available to Boroondara residents until 31 December 2026 or until program funds are exhausted"
 
 - id: vic-veu-table-a-no-gas-postcodes
   group: vic-veu-table-a-counts

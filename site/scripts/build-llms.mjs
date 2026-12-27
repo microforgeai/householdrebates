@@ -160,7 +160,7 @@ const SECTIONS = [
 const lines = [
   '# Household Rebates',
   '',
-  "> Independent guide to Victorian Energy Upgrades (VEU) discounts, Solar Homes rebates, and Victoria's 2027 electrification rules. Run by Agenor Services Pty Ltd (ABN 29 644 447 263), Melbourne. Not a government website. Every figure is indicative, dated, and linked to its official source (full registry at https://householdrebates.com.au/sources/); an accredited provider confirms eligibility and the final discount.",
+  "> Independent guide to Victorian Energy Upgrades (VEU) discounts, Solar Homes rebates, and Victoria's building and rental gas rules (2027 existing-home gas replacement rule revoked 22 Dec 2026). Run by Agenor Services Pty Ltd (ABN 29 644 447 263), Melbourne. Not a government website. Every figure is indicative, dated, and linked to its official source (full registry at https://householdrebates.com.au/sources/); an accredited provider confirms eligibility and the final discount.",
   '',
 ];
 

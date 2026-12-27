@@ -1,9 +1,25 @@
 {
   "gurinder-singh": {
     "name": "Gurinder Singh",
-    "role": "Editor, Household Rebates; director, Agenor Services Pty Ltd",
-    "bio": "",
-    "sameAs": []
+    "alternateName": "Guri Singh",
+    "role": "Editor, Household Rebates; Director, Agenor Services Pty Ltd (AgenorIT)",
+    "bio": "Gurinder (Guri) Singh is the Director of AgenorIT, a Melbourne-based IT consultancy that helps Australian businesses with cloud, security and websites. He's a technical project manager and architect with hands-on experience across Microsoft Azure, data platforms, identity and cyber security, and holds the PMP® and PMI-ACP® certifications. He writes practical guides on cloud security, open-source security tooling and post-quantum readiness.",
+    "credentials": "PMP®, PMI-ACP®",
+    "knowsAbout": [
+      "Microsoft Azure",
+      "Cyber security",
+      "Identity and access management",
+      "Data platforms",
+      "Post-quantum cryptography",
+      "Technical project management"
+    ],
+    "hasCredential": [
+      "PMP",
+      "PMI-ACP"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/gurisinghji/"
+    ]
   },
   "reviewers": []
 }

@@ -9,4 +9,4 @@ mapKey: REG45E
 kind: legislation
 manualCheck: true
 primarySourceId: legvic-bpar-2025
-notes: Manual-check secondary HTML mirror of SR 140/2025 reg 6 (primary official source is legvic-bpar-2025 on legislation.vic.gov.au); classic.austlii.edu.au blocks scripted HTTP fetch with 403.
+notes: "Historical record. SR 140/2025 (including reg 45E) was announced and signed for revocation on 22 December 2026 (see planningvic-lifting-gas-ban). Manual-check secondary HTML mirror of SR 140/2025 reg 6 (primary official source is legvic-bpar-2025 on legislation.vic.gov.au); classic.austlii.edu.au blocks scripted HTTP fetch with 403."

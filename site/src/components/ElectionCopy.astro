@@ -7,11 +7,18 @@ export interface Props {
 }
 
 const { id, outcome = getElectionOutcome() } = Astro.props;
-const variantText = getElectionCopyText(id, outcome);
 const hasSlot = Astro.slots.has('default');
+const variantText =
+  outcome === 'mixed' ? '' : getElectionCopyText(id, outcome);
+
+if (outcome === 'mixed' && !hasSlot) {
+  throw new Error(
+    `<ElectionCopy id="${id}"> has no default slot while outcome="mixed". Provide current page copy directly instead.`,
+  );
+}
 ---
 
-{outcome === 'pending' && hasSlot ? (
+{(outcome === 'pending' || outcome === 'mixed') && hasSlot ? (
   <slot />
 ) : outcome === 'pending' ? (
   <p>{variantText}</p>

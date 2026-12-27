@@ -15,7 +15,6 @@ describe('rule-status (election watch)', () => {
     expect(renderedDefault).toBe(
       "The Victorian election on 28 November 2026 may change these rules. Figures are as checked on 14 Nov 2026; we'll update this page once the new government confirms its policy.",
     );
-    expect(renderedDefault).toBe(rawRuleStatus.electionWatch.text);
 
     const renderedPageDate = buildPendingNoticeText(
       {
@@ -28,10 +27,10 @@ describe('rule-status (election watch)', () => {
       "The Victorian election on 28 November 2026 may change these rules. Figures are as checked on 13 Nov 2026; we'll update this page once the new government confirms its policy.",
     );
 
-    const resolved = resolveElectionWatchNotice(rawRuleStatus, new Date('2026-11-15T00:00:00Z'));
+    const resolved = resolveElectionWatchNotice(rawRuleStatus, new Date('2026-12-27T00:00:00Z'));
     expect(resolved.visible).toBe(true);
-    expect(resolved.message).toBe(rawRuleStatus.electionWatch.text);
-    expect(resolved.sourceId).toBe('energyvic-caretaker-banner');
+    expect(resolved.message).toContain('revoked on 22 December 2026');
+    expect(resolved.sourceId).toBe('planningvic-lifting-gas-ban');
   });
 
   it('flags pages carrying VEU or Solar Homes figures for the election banner while ignoring federal-only figures', () => {
@@ -47,6 +46,7 @@ describe('rule-status (election watch)', () => {
       electionWatch: {
         ...rawRuleStatus.electionWatch,
         status: 'rechecked-unchanged' as const,
+        outcome: 'pending' as const,
         checkedOn: '2026-12-01',
         recheckedOn: '2026-12-01',
       },
@@ -67,6 +67,7 @@ describe('rule-status (election watch)', () => {
       electionWatch: {
         ...rawRuleStatus.electionWatch,
         status: 'rechecked-changed' as const,
+        checkedOn: '2026-12-01',
       },
     };
     expect(() => resolveElectionWatchNotice(changed, new Date('2026-12-01T00:00:00Z'))).toThrow(

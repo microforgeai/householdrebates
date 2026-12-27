@@ -20,7 +20,9 @@ if (!entry) {
 
 const fig = entry.data;
 assertFigureNotStale(fig.id, fig.checkedOn, SITE.flags.maxFigureAgeDays);
-assertFigureNotExpired(fig.id, fig.expiresOn);
+if (fig.status !== 'closed') {
+  assertFigureNotExpired(fig.id, fig.expiresOn);
+}
 
 let resolvedFig = fig;
 if (fig.id === 'vic-veu-table-a-no-gas-postcodes') {

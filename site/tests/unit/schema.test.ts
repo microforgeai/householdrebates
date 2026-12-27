@@ -275,15 +275,19 @@ describe('JSON-LD Schema Builder and Validator', () => {
 });
 
 describe('People & check-legal publishing rules', () => {
-  it('keeps default people.json bio in placeholder state with zero signed reviewers', () => {
+  it('resolves published default people.json author profile with zero signed reviewers', () => {
     const def = getDefaultPeopleData();
-    expect(isAuthorBioReady(def)).toBe(false);
+    expect(isAuthorBioReady(def)).toBe(true);
     const resolved = resolveAuthorProfile(def);
-    expect(resolved.bioReady).toBe(false);
-    expect(resolved.bio).toBeUndefined();
-    expect(resolved.credentials).toBeUndefined();
-    expect(resolved.image).toBeUndefined();
-    expect(resolved.sameAs).toEqual([]);
+    expect(resolved.bioReady).toBe(true);
+    expect(resolved.bio).toContain('AgenorIT');
+    expect(resolved.alternateName).toBe('Guri Singh');
+    expect(resolved.credentials).toBe('PMP®, PMI-ACP®');
+    expect(resolved.hasCredential).toEqual(['PMP', 'PMI-ACP']);
+    expect(resolved.knowsAbout.length).toBeGreaterThan(0);
+    expect(resolved.sameAs).toEqual([
+      'https://www.linkedin.com/in/gurisinghji/',
+    ]);
     expect(getSignedPageReviews('/victoria/heat-pump-hot-water-rebate/', def)).toEqual([]);
   });
 

@@ -189,7 +189,7 @@ for (const fig of figuresList) {
     throw new Error(`Figure "${fig.id}" has effectiveTo set without supersededBy`);
   }
 
-  if (fig.expiresOn) {
+  if (fig.expiresOn && fig.status !== 'closed') {
     const expUtc = parseDateUtcMelbourne(fig.expiresOn);
     if (expUtc !== null && todayMelbourneUtc > expUtc) {
       staleCount++;

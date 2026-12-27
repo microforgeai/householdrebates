@@ -1,7 +1,7 @@
 import rawElectionCopy from '../data/election-copy.json';
 import rawRuleStatus from '../data/rule-status.json';
 
-export type ElectionOutcome = 'pending' | 'kept' | 'under-review';
+export type ElectionOutcome = 'pending' | 'kept' | 'under-review' | 'mixed';
 
 export interface ElectionSurface {
   surface: string;
@@ -23,7 +23,7 @@ export function getElectionOutcome(
   ruleStatus: { electionWatch?: { outcome?: string } } = rawRuleStatus,
 ): ElectionOutcome {
   const raw = ruleStatus?.electionWatch?.outcome;
-  if (raw === 'kept' || raw === 'under-review' || raw === 'pending') {
+  if (raw === 'kept' || raw === 'under-review' || raw === 'pending' || raw === 'mixed') {
     return raw;
   }
   return 'pending';
@@ -41,6 +41,11 @@ export function getElectionCopyText(
   id: string,
   outcome: ElectionOutcome = getElectionOutcome(),
 ): string {
+  if (outcome === 'mixed') {
+    throw new Error(
+      `getElectionCopyText("${id}", "mixed") is invalid: outcome "mixed" has no single election-copy variant; use the page or rules-meta.json text directly.`,
+    );
+  }
   const surface = getElectionSurface(id);
   return surface[outcome];
 }

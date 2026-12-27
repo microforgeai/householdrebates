@@ -39,7 +39,7 @@ export interface Props {
       figures: string[];
       faq: (string | { id: string })[];
       noindex: boolean;
-      ruleStatus?: 'election-watch';
+      ruleStatus?: 'gas-rule-revoked' | 'election-watch';
     };
   };
 }
@@ -62,6 +62,7 @@ for (const f of matchedFigs) {
 const figuresCheckedStr = formatAuDate(oldestCheckedDate);
 
 const showRuleStatusNotice =
+  d.ruleStatus === 'gas-rule-revoked' ||
   d.ruleStatus === 'election-watch' ||
   (isElectionBannerPending() && hasVicElectionFigure(matchedFigs.map((f) => f.data.program)));
 
@@ -235,8 +236,6 @@ const upgradeCards = [
         </p>
       </div>
 
-      {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
-
       <div class="upgrade-grid" data-upgrade-grid>
         {upgradeCards.map((card) => (
           <a class="upgrade-card" href={card.href}>
@@ -285,15 +284,15 @@ const upgradeCards = [
           <span class="gas-rule-card__icon">
             <GasFlameIcon size={20} />
           </span>
-          <h2 id="home-gas-rule-heading">1 March 2027 gas hot water rule</h2>
+          <h2 id="home-gas-rule-heading">2027 gas hot water rule revoked</h2>
         </div>
         <p class="gas-rule-card__text">
-          Under the currently legislated Victorian rule from <strong>1 March 2027</strong>, an end-of-life mains gas water heater needing replacement switches to an efficient electric unit unless an exemption applies. Working gas units, repairs, bottled LPG, and existing gas heaters or cooktops are unaffected under the currently legislated 2027 rule.
+          On <strong>22 December 2026</strong>, Victoria announced and signed regulations revoking the 1 March 2027 gas hot water replacement rule for existing homes. Owner-occupiers can choose gas or electric (with optional VEU discounts for switching). Planning Victoria's revocation notice does not mention rental standards, which Energy Victoria still lists from 1 March 2027.
         </p>
         {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
         <p class="gas-rule-card__action">
           <a class="btn btn--secondary" href="/victoria/gas-to-electric-hot-water-2027/">
-            Read the 2027 rule &amp; exemptions →
+            Read what changed &amp; current rules →
           </a>
         </p>
       </div>

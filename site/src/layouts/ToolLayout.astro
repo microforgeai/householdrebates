@@ -43,7 +43,7 @@ export interface Props {
       leadForm?: false | 'rcac' | 'hotwater' | 'either';
       noindex: boolean;
       related: string[];
-      ruleStatus?: 'election-watch';
+      ruleStatus?: 'gas-rule-revoked' | 'election-watch';
     };
   };
   pathname: string;
@@ -71,6 +71,7 @@ const toolFigIdSet = new Set(d.figures ?? []);
 const matchedToolFigs =
   toolFigIdSet.size > 0 ? await getCollection('figures', (f) => toolFigIdSet.has(f.id)) : [];
 const showRuleStatusNotice =
+  d.ruleStatus === 'gas-rule-revoked' ||
   d.ruleStatus === 'election-watch' ||
   (isElectionBannerPending() && hasVicElectionFigure(matchedToolFigs.map((f) => f.data.program)));
 ---

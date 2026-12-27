@@ -51,7 +51,7 @@ export function resolveSlugToPath(slug: string): { path: string; label: string }
     },
     'gas-to-electric-hot-water-2027': {
       path: '/victoria/gas-to-electric-hot-water-2027/',
-      label: 'Victoria 1 March 2027 Gas to Electric Hot Water Rule',
+      label: 'Victoria Gas Hot Water Rules (2027 Rule Revoked)',
     },
     'eligibility-checker': {
       path: '/victoria/eligibility-checker/',

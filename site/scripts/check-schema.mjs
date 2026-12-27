@@ -23,6 +23,7 @@ const ALLOWED_TYPES = new Set([
   'ProfilePage',
   'Person',
   'WebApplication',
+  'ImageObject',
 ]);
 
 const BANNED_TYPES = new Set([

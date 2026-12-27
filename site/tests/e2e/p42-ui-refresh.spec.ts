@@ -31,10 +31,10 @@ test.describe('Prompt 42 UI refresh & quick SEO fixes', () => {
     expect(metrics.scrollHeight).toBeLessThanOrEqual(6500);
     expect(metrics.words).toBeLessThanOrEqual(900);
 
-    // 8 single-link upgrade cards + election-watch RuleStatusNotice
-    await expect(page.locator('[data-upgrade-grid] .upgrade-card')).toHaveCount(8);
+    // 8 single-link grouped upgrade rows + RuleStatusNotice + written quote slip (Prompt 55)
+    await expect(page.locator('[data-upgrade-grid] .p55-row')).toHaveCount(8);
     await expect(page.locator('[data-rule-status-notice]').first()).toBeVisible();
-    await expect(page.locator('[data-veu-flow-diagram]')).toBeVisible();
+    await expect(page.locator('.p55-slip')).toBeVisible();
 
     // OG image exists and returns 200 PNG
     const ogImg = await page.locator('meta[property="og:image"]').getAttribute('content');

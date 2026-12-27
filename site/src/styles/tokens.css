@@ -25,8 +25,34 @@
  *   Status: caution text/bg 12.25:1 (border 6.67:1) | error text/bg 11.41:1 (border 4.77:1) | ok text/bg 10.88:1 (border 6.17:1)
  */
 
+/* Self-hosted Latin-subset WOFF2 fonts (OFL licensed, strict 'self' CSP, 40 KB total) */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/figtree-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/gabarito-latin.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light dark;
+
+  /* Fixed Hero & Chrome Palette (identical in light and dark mode) */
+  --hero-deep: #084237;
+  --hero-euc: #0d5c4d;
+  --hero-mint: #58d5ba;
+  --hero-mint-soft: #80e2cd;
+  --hero-on-mint: #06251e;
+  --hero-tint: #d6ebe5;
+  --hero-muted: #e6f3ef;
 
   /* Surfaces & Canvas */
   --bg-canvas: #fbfaf7;
@@ -73,8 +99,9 @@
   --status-ok-border: #0d5c4d;
   --status-ok-text: #084237;
 
-  /* Typography — Pure system font stack (strict 'self' CSP, zero external fonts) */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Typography — Self-hosted Gabarito (headings) & Figtree (body) with system fallbacks */
+  --font-display: "Gabarito", "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
   --text-xs: 0.8125rem;   /* 13px */

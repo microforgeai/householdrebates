@@ -273,10 +273,10 @@ test.describe('Household Rebates static site e2e', () => {
     await expect(tables).toHaveCount(2);
 
     const energyVicRows = tables.nth(0).locator('tbody tr');
-    await expect(energyVicRows).toHaveCount(11);
+    await expect(energyVicRows).toHaveCount(13);
     const energyVicText = await tables.nth(0).innerText();
-    expect(energyVicText).not.toContain('Punjabi');
-    expect(energyVicText).not.toContain('Sinhalese');
+    expect(energyVicText).toContain('Punjabi');
+    expect(energyVicText).toContain('Sinhalese');
 
     const solarVicRows = tables.nth(1).locator('tbody tr');
     await expect(solarVicRows).toHaveCount(14);

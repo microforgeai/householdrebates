@@ -2395,9 +2395,9 @@
   qualifier: exact
   unit: count
   kind: count
-  amountMax: 11
+  amountMax: 13
   sourceId: energyvic-translations
-  checkedOn: 2026-11-14
+  checkedOn: 2026-12-27
 
 - id: vic-solar-homes-translations-count
   group: vic-community-languages

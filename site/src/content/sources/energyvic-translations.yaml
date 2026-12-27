@@ -3,8 +3,8 @@ publisher: Energy Victoria (DEECA)
 url: https://www.energy.vic.gov.au/households/translations
 official: true
 state: vic
-checkedOn: 2026-11-14
-pageLastUpdated: 2024-08-23
+checkedOn: 2026-12-27
+pageLastUpdated: 2026-11-19
 mapKey: EVTRANS
 kind: department
 notes: Cloudflare Turnstile challenge on scripted fetch; check by hand.

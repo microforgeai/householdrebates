@@ -7,21 +7,13 @@ import Money from '../components/Money.astro';
 import RuleStatusNotice from '../components/RuleStatusNotice.astro';
 import Faq from '../components/Faq.astro';
 import SourceList from '../components/SourceList.astro';
-import SplitSystemIcon from '../components/icons/SplitSystemIcon.astro';
-import HotWaterIcon from '../components/icons/HotWaterIcon.astro';
-import InductionIcon from '../components/icons/InductionIcon.astro';
-import InsulationIcon from '../components/icons/InsulationIcon.astro';
-import DraughtIcon from '../components/icons/DraughtIcon.astro';
-import SolarIcon from '../components/icons/SolarIcon.astro';
-import BatteryIcon from '../components/icons/BatteryIcon.astro';
-import BusinessIcon from '../components/icons/BusinessIcon.astro';
-import GasFlameIcon from '../components/icons/GasFlameIcon.astro';
-import MapPinIcon from '../components/icons/MapPinIcon.astro';
 import CheckIcon from '../components/icons/CheckIcon.astro';
 import { formatAuDate } from '../lib/dates';
 import { resolvePageFaqs } from '../lib/faqs';
 import { isUrlEnabled } from '../lib/rollout';
 import { hasVicElectionFigure, isElectionBannerPending } from '../lib/rule-status';
+import { formatFigureAmount } from '../lib/figures';
+import '../styles/p55-home.css';
 
 export interface Props {
   entry: {
@@ -52,6 +44,7 @@ const { canonicalFaqs, linkedFaqs } = await resolvePageFaqs('/', d.faq ?? []);
 const figIdSet = new Set(d.figures ?? []);
 const matchedFigs =
   figIdSet.size > 0 ? await getCollection('figures', (f) => figIdSet.has(f.id)) : [];
+const figById = new Map(matchedFigs.map((f) => [f.id, f.data]));
 
 let oldestCheckedDate: Date = d.checkedOn;
 for (const f of matchedFigs) {
@@ -76,62 +69,103 @@ const homeAreas = allAreas
   )
   .sort((a, b) => a.data.mapRow - b.data.mapRow);
 
-const upgradeCards = [
+interface PinItem {
+  key: 'split' | 'hotwater' | 'insulation' | 'draught' | 'induction' | 'solar' | 'battery' | 'business';
+  group: string;
+  href: string;
+  title: string;
+  desc: string;
+  figureId?: string;
+  pinFallback: string;
+  noAmountNote?: string;
+}
+
+const allPins: PinItem[] = [
   {
+    key: 'split',
+    group: 'Heating and hot water',
     href: '/victoria/air-conditioner-rebate/',
     title: 'Split & ducted heating',
-    icon: 'split' as const,
+    desc: 'Room gas → split system (3–9 kW)',
     figureId: 'vic-veu-rcac-room-gas',
-    figureLabel: 'Room gas → split system (3–9 kW)',
+    pinFallback: 'Heating',
   },
   {
-    href: '/victoria/business-energy-upgrades/',
-    title: 'Business upgrades',
-    icon: 'business' as const,
-    figureId: 'vic-veu-biz-rcac-ducted-gas-56kw',
-    figureLabel: 'Business: ducted gas → 56 kW ducted',
-  },
-  {
+    key: 'hotwater',
+    group: 'Heating and hot water',
     href: '/victoria/heat-pump-rebate/',
     title: 'Heat pump hot water',
-    icon: 'hotwater' as const,
+    desc: 'Mains gas → heat pump',
     figureId: 'vic-veu-hw-gas-to-heatpump',
-    figureLabel: 'Mains gas → heat pump',
+    pinFallback: 'Hot water',
   },
   {
-    href: '/victoria/gas-cooktop-to-induction/',
-    title: 'Induction cooktop',
-    icon: 'induction' as const,
-    blurb: 'Mains gas to induction cooktop VEU discount.',
-  },
-  {
+    key: 'insulation',
+    group: 'Building and kitchen',
     href: '/victoria/ceiling-insulation-rebate/',
     title: 'Ceiling insulation',
-    icon: 'insulation' as const,
-    blurb: 'VEU ceiling insulation discounts by climate zone.',
+    desc: 'VEU ceiling insulation discounts by climate zone.',
+    pinFallback: 'Insulation',
+    noAmountNote: 'See guide for your zone',
   },
   {
+    key: 'draught',
+    group: 'Building and kitchen',
     href: '/victoria/draught-proofing-rebate/',
     title: 'Draught proofing',
-    icon: 'draught' as const,
+    desc: 'House weather sealing (5-year)',
     figureId: 'vic-veu-sealing-house-5yr',
-    figureLabel: 'House weather sealing (5-year)',
+    pinFallback: 'Sealing',
   },
   {
+    key: 'induction',
+    group: 'Building and kitchen',
+    href: '/victoria/gas-cooktop-to-induction/',
+    title: 'Induction cooktop',
+    desc: 'Mains gas to induction cooktop VEU discount.',
+    pinFallback: 'Induction',
+    noAmountNote: 'See guide for eligibility',
+  },
+  {
+    key: 'solar',
+    group: 'Solar and battery',
     href: '/victoria/solar-panel-rebate/',
     title: 'Solar panels',
-    icon: 'solar' as const,
+    desc: 'Solar Homes panel rebate',
     figureId: 'vic-solar-homes-pv-rebate',
-    figureLabel: 'Solar Homes panel rebate',
+    pinFallback: 'Solar',
   },
   {
+    key: 'battery',
+    group: 'Solar and battery',
     href: '/victoria/battery-rebate/',
     title: 'Home battery',
-    icon: 'battery' as const,
+    desc: 'Federal battery discount',
     figureId: 'fed-battery-discount-pct',
-    figureLabel: 'Federal battery discount',
+    pinFallback: 'Battery',
+  },
+  {
+    key: 'business',
+    group: 'Business',
+    href: '/victoria/business-energy-upgrades/',
+    title: 'Business upgrades',
+    desc: 'Business: ducted gas → 56 kW ducted',
+    figureId: 'vic-veu-biz-rcac-ducted-gas-56kw',
+    pinFallback: 'Business',
   },
 ];
+
+const groupOrder = ['Heating and hot water', 'Building and kitchen', 'Solar and battery', 'Business'];
+const groupedRows = groupOrder.map((g) => ({
+  heading: g,
+  items: allPins.filter((p) => p.group === g),
+}));
+
+function pinLabelText(p: PinItem): string {
+  if (!p.figureId) return p.pinFallback;
+  const f = figById.get(p.figureId);
+  return f ? formatFigureAmount(f) : p.pinFallback;
+}
 ---
 
 <BaseLayout
@@ -152,187 +186,363 @@ const upgradeCards = [
     updatedOn: d.updatedOn,
   }}
 >
-  <div class="home-shell">
-    <!-- 1. Hero -->
-    <section class="home-hero" aria-labelledby="home-hero-heading">
-      <h1 id="home-hero-heading" class="home-hero__title">{d.h1 ?? d.title}</h1>
-      <div class="home-hero__lead">
-        <AnswerBlock>
-          <AnswerText text={d.answer} maxSentences={1} />
-        </AnswerBlock>
-      </div>
-
-      <form
-        class="home-postcode-form"
-        method="get"
-        action="/victoria/eligibility-checker/"
-        data-home-postcode-form
-      >
-        <label class="home-postcode-form__label" for="home-postcode-input">
-          Enter your Victorian postcode
-        </label>
-        <div class="home-postcode-form__controls">
-          <input
-            id="home-postcode-input"
-            type="text"
-            name="pc"
-            inputmode="numeric"
-            pattern="3[0-9]{3}"
-            maxlength="4"
-            autocomplete="postal-code"
-            placeholder="e.g. 3000"
-            required
-          />
-          <button type="submit" class="btn home-postcode-form__btn">Check my postcode</button>
+  <!-- 1. Hero with postcode form & zero-JS cutaway house -->
+  <section class="p55-hero" aria-labelledby="home-hero-heading">
+    <div class="p55-wrap p55-hero__grid">
+      <div>
+        <h1 id="home-hero-heading" class="p55-hero__title">{d.h1 ?? d.title}</h1>
+        <div class="p55-hero__lead">
+          <AnswerBlock>
+            <AnswerText text={d.answer} maxSentences={1} />
+          </AnswerBlock>
         </div>
-      </form>
 
-      <div class="home-audience-links" data-home-audience-links>
-        <a
-          class="btn btn--secondary home-audience-links__btn"
-          href="/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIn0"
+        <form
+          class="p55-postcode-form"
+          method="get"
+          action="/victoria/eligibility-checker/"
+          data-home-postcode-form
         >
-          For my home
-        </a>
-        <a
-          class="btn btn--secondary home-audience-links__btn"
-          href="/victoria/eligibility-checker/#a=eyJTMSI6ImJ1c2luZXNzIn0"
-        >
-          For my business
-        </a>
+          <label class="p55-postcode-form__label" for="home-postcode-input">
+            Enter your Victorian postcode
+          </label>
+          <div class="p55-postcode-form__controls">
+            <input
+              id="home-postcode-input"
+              type="text"
+              name="pc"
+              inputmode="numeric"
+              pattern="3[0-9]{3}"
+              maxlength="4"
+              autocomplete="postal-code"
+              placeholder="e.g. 3000"
+              required
+            />
+            <button type="submit" class="p55-postcode-form__btn">Check my postcode</button>
+          </div>
+        </form>
+
+        <div class="p55-audience-links" data-home-audience-links>
+          <a
+            class="p55-audience-links__btn"
+            href="/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIn0"
+          >
+            For my home
+          </a>
+          <a
+            class="p55-audience-links__btn"
+            href="/victoria/eligibility-checker/#a=eyJTMSI6ImJ1c2luZXNzIn0"
+          >
+            For my business
+          </a>
+        </div>
+
+        <p class="p55-hero__secondary">
+          <a href="#upgrade-guides">Or browse upgrade guides ↓</a>
+        </p>
       </div>
 
-      <p class="home-hero__secondary">
-        <a href="#upgrade-guides">Or browse upgrade guides ↓</a>
-      </p>
-    </section>
+      <fieldset class="p55-house-widget" aria-label="Select an upgrade on the house">
+        <legend class="sr-only">Choose an upgrade to inspect its indicative discount</legend>
+        {allPins.map((pin, idx) => (
+          <input
+            type="radio"
+            name="p55-pin"
+            id={`p55-pin-${pin.key}`}
+            class="p55-pin-radio"
+            checked={idx === 0}
+          />
+        ))}
 
-    <!-- 2. Trust chips -->
-    <section class="home-trust" aria-label="Editorial and independence summary">
-      <ul class="trust-chips">
-        <li class="trust-chip">
-          <CheckIcon size={16} class="trust-chip__icon" />
+        <div class="p55-scene">
+          <svg
+            viewBox="0 0 760 520"
+            role="img"
+            aria-label="Cutaway of a Victorian home beside a small shop, with energy upgrades marked"
+          >
+            <circle cx="640" cy="86" r="40" fill="#80e2cd" />
+            <path d="M0 500q90-120 210-90t250-60 300 60v90z" fill="#0d5c4d" />
+            <g fill="#539184">
+              <ellipse cx="590" cy="330" rx="34" ry="62" />
+              <ellipse cx="22" cy="372" rx="26" ry="48" />
+            </g>
+            <path d="M590 340v160M22 380v120" stroke="#132e28" stroke-width="6" />
+            <rect x="90" y="255" width="410" height="245" fill="#fbfaf7" />
+            <rect x="102" y="266" width="213" height="234" fill="#d6ebe5" />
+            <rect x="325" y="266" width="163" height="234" fill="#eee9df" />
+            <path d="M50 262L295 88l245 174z" fill="#fbfaf7" />
+            <path d="M106 250L295 116l189 134z" fill="#132e28" />
+            <path
+              d="M124 250q10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0 10-26 22 0z"
+              fill="#80e2cd"
+            />
+            <path d="M400 134h30v52l-30-21z" fill="#539184" />
+            <g transform="translate(88 226) rotate(-35.4)">
+              <rect y="-16" width="212" height="13" rx="2" fill="#0e1311" />
+              <path d="M42-16v13M84-16v13M126-16v13M168-16v13" stroke="#58d5ba" stroke-width="2" />
+            </g>
+            <g transform="translate(0 38)">
+              <rect x="190" y="288" width="104" height="30" rx="7" fill="#fff" />
+              <path d="M200 310h84" stroke="#539184" stroke-width="3" />
+              <path
+                d="M206 328q-8 12 0 24M242 328q-8 12 0 24M278 328q-8 12 0 24"
+                stroke="#0d5c4d"
+                stroke-width="3.5"
+                fill="none"
+                stroke-linecap="round"
+              />
+            </g>
+            <rect x="116" y="384" width="58" height="116" fill="#0d5c4d" />
+            <rect x="126" y="396" width="38" height="42" fill="#80e2cd" />
+            <circle cx="164" cy="452" r="4" fill="#fff" />
+            <path
+              d="M178 490h26q10 0 10-9t-9-7M178 478h12"
+              stroke="#0d5c4d"
+              stroke-width="3.5"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <path d="M208 430q0-14 14-14h70q14 0 14 14v54h-98z" fill="#539184" />
+            <path d="M200 452h16v18h82v-18h16v38H200z" fill="#084237" />
+            <path d="M208 490v10M306 490v10" stroke="#084237" stroke-width="6" />
+            <path d="M376 266h62v24l18 24h-98l18-24z" fill="#539184" />
+            <rect x="336" y="430" width="152" height="70" fill="#0d5c4d" />
+            <rect x="330" y="420" width="158" height="11" fill="#161b19" />
+            <path d="M376 442v50M438 442v50" stroke="#084237" stroke-width="3" />
+            <path d="M382 418h50v-26h-50zM374 398h66" fill="#404b47" stroke="#404b47" stroke-width="6" />
+            <path d="M384 424h46" stroke="#58d5ba" stroke-width="4" />
+            <rect x="34" y="402" width="46" height="98" rx="8" fill="#fff" />
+            <rect x="48" y="450" width="18" height="34" rx="3" fill="#58d5ba" />
+            <rect x="512" y="376" width="50" height="124" rx="16" fill="#fff" />
+            <rect x="512" y="376" width="50" height="46" rx="16" fill="#b5c2bc" />
+            <circle cx="537" cy="399" r="14" fill="#404b47" />
+            <path d="M526 399h22M537 388v22" stroke="#fff" stroke-width="3" />
+            <rect x="618" y="368" width="136" height="132" fill="#e6f3ef" />
+            <rect x="610" y="356" width="150" height="14" fill="#fbfaf7" />
+            <rect x="694" y="326" width="48" height="30" rx="4" fill="#b5c2bc" />
+            <circle cx="718" cy="341" r="10" fill="#404b47" />
+            <path d="M618 392h136v18l-8 10h-120l-8-10z" fill="#58d5ba" />
+            <path d="M646 392v28M680 392v28M714 392v28" stroke="#0d5c4d" stroke-width="12" />
+            <rect x="630" y="430" width="66" height="52" fill="#0d5c4d" />
+            <rect x="706" y="430" width="36" height="70" fill="#084237" />
+            <rect y="498" width="760" height="22" fill="#132e28" />
+          </svg>
+
+          {allPins.map((pin) => (
+            <label
+              for={`p55-pin-${pin.key}`}
+              class={`p55-pin p55-pin--${pin.key}`}
+              data-pin-key={pin.key}
+            >
+              <span class="p55-pin__text">{pinLabelText(pin)}</span>
+              <span class="sr-only"> — {pin.title}</span>
+            </label>
+          ))}
+        </div>
+
+        <div class="p55-readouts">
+          {allPins.map((pin) => (
+            <div class={`p55-readout p55-readout--${pin.key}`} data-pin-panel={pin.key}>
+              <h3 class="p55-readout__title">{pin.title}</h3>
+              <p class="p55-readout__meta">
+                {pin.desc}
+                {pin.figureId && (
+                  <>
+                    {' · '}Checked {figuresCheckedStr}
+                  </>
+                )}
+              </p>
+              <div class="p55-readout__amt">
+                {pin.figureId ? (
+                  <Money id={pin.figureId} linkSource={false} />
+                ) : (
+                  <span>{pin.noAmountNote}</span>
+                )}
+              </div>
+              <a class="p55-readout__link" href={pin.href}>
+                Read the guide →
+              </a>
+            </div>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- 2. Trust bar -->
+  <section class="p55-trust" aria-label="Editorial and independence summary">
+    <div class="p55-wrap">
+      <ul class="p55-trust__list">
+        <li class="p55-trust__item">
+          <CheckIcon size={16} class="p55-trust__icon" />
           <span>Figures checked {figuresCheckedStr}</span>
         </li>
-        <li class="trust-chip">
-          <CheckIcon size={16} class="trust-chip__icon" />
+        <li class="p55-trust__item">
+          <CheckIcon size={16} class="p55-trust__icon" />
           <span>Sources shown, estimates labelled</span>
         </li>
-        <li class="trust-chip">
+        <li class="p55-trust__item">
           <span>Independent, not a government website</span>
         </li>
-        <li class="trust-chip trust-chip--link">
+        <li class="p55-trust__item">
           <a href="/about/#how-we-are-paid">How we're paid →</a>
         </li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. Upgrade cards grid -->
-    <section class="home-section" id="upgrade-guides" aria-labelledby="upgrade-guides-heading">
-      <div class="home-section__head">
+  <!-- 3. Upgrade guides (grouped rows, data-upgrade-grid kept with 8 links) -->
+  <section class="p55-section" id="upgrade-guides" aria-labelledby="upgrade-guides-heading">
+    <div class="p55-wrap">
+      <div class="p55-section__head">
         <h2 id="upgrade-guides-heading">Upgrade guides</h2>
-        <p class="home-section__sub">
-          Eligibility rules, co-payments, and indicative upfront discounts.
+        <p class="p55-section__sub">
+          Eligibility rules, co-payments, and indicative upfront discounts. An accredited provider confirms your exact amount.
         </p>
       </div>
 
-      <div class="upgrade-grid" data-upgrade-grid>
-        {upgradeCards.map((card) => (
-          <a class="upgrade-card" href={card.href}>
-            <span class="upgrade-card__head">
-              <span class="upgrade-card__icon">
-                {card.icon === 'split' && <SplitSystemIcon size={20} />}
-                {card.icon === 'hotwater' && <HotWaterIcon size={20} />}
-                {card.icon === 'induction' && <InductionIcon size={20} />}
-                {card.icon === 'insulation' && <InsulationIcon size={20} />}
-                {card.icon === 'draught' && <DraughtIcon size={20} />}
-                {card.icon === 'solar' && <SolarIcon size={20} />}
-                {card.icon === 'battery' && <BatteryIcon size={20} />}
-                {card.icon === 'business' && <BusinessIcon size={20} />}
-              </span>
-              <h3 class="upgrade-card__title">{card.title}</h3>
-              <span class="upgrade-card__arrow" aria-hidden="true">→</span>
-            </span>
-            {card.figureId && card.figureLabel ? (
-              <Money
-                id={card.figureId}
-                variant="block"
-                label={card.figureLabel}
-                linkSource={false}
-              />
-            ) : (
-              <p class="upgrade-card__blurb">{card.blurb}</p>
-            )}
-          </a>
+      <div class="p55-upgrade-groups" data-upgrade-grid>
+        {groupedRows.map((grp) => (
+          <div class="p55-grp">
+            <h3 class="p55-grp__title">{grp.heading}</h3>
+            <div class="p55-rows">
+              {grp.items.map((item) => (
+                <a class="p55-row" href={item.href} data-upgrade-row>
+                  <span>
+                    <span class="p55-row__title">{item.title}</span>
+                    <span class="p55-row__sub">{item.desc}</span>
+                  </span>
+                  <span class="p55-row__amt">
+                    {item.figureId ? (
+                      <Money
+                        id={item.figureId}
+                        variant="block"
+                        label={item.desc}
+                        linkSource={false}
+                      />
+                    ) : (
+                      <span class="p55-row__sub">{item.noAmountNote}</span>
+                    )}
+                  </span>
+                  <span class="p55-row__arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
         ))}
       </div>
 
-      <p class="home-section__more">
+      <p class="p55-section__more">
         <a href="/victoria/">All Victoria guides &amp; calculators →</a>
       </p>
-    </section>
-
-    <!-- 4. How it works (from home.mdx; VeuFlowDiagram placed in hero col 2 at >=1024px) -->
-    <div class="home-section page-body home-how" data-body>
-      <slot />
     </div>
+  </section>
 
-    <!-- 5. 2027 gas rule card -->
-    <section class="home-section" aria-labelledby="home-gas-rule-heading">
-      <div class="gas-rule-card">
-        <div class="gas-rule-card__head">
-          <span class="gas-rule-card__icon">
-            <GasFlameIcon size={20} />
-          </span>
-          <h2 id="home-gas-rule-heading">2027 gas hot water rule revoked</h2>
-        </div>
-        <p class="gas-rule-card__text">
-          On <strong>22 December 2026</strong>, Victoria announced and signed regulations revoking the 1 March 2027 gas hot water replacement rule for existing homes. Owner-occupiers can choose gas or electric (with optional VEU discounts for switching). Planning Victoria's revocation notice does not mention rental standards, which Energy Victoria still lists from 1 March 2027.
-        </p>
-        {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
-        <p class="gas-rule-card__action">
-          <a class="btn btn--secondary" href="/victoria/gas-to-electric-hot-water-2027/">
-            Read what changed &amp; current rules →
-          </a>
+  <!-- 4. How it works + written quote slip (replaces VeuFlowDiagram on homepage only) -->
+  <section class="p55-section p55-how" id="how-it-works" aria-labelledby="how-it-works-heading">
+    <div class="p55-wrap p55-how__grid">
+      <div>
+        <h2 id="how-it-works-heading">How it works</h2>
+        <ol class="p55-steps">
+          <li>
+            <div>
+              <h3>Check your scenario</h3>
+              <p>Match your Victorian postcode and existing appliance in our checker.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Talk to an accredited provider before any work</h3>
+              <p>Confirm an approved product, co-payment, and written quote first.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>The discount comes off your quote</h3>
+              <p>VEU certificates (VEECs) reduce your upfront installation invoice.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="p55-how__warn">
+          <strong>Engage an accredited provider before work starts:</strong> contact a VEU accredited provider (or partnered installer) before buying or disconnecting equipment — retrospective discounts are typically unavailable. See <a href="/victoria/reverse-cycle-vs-gas-heater/">the VEU timing rule</a> and <a href="/how-quotes-work/">how quotes work</a>.
         </p>
       </div>
-    </section>
 
-    <!-- 6. Find your area -->
-    <section class="home-section" aria-labelledby="find-area-heading">
-      <div class="home-section__head">
-        <h2 id="find-area-heading">
-          <MapPinIcon size={22} class="home-section__inline-icon" />
-          <span>Find your area</span>
-        </h2>
-        <p class="home-section__sub">
+      <div class="p55-slip" aria-label="Written quote illustration">
+        <h3>Your written quote</h3>
+        <div class="p55-slip__row">
+          Installed price
+          <span class="p55-slip__bar" aria-hidden="true"></span>
+        </div>
+        <div class="p55-slip__row">
+          VEU discount comes off
+          <span class="p55-slip__bar p55-slip__bar--discount" aria-hidden="true"></span>
+        </div>
+        <div class="p55-slip__row">
+          You pay
+          <span class="p55-slip__bar p55-slip__bar--you-pay" aria-hidden="true"></span>
+        </div>
+        <p class="p55-slip__note">Illustration only, not to scale. A minimum co-payment applies.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 2027 gas rule update (full-width eucalyptus green band — Prompt 56 live copy!) -->
+  <section class="p55-section p55-gas" aria-labelledby="home-gas-rule-heading">
+    <div class="p55-wrap">
+      <h2 id="home-gas-rule-heading">2027 gas hot water rule revoked</h2>
+      <div class="p55-gas__cols">
+        <div>
+          <h3>What was revoked (22 Dec 2026)</h3>
+          <ul>
+            <li>Existing owner-occupied homes can replace a gas water heater with gas or electric.</li>
+            <li>New and existing commercial buildings can connect to and use gas.</li>
+            <li>New homes that do not need a planning permit can connect to gas.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What still applies</h3>
+          <ul>
+            <li>Planning-scheme bans for other new homes and subdivisions await a separate amendment.</li>
+            <li>Rental minimum standards are still listed by Energy Victoria from 1 March 2027.</li>
+            <li>Bottled LPG homes remain unaffected.</li>
+          </ul>
+        </div>
+      </div>
+      {showRuleStatusNotice && <RuleStatusNotice checkedOn={oldestCheckedDate} />}
+      <a class="p55-gas__cta" href="/victoria/gas-to-electric-hot-water-2027/">
+        Read what changed &amp; current rules →
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Find your area (each area links to its own page) -->
+  <section class="p55-section" aria-labelledby="find-area-heading">
+    <div class="p55-wrap">
+      <div class="p55-section__head">
+        <h2 id="find-area-heading">Find your area</h2>
+        <p class="p55-section__sub">
           VEU climate zones, reticulated gas postcodes, and council programs.
         </p>
       </div>
-      <ul class="area-chips">
+      <ul class="p55-areas">
         {homeAreas.map((area) => (
           <li>
-            <a class="area-chip" href={`/victoria/${area.data.slug}/`}>
-              {area.data.areaName}
-            </a>
+            <a href={`/victoria/${area.data.slug}/`}>{area.data.areaName}</a>
           </li>
         ))}
-        <li>
-          <a class="area-chip area-chip--search" href="/victoria/postcode/">
-            Search by postcode →
-          </a>
+        <li class="p55-areas__search">
+          <a href="/victoria/postcode/">Search by postcode →</a>
         </li>
       </ul>
-    </section>
-
-    <!-- 7. FAQ -->
-    <div class="home-section">
-      <Faq items={canonicalFaqs} linkedItems={linkedFaqs} pathname="/" />
     </div>
+  </section>
 
-    <!-- 8. Sources and checked dates -->
-    <div class="home-section">
+  <!-- 7 & 8. Full FAQ and Sources -->
+  <section class="p55-section p55-faq-sources">
+    <div class="p55-wrap">
+      <Faq items={canonicalFaqs} linkedItems={linkedFaqs} pathname="/" />
       <SourceList ids={d.sources} />
     </div>
-  </div>
+  </section>
 </BaseLayout>

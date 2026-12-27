@@ -60,6 +60,7 @@ export const ALLOWED_SCHEMA_TYPES = new Set([
   'ProfilePage',
   'Person',
   'WebApplication',
+  'ImageObject',
 ]);
 
 const DISALLOWED_SCHEMA_TYPES = new Set([
@@ -104,7 +105,12 @@ export function buildJsonLdGraph(options: SchemaGraphOptions): Record<string, un
       name: SITE.publisher.legalName,
       alternateName: SITE.name,
       url: `${SITE.origin}/`,
-      logo: `${SITE.origin}/favicon.svg`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE.origin}/apple-touch-icon.png`,
+        width: 180,
+        height: 180,
+      },
       identifier: {
         '@type': 'PropertyValue',
         propertyID: 'ABN',
@@ -161,9 +167,12 @@ export function buildJsonLdGraph(options: SchemaGraphOptions): Record<string, un
           '@type': 'Person',
           '@id': `${SITE.origin}/#person-gurinder-singh`,
           name: author.name,
+          ...(author.alternateName ? { alternateName: author.alternateName } : {}),
           url: `${SITE.origin}/about/gurinder-singh/`,
           ...(author.role ? { jobTitle: author.role } : {}),
           ...(author.bio ? { description: author.bio } : {}),
+          ...(author.knowsAbout.length > 0 ? { knowsAbout: author.knowsAbout } : {}),
+          ...(author.hasCredential.length > 0 ? { hasCredential: author.hasCredential } : {}),
           worksFor: { '@id': `${SITE.origin}/#publisher` },
         };
         if (author.image) {
@@ -231,9 +240,12 @@ export function buildJsonLdGraph(options: SchemaGraphOptions): Record<string, un
             '@type': 'Person',
             '@id': articleAuthorId,
             name: author.name,
+            ...(author.alternateName ? { alternateName: author.alternateName } : {}),
             url: `${SITE.origin}/about/gurinder-singh/`,
             ...(author.role ? { jobTitle: author.role } : {}),
             ...(author.bio ? { description: author.bio } : {}),
+            ...(author.knowsAbout.length > 0 ? { knowsAbout: author.knowsAbout } : {}),
+            ...(author.hasCredential.length > 0 ? { hasCredential: author.hasCredential } : {}),
             worksFor: { '@id': `${SITE.origin}/#publisher` },
           };
           if (author.image) {

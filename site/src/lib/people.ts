@@ -3,9 +3,12 @@ import { ensureTrailingSlash } from './urls';
 
 export interface AuthorEntry {
   name: string;
+  alternateName?: string;
   role: string;
   bio: string;
   credentials?: string;
+  knowsAbout?: string[];
+  hasCredential?: string[];
   image?: string;
   sameAs?: string[];
 }
@@ -38,9 +41,12 @@ export interface PeopleData {
 
 export interface ResolvedAuthorProfile {
   name: string;
+  alternateName?: string;
   role?: string;
   bio?: string;
   credentials?: string;
+  knowsAbout: string[];
+  hasCredential: string[];
   image?: string;
   sameAs: string[];
   bioReady: boolean;
@@ -92,9 +98,20 @@ export function resolveAuthorProfile(
 ): ResolvedAuthorProfile {
   const raw = data['gurinder-singh'];
   const name = cleanOptionalString(raw?.name) ?? 'Gurinder Singh';
+  const alternateName = cleanOptionalString(raw?.alternateName);
   const role = cleanOptionalString(raw?.role);
   const bio = cleanOptionalString(raw?.bio);
   const credentials = cleanOptionalString(raw?.credentials);
+  const knowsAbout = Array.isArray(raw?.knowsAbout)
+    ? raw.knowsAbout
+        .map((k) => cleanOptionalString(k))
+        .filter((k): k is string => Boolean(k))
+    : [];
+  const hasCredential = Array.isArray(raw?.hasCredential)
+    ? raw.hasCredential
+        .map((c) => cleanOptionalString(c))
+        .filter((c): c is string => Boolean(c))
+    : [];
   const image = cleanOptionalString(raw?.image);
   const sameAs = Array.isArray(raw?.sameAs)
     ? raw.sameAs
@@ -104,9 +121,12 @@ export function resolveAuthorProfile(
 
   return {
     name,
+    alternateName,
     role,
     bio,
     credentials,
+    knowsAbout,
+    hasCredential,
     image,
     sameAs,
     bioReady: Boolean(bio),

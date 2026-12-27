@@ -17,7 +17,7 @@ import Byline from '../components/Byline.astro';
 import { resolvePageFaqs } from '../lib/faqs';
 import { hasVicElectionFigure, isElectionBannerPending } from '../lib/rule-status';
 import { ensureTrailingSlash } from '../lib/urls';
-import type { BreadcrumbItem, PageSchemaKind } from '../lib/schema';
+import { formatMelbourneIsoDateTime, type BreadcrumbItem, type PageSchemaKind } from '../lib/schema';
 
 export interface Props {
   entry: {
@@ -97,6 +97,9 @@ const showRuleStatusNotice =
   pathname={pathname}
   noindex={d.noindex}
   ogKind={ogKind}
+  ogType={schemaKind === 'guide' ? 'article' : 'website'}
+  publishedTime={formatMelbourneIsoDateTime(d.publishedOn)}
+  modifiedTime={formatMelbourneIsoDateTime(d.updatedOn)}
   breadcrumbs={breadcrumbs}
   faqs={canonicalFaqs}
   howTo={d.howTo}

@@ -9,9 +9,21 @@ export interface Props {
   pathname: string;
   noindex?: boolean;
   ogKind?: OgKind;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
-const { title, description, pathname, noindex = false, ogKind = 'default' } = Astro.props;
+const {
+  title,
+  description,
+  pathname,
+  noindex = false,
+  ogKind = 'default',
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+} = Astro.props;
 const renderedTitle = formatRenderedTitle(title);
 const canonical = canonicalUrl(pathname);
 const releaseMeta = process.env.RELEASE_ID || 'local-dev';
@@ -30,7 +42,13 @@ const og = resolveOgMeta(ogKind);
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
 <!-- Open Graph -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={ogType} />
+{ogType === 'article' && publishedTime && (
+  <meta property="article:published_time" content={publishedTime} />
+)}
+{ogType === 'article' && modifiedTime && (
+  <meta property="article:modified_time" content={modifiedTime} />
+)}
 <meta property="og:site_name" content={SITE.name} />
 <meta property="og:title" content={renderedTitle} />
 <meta property="og:description" content={description} />

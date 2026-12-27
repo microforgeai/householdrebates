@@ -99,6 +99,7 @@ const figures = defineCollection({
       effectiveFrom: z.coerce.date().optional(),
       effectiveTo: z.coerce.date().optional(),
       expiresOn: z.coerce.date().optional(),
+      status: z.enum(['open', 'closed']).optional(),
       supersededBy: z.string().optional(),
       sourceId: reference('sources'),
       checkedOn: z.coerce.date(),

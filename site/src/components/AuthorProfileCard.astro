@@ -2,6 +2,17 @@
 import { resolveAuthorProfile } from '../lib/people';
 
 const author = resolveAuthorProfile();
+
+function labelForProfileUrl(rawUrl: string): string {
+  try {
+    const host = new URL(rawUrl).hostname.replace(/^www\./, '');
+    if (host === 'linkedin.com') return 'LinkedIn';
+    if (host === 'agenorit.com.au') return 'AgenorIT';
+    return host;
+  } catch {
+    return rawUrl;
+  }
+}
 ---
 
 {author.bioReady && author.bio && (
@@ -30,7 +41,7 @@ const author = resolveAuthorProfile();
           <>
             {idx > 0 ? ' · ' : ''}
             <a href={url} target="_blank" rel="noopener noreferrer">
-              {url}
+              {labelForProfileUrl(url)}
             </a>
           </>
         ))}

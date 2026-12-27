@@ -93,11 +93,9 @@ test.describe('Household Rebates static site e2e', () => {
     );
     expect(overflow).toBe(false);
 
-    // Every page showing VEU / Solar Homes figures also renders the election banner while pending (#11)
+    // Non-gas-rule VEU guide pages do not render the retired election notice
     await page.goto('/victoria/heat-pump-rebate/');
-    await expect(page.locator('[data-rule-status-notice]')).toContainText(
-      'The Victorian election on 28 November 2026 may change these rules.',
-    );
+    await expect(page.locator('[data-rule-status-notice]')).toHaveCount(0);
   });
 
   test('renders captioned MoneyPair on heat-pump-rebate (gas first, stacked at 320px) and DOM order on co-payment hero', async ({
@@ -483,7 +481,7 @@ test.describe('Household Rebates static site e2e', () => {
 
     // Rental landlord still sees the rental rule (RH-9) using the stored p46 multi-split landlord fixture
     await page.goto(
-      '/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIiwiUjIiOiIzMDAwIiwiUjMiOiJsYW5kbG9yZCIsIlI0IjoiaG91c2Utb3ItdG93bmhvdXNlIiwiUjUiOiJ5ZXMiLCJSNiI6WyJoZWF0aW5nIl0sIkgxIjoicnItZ2FzLWZsdWVkIiwiSDIiOiJtdWx0aS1zcGxpdCIsIkgzIjoieWVzIiwiSDQiOiJ5ZXMiLCJINSI6InllcyJ9',
+      '/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIiwiUjIiOiIzNDI5IiwiUjMiOiJsYW5kbG9yZCIsIlI0IjoiaG91c2Utb3ItdG93bmhvdXNlIiwiUjUiOiJ5ZXMiLCJSNiI6WyJoZWF0aW5nLWNvb2xpbmciXSwiSDEiOiJkdWN0ZWQtZ2FzLWhlYXRlciIsIkgyIjoic2V2ZXJhbC1zcGxpdHMtb3ItbXVsdGktc3BsaXQiLCJIMyI6IjEwLWt3LW9yLW1vcmUifQ',
     );
     const rentalResult = page.locator('[data-checker-result]');
     await expect(rentalResult).toBeVisible();

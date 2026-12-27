@@ -1,5 +1,13 @@
-question: Can renters and landlords access Victorian Energy Upgrades (VEU) discounts?
+question: Are rental properties eligible for Victorian Energy Upgrades discounts?
 answer: Yes. Private rental properties in Victoria can access VEU discounts for approved reverse-cycle air conditioners, hot water systems, ceiling insulation, and weather sealing, provided the building is more than two years old when replacing an existing appliance and the landlord approves before work starts. Unlike VEU, Solar Victoria's standalone Solar Homes hot water rebate is generally limited to owner-occupiers (outside Solstice gas-shutdown towns). Energy Victoria still lists minimum rental efficiency standards from 1 March 2027 (last checked 13 Nov 2026; not mentioned in the 22 Dec 2026 gas-rule revocation notice)—see [Victorian landlord 2027 rental standards](/victoria/landlords-rental-standards-2027/).
 canonicalPage: /victoria/renters/
+alsoLinkFrom:
+  - /faq/
+  - /victoria/air-conditioner-rebate/
+  - /victoria/heat-pump-rebate/
+  - /victoria/gas-to-electric-hot-water-2027/
+  - /victoria/reverse-cycle-vs-gas-heater/
+  - /victoria/ducted-gas-to-ducted-reverse-cycle/
+  - /victoria/eligibility-checker/
 state: vic
 checkedOn: 2026-12-27

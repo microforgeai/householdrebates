@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
 test.describe('Prompt 43 post-launch UI polish', () => {
-  test('homepage uses a single VeuFlowDiagram DOM node: in hero right column at >=1024px and in How it works on phones', async ({
+  test('homepage cutaway house sits in hero right column at >=1024px and below postcode form on phones', async ({
     page,
   }) => {
     // 1. Desktop 1280x800 & 1024x800: right column of hero
@@ -10,39 +10,33 @@ test.describe('Prompt 43 post-launch UI polish', () => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('/');
 
-      await expect(page.locator('[data-veu-flow-diagram]')).toHaveCount(1);
-      await expect(page.locator('[data-veu-flow-diagram]')).toBeVisible();
+      await expect(page.locator('.p55-house-widget')).toHaveCount(1);
+      await expect(page.locator('.p55-house-widget')).toBeVisible();
 
       const boxes = await page.evaluate(() => {
-        const hero = document.querySelector('.home-hero')!.getBoundingClientRect();
-        const diag = document.querySelector('[data-veu-flow-diagram]')!.getBoundingClientRect();
-        return {
-          hero: { left: hero.left, right: hero.right, top: hero.top, bottom: hero.bottom },
-          diag: { left: diag.left, right: diag.right, top: diag.top, bottom: diag.bottom },
-        };
+        const form = document.querySelector('.p55-postcode-form')!.getBoundingClientRect();
+        const house = document.querySelector('.p55-house-widget')!.getBoundingClientRect();
+        return { formRight: form.right, houseLeft: house.left };
       });
 
-      expect(boxes.diag.left).toBeGreaterThanOrEqual(boxes.hero.right);
-      expect(boxes.diag.top).toBeLessThan(boxes.hero.bottom);
-      expect(boxes.diag.bottom).toBeGreaterThan(boxes.hero.top);
+      expect(boxes.houseLeft).toBeGreaterThanOrEqual(boxes.formRight);
     }
 
-    // 2. Phone 375x812: stays in "How it works" and scrollHeight <= 6500
+    // 2. Phone 375x812: sits below form and scrollHeight <= 6500
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
-    await expect(page.locator('[data-veu-flow-diagram]')).toHaveCount(1);
 
     const mobileBoxes = await page.evaluate(() => {
-      const howHeading = document.querySelector('#how-it-works')!.getBoundingClientRect();
-      const diag = document.querySelector('[data-veu-flow-diagram]')!.getBoundingClientRect();
+      const form = document.querySelector('.p55-postcode-form')!.getBoundingClientRect();
+      const house = document.querySelector('.p55-house-widget')!.getBoundingClientRect();
       return {
         scrollHeight: document.documentElement.scrollHeight,
-        howBottom: howHeading.bottom,
-        diagTop: diag.top,
+        formBottom: form.bottom,
+        houseTop: house.top,
       };
     });
 
-    expect(mobileBoxes.diagTop).toBeGreaterThan(mobileBoxes.howBottom);
+    expect(mobileBoxes.houseTop).toBeGreaterThan(mobileBoxes.formBottom);
     expect(mobileBoxes.scrollHeight).toBeLessThanOrEqual(6500);
   });
 

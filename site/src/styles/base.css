@@ -571,7 +571,7 @@ code {
 .site-footer {
   background-color: var(--hero-deep);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-5) var(--space-4);
   font-size: var(--text-xs);
   color: var(--hero-tint);
 }

@@ -12,7 +12,6 @@ import { formatAuDate } from '../lib/dates';
 import { resolvePageFaqs } from '../lib/faqs';
 import { isUrlEnabled } from '../lib/rollout';
 import { hasVicElectionFigure, isElectionBannerPending } from '../lib/rule-status';
-import { formatFigureAmount } from '../lib/figures';
 import '../styles/p55-home.css';
 
 export interface Props {
@@ -44,7 +43,6 @@ const { canonicalFaqs, linkedFaqs } = await resolvePageFaqs('/', d.faq ?? []);
 const figIdSet = new Set(d.figures ?? []);
 const matchedFigs =
   figIdSet.size > 0 ? await getCollection('figures', (f) => figIdSet.has(f.id)) : [];
-const figById = new Map(matchedFigs.map((f) => [f.id, f.data]));
 
 let oldestCheckedDate: Date = d.checkedOn;
 for (const f of matchedFigs) {
@@ -160,12 +158,6 @@ const groupedRows = groupOrder.map((g) => ({
   heading: g,
   items: allPins.filter((p) => p.group === g),
 }));
-
-function pinLabelText(p: PinItem): string {
-  if (!p.figureId) return p.pinFallback;
-  const f = figById.get(p.figureId);
-  return f ? formatFigureAmount(f) : p.pinFallback;
-}
 ---
 
 <BaseLayout
@@ -334,7 +326,13 @@ function pinLabelText(p: PinItem): string {
               class={`p55-pin p55-pin--${pin.key}`}
               data-pin-key={pin.key}
             >
-              <span class="p55-pin__text">{pinLabelText(pin)}</span>
+              <span class="p55-pin__text">
+                {pin.figureId ? (
+                  <Money id={pin.figureId} linkSource={false} />
+                ) : (
+                  pin.pinFallback
+                )}
+              </span>
               <span class="sr-only"> — {pin.title}</span>
             </label>
           ))}
@@ -343,7 +341,7 @@ function pinLabelText(p: PinItem): string {
         <div class="p55-readouts">
           {allPins.map((pin) => (
             <div class={`p55-readout p55-readout--${pin.key}`} data-pin-panel={pin.key}>
-              <h3 class="p55-readout__title">{pin.title}</h3>
+              <p class="p55-readout__title">{pin.title}</p>
               <p class="p55-readout__meta">
                 {pin.desc}
                 {pin.figureId && (

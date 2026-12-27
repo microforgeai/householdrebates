@@ -309,29 +309,30 @@ test.describe('Household Rebates static site e2e', () => {
     ).toBeVisible();
   });
 
-  test('excludes /about/gurinder-singh/, Person schema, byline name, and author links from public output while bio is unfilled, while emitting Article + WebApplication JSON-LD', async ({
+  test('publishes /about/gurinder-singh/, Person + ProfilePage schema, byline link, and Article + WebApplication JSON-LD now that author bio is supplied', async ({
     page,
   }) => {
     const authorRes = await page.goto('/about/gurinder-singh/');
-    expect(authorRes?.status()).toBe(404);
-
-    await page.goto('/about/');
-    const aboutHtml = await page.content();
-    expect(aboutHtml).not.toContain('Gurinder');
-    expect(aboutHtml).not.toContain('/about/gurinder-singh/');
-    expect(aboutHtml).not.toContain('"@type":"Person"');
+    expect(authorRes?.status()).toBe(200);
+    await expect(page.locator('[data-author-bio]')).toBeVisible();
+    await expect(page.locator('[data-author-bio]')).toContainText('AgenorIT');
+    const authorScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const authorTypes = authorScripts.flatMap((s) =>
+      (JSON.parse(s)['@graph'] ?? []).map((n: Record<string, unknown>) => n['@type']),
+    );
+    expect(authorTypes).toContain('ProfilePage');
+    expect(authorTypes).toContain('Person');
 
     await page.goto('/victoria/air-conditioner-rebate/');
-    await expect(page.locator('a[href="/about/gurinder-singh/"]')).toHaveCount(0);
+    await expect(page.locator('.byline a[href="/about/gurinder-singh/"]')).toHaveCount(1);
     await expect(page.locator('[data-reviewed-by]')).toHaveCount(0);
-    await expect(page.locator('.byline')).not.toContainText('Gurinder');
-    await expect(page.locator('.byline')).toContainText('Published by Agenor Services Pty Ltd');
+    await expect(page.locator('.byline')).toContainText('Gurinder Singh');
     const guideScripts = await page.locator('script[type="application/ld+json"]').allTextContents();
     const guideTypes = guideScripts.flatMap((s) =>
       (JSON.parse(s)['@graph'] ?? []).map((n: Record<string, unknown>) => n['@type']),
     );
     expect(guideTypes).toContain('Article');
-    expect(guideTypes).not.toContain('Person');
+    expect(guideTypes).toContain('Person');
     expect(guideTypes).toContain('WebPage');
 
     for (const toolUrl of ['/victoria/eligibility-checker/', '/victoria/postcode/']) {

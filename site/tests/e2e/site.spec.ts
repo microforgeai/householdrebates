@@ -71,9 +71,9 @@ test.describe('Household Rebates static site e2e', () => {
 
     await expect(notice).toHaveCount(1);
     await expect(notice).toHaveAttribute('role', 'note');
-    await expect(notice).toContainText('The Victorian election on 28 November 2026 may change these rules.');
-    await expect(notice).toContainText('Figures are as checked on');
-    await expect(notice.locator('a')).toContainText('Energy Victoria');
+    await expect(notice).toContainText('Rule update (22 Dec 2026):');
+    await expect(notice).toContainText('revoked on 22 December 2026');
+    await expect(notice.locator('a')).toContainText('Planning Victoria');
 
     const answerBox = await answer.boundingBox();
     const noticeBox = await notice.boundingBox();
@@ -403,8 +403,9 @@ test.describe('Household Rebates static site e2e', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/victoria/lpg-homes/');
 
-    await expect(page.locator('main[data-rule-status="election-watch"]')).toBeVisible();
+    await expect(page.locator('main[data-rule-status="gas-rule-revoked"]')).toBeVisible();
     await expect(page.locator('[data-rule-status-notice]')).toBeVisible();
+    await expect(page.locator('[data-rule-status-notice]')).toContainText('Rule update (22 Dec 2026):');
     await expect(page.locator('main')).toContainText(
       'If your estate has piped LPG, your plumber confirms whether the rule applies to your water heater.',
     );
@@ -426,5 +427,67 @@ test.describe('Household Rebates static site e2e', () => {
 
     const lpgAxe = await new AxeBuilder({ page }).analyze();
     expect(lpgAxe.violations).toEqual([]);
+  });
+
+  test('built checker HTML and browser flows reflect revoked RW-8 for owner-occupiers and still-listed rental rules', async ({
+    page,
+  }) => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const builtHtml = fs.readFileSync(
+      path.resolve(process.cwd(), 'dist/victoria/eligibility-checker/index.html'),
+      'utf8',
+    );
+    const match = builtHtml.match(
+      /<script[^>]*id=["']checker-bootstrap["'][^>]*>([\s\S]*?)<\/script>/i,
+    );
+    expect(match).not.toBeNull();
+    const bootstrap = JSON.parse(match![1]);
+    const rw8 = bootstrap.catalog.rules.find((r: { id: string }) => r.id === 'RW-8');
+    expect(rw8.why).toContain('revoked on 22 December 2026');
+    expect(rw8.why).not.toMatch(/must be replaced with an electric system/i);
+
+    // Owner-occupier with failed mains-gas hot water sees NO compulsory-electric message
+    await page.goto('/victoria/eligibility-checker/');
+    await page.locator('input[data-option-id="residential"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('[data-postcode-input]').fill('3000');
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="own-and-live"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="house-or-townhouse"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="yes"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="hot-water"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="gas-mains"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="yes"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="heat-pump"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="yes"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="yes"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="yes"]').check();
+    await page.locator('[data-checker-next]').click();
+    await page.locator('input[data-option-id="no"]').check();
+    await page.locator('[data-checker-next]').click();
+    const ownerResult = page.locator('[data-checker-result]');
+    await expect(ownerResult).toBeVisible();
+    await expect(ownerResult).toContainText('revoked on 22 December 2026');
+    await expect(ownerResult).not.toContainText('must be replaced with an electric system');
+    await expect(ownerResult.locator('[data-checker-election-notice]')).toHaveCount(0);
+
+    // Rental landlord still sees the rental rule (RH-9) using the stored p46 multi-split landlord fixture
+    await page.goto(
+      '/victoria/eligibility-checker/#a=eyJTMSI6InJlc2lkZW50aWFsIiwiUjIiOiIzMDAwIiwiUjMiOiJsYW5kbG9yZCIsIlI0IjoiaG91c2Utb3ItdG93bmhvdXNlIiwiUjUiOiJ5ZXMiLCJSNiI6WyJoZWF0aW5nIl0sIkgxIjoicnItZ2FzLWZsdWVkIiwiSDIiOiJtdWx0aS1zcGxpdCIsIkgzIjoieWVzIiwiSDQiOiJ5ZXMiLCJINSI6InllcyJ9',
+    );
+    const rentalResult = page.locator('[data-checker-result]');
+    await expect(rentalResult).toBeVisible();
+    await expect(rentalResult).toContainText('Rental heating replacement rule from 1 March 2027 (still listed)');
+    await expect(rentalResult).toContainText('does not mention rental standards');
   });
 });

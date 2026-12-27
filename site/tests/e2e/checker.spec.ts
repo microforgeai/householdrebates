@@ -106,8 +106,8 @@ async function assertRenderedMatchesEvaluation(
   const resultRoot = page.locator('[data-checker-result]');
   await expect(resultRoot).toBeVisible();
 
-  // Election notice at the top of result while rule-status.json is pending
-  await expect(resultRoot.locator('[data-checker-election-notice]')).toBeVisible();
+  // Election-watch notice retired on 27 Dec 2026 (Part C)
+  await expect(resultRoot.locator('[data-checker-election-notice]')).toHaveCount(0);
 
   // Area card summary & link match 35a fixture
   expect(expected.areaCard).not.toBeNull();
